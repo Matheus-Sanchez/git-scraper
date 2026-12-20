@@ -8,6 +8,7 @@ import {
 } from '../src/engines/engine_search.js';
 
 const runtimeEnv = {
+  SEARCH_ENGINE: 'lightpanda-fallback',
   CONCURRENCY: 1,
   HTTP_TIMEOUT_MS: 10,
   LIGHTPANDA_CDP_URL: 'ws://127.0.0.1:9222',
@@ -422,4 +423,51 @@ test('runSearchEngine does not launch browsers for an empty intent list', async 
 
   assert.deepEqual(attempts, []);
   assert.equal(factoryCalls, 0);
+});
+
+test('Chromium padrão preserva consultas anteriores e interrompe a loja após 429', async () => {
+  const chrome = makeBrowser({ status: 429 });
+  const attempts = await runSearchEngine([makeIntent(), makeIntent({ id: 'outra' })], {
+    env: { ...runtimeEnv, SEARCH_ENGINE: 'chromium', CONCURRENCY: 2 }, logger: noopLogger,
+    browserFactories: { chromium: async () => chrome.browser },
+  });
+  assert.equal(chrome.calls.visitedUrls.length, 1);
+  assert.deepEqual(attempts.map(a => a.error_code), ['rate_limited', 'rate_limited']);
+  assert.equal(attempts[1].store_outcomes[0].searches, 0);
+});
+
+test('consulta curta encontra a oferta sem repetir a pesquisa bem-sucedida', async () => {
+  const html = await readFixture('search-kabum.html');
+  const chrome = makeBrowser({ htmlForUrl: url => url.includes('3200mhz') ? 'Nenhum produto' : html });
+  const attempts = await runSearchEngine([makeIntent()], {
+    env: { ...runtimeEnv, SEARCH_ENGINE: 'chromium' }, logger: noopLogger, sleepFn: async () => {},
+    browserFactories: { chromium: async () => chrome.browser },
+  });
+  assert.equal(attempts[0].ok, true);
+  assert.equal(chrome.calls.visitedUrls.length, 2);
+});
+
+test('Chromium isolates a context failure without canceling the whole catalog', async () => {
+  const chrome = makeBrowser({ html: await readFixture('search-kabum.html'), maxContextCreations: 1 });
+  const attempts = await runSearchEngine([makeIntent(), makeIntent({ id: 'outra' })], {
+    env: { ...runtimeEnv, SEARCH_ENGINE: 'chromium' }, logger: noopLogger, sleepFn: async () => {},
+    browserFactories: { chromium: async () => chrome.browser },
+  });
+  assert.ok(attempts[0].ok);
+  assert.equal(attempts[1].error_code, 'browser_context_failed');
+  assert.equal(chrome.calls.browsersClosed, 1);
+});
+
+test('Chromium preserva similares mesmo com sucesso exato sem misturar os preços', async () => {
+  const original = await readFixture('search-kabum.html');
+  const cheaper = original.replaceAll('Kingston','Crucial').replace('/123/', '/124/').replace('199,90', '149,90');
+  const chrome = makeBrowser({ html: original + cheaper });
+  const [attempt] = await runSearchEngine([makeIntent()], {
+    env: { ...runtimeEnv, SEARCH_ENGINE: 'chromium' }, logger: noopLogger, sleepFn: async () => {},
+    browserFactories: { chromium: async () => chrome.browser },
+  });
+  assert.equal(attempt.result.price, 199.9);
+  assert.equal(attempt.result.similar.length, 1);
+  assert.equal(attempt.result.similar[0].savings, 50);
+  assert.ok(attempt.result.similar[0].rejected);
 });

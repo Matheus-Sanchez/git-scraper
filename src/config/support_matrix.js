@@ -79,7 +79,9 @@ export function listSmokeEnabledStores() {
 }
 
 export function listSearchEnabledStores() {
-  return supportMatrix.filter((entry) => entry.support_level === 'dedicated_validated');
+  const verified = (process.env.VALIDATED_STORES || '').split(',');
+  return supportMatrix.filter(entry => entry.support_level === 'dedicated_validated'
+    || (['mercadolivre', 'magalu'].includes(entry.adapter) && verified.includes(entry.adapter)));
 }
 
 export function listSearchEnabledStoreIds() {

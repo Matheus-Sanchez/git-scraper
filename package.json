@@ -12,6 +12,7 @@
     "dev": "cross-env DEBUG=1 node src/scrape.js",
     "data:rebuild-index": "node scripts/rebuild_runs_index.mjs",
     "lint": "eslint --max-warnings=0 .github/scripts docs/*.js src test test_support scripts eslint.config.js",
+    "report:coverage": "node scripts/report_coverage.mjs",
     "validate:catalog": "node scripts/validate_catalog.mjs",
     "validate:history": "node scripts/validate_history.mjs",
     "test": "node --test --experimental-test-isolation=none test/catalog_schema.test.js test/dashboard_model.test.js test/data_integrity.test.js test/failure_classification.test.js test/heuristics.test.js test/issue_ingest_parser.test.js test/pool.test.js test/price_parse.test.js test/search_adapters.test.js test/search_engine.test.js test/search_ranking.test.js test/scrape_pipeline.test.js test/smoke_real.test.js test/storage_manifest.test.js",

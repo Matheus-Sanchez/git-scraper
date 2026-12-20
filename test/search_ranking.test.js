@@ -401,3 +401,179 @@ test('ranking accepts a B760M motherboard when the required chipset is B760', ()
   assert.equal(ranked.best?.attributes.chipset, 'b760');
   assert.equal(ranked.best?.rejected, false);
 });
+
+import { parseRequest, productLink } from '../docs/product.js';
+import { readDetail } from '../src/search/details.js';
+import { collectStore } from '../src/search/store_search.js';
+import { searchQueries } from '../src/search/recommendations.js';
+
+function candidate(title, index = 1, price = 50) {
+  return { title, price, store_id: 'kabum', store: 'KaBuM', url: 'https://www.kabum.com.br/produto/' + index };
+}
+
+test('cadastro por frase e link, preço por unidade, loja e domínio', () => {
+  const draft = parseRequest('Fralda Pampers G até R$ 1,20 por unidade');
+  assert.equal(draft.target_price, 1.2);
+  assert.equal(draft.unit_rule.basis, 'unit');
+  assert.equal(draft.category, 'higiene');
+  assert.equal(draft.required_attributes.size, 'G');
+  assert.equal(parseRequest('Teclado Logitech K835 até R$ 1.100,99').model, 'k835');
+  assert.equal(parseRequest('https://www.kabum.com.br/produto/105/logitech-k835?ref=test').name, 'logitech k835');
+  assert.equal(productLink('https://amazon.com.br/test/dp/B000000001?tag=foo').id, 'B000000001');
+  assert.equal(productLink('https://produto.mercadolivre.com.br/MLB-123-produto_JM').id, 'MLB-123');
+  assert.equal(productLink('https://www.magazineluiza.com.br/teclado/p/abc/in/teclado/').store, 'magalu');
+  for (const url of ['https://kabum.com.br.evil.test/produto/1','http://kabum.com.br/produto/1',
+    'https://user@kabum.com.br/produto/1','https://kabum.com.br/busca/test','https://localhost/produto/1']) {
+    assert.throws(() => parseRequest(url));
+  }
+});
+
+test('alternativas de fralda nunca trocam tamanho ou entram no preço exato', () => {
+  for (const brand of ['Babysec Galinha Pintadinha Ultrasec', 'Pom Pom Protek Proteção de Mãe', 'Turma da Mônica Baby']) {
+    const product = parseRequest('Fralda ' + brand + ' GG');
+    product.required_terms = ['fralda', brand];
+    const ranked = rankOffersForIntent(product, [
+      candidate('Fralda ' + brand + ' G 60 unidades'),
+      candidate('Fralda Pampers GG 50 unidades', 2),
+      candidate('Fralda Pampers XXG 50 unidades', 3),
+    ]);
+    assert.equal(ranked.best, null);
+    assert.equal(ranked.similar.length, 1);
+    assert.equal(ranked.similar[0].unit_price, 1);
+    assert.ok(ranked.similar[0].rejected);
+    assert.equal(rankOffersForIntent({ ...product, allow_similar: false }, ranked.offers).similar.length, 0);
+  }
+});
+
+test('similares exigem conector, geração, capacidade e layout confirmados', () => {
+  const cases = [
+    ['Pendrive SanDisk Ultra Luxe USB-C', 'Pendrive Novo Tipo A', 'Pendrive Novo Tipo C'],
+    ['Memória RAM Kingston DDR4 16GB', 'Memória RAM DDR5 16GB', 'Memória RAM Crucial DDR4 16GB'],
+    ['Teclado Logitech K835 TKL mecânico ABNT2', 'Teclado mecânico TKL ANSI', 'Teclado mecânico TKL ABNT2'],
+    ['Headset HyperX Cloud Stinger 2 50mm multiplataforma', 'Headset Gamer 50mm Xbox', 'Headset Genius 50mm multiplataforma'],
+  ];
+  for (const [query, bad, good] of cases) {
+    const intent = { ...parseRequest(query), required_terms: [query] };
+    const ranked = rankOffersForIntent(intent, [candidate(bad),candidate(good,2)]);
+    assert.equal(ranked.best, null);
+    assert.deepEqual(ranked.similar.map(o => o.title), [good], query);
+    assert.ok(searchQueries(intent).length <= 3);
+  }
+});
+
+test('anúncio original usa preço do produto, bloqueia redirecionamento e complementa plataforma', async () => {
+  const link = productLink('https://www.kabum.com.br/produto/1');
+  const request = { get: async (url, options) => {
+    assert.equal(url, link.url);
+    assert.equal(options.maxRedirects, 0);
+    return { status: () => 302, headers: () => ({ location: 'https://example.org/x' }), dispose() {} };
+  } };
+  assert.equal((await readDetail(request, link, 100)).error, 'unsafe_redirect');
+  request.get = async () => ({ status: () => 200, dispose() {}, text: async () =>
+    '<script type="application/ld+json">{"@type":"Product","name":"Headset HyperX Cloud Stinger 2","offers":{"priceCurrency":"BRL","price":"120.90"}}</script><div id="feature-bullets">PC, PS5 e Xbox</div>' });
+  const intent = { name: 'Headset HyperX Cloud Stinger 2', required_terms: ['hyperx','stinger 2'],
+    required_attributes: { platform: 'multiplataforma' }, original_url: link.url };
+  const params = { intent, context: { request }, storeId: link.store, env: { HTTP_TIMEOUT_MS: 1000 },
+    search: async () => ({ offers: [candidate(intent.name)] }) };
+  const result = await collectStore(params);
+  assert.equal(result.offers.length, 1);
+  const ranked = rankOffersForIntent(intent, result.offers);
+  assert.equal(ranked.best.price, 120.90);
+  assert.ok(ranked.best.original);
+  const enriched = await collectStore({ ...params, intent: { ...intent, original_url: undefined } });
+  assert.equal(rankOffersForIntent(intent, enriched.offers).best.price, 50);
+});
+
+test('variantes de monitores e cartões respeitam o tamanho, painel, capacidade e padrão', () => {
+  for (const [query, good, bad] of [
+    ['Monitor Acer 25 polegadas 144Hz IPS FHD', 'Monitor Dell 25" IPS 144Hz Full HD', 'Monitor Dell 24" IPS 144Hz Full HD'],
+    ['Cartão microSDXC SanDisk 128GB', 'Cartão microSDXC Samsung 128 GB', 'Cartão microSDXC Samsung 64GB'],
+  ]) {
+    const result = rankOffersForIntent(parseRequest(query), [candidate(good), candidate(bad, 2)]);
+    assert.equal(result.best, null);
+    assert.deepEqual(result.similar.map(o => o.title), [good]);
+  }
+});
+
+test('no máximo três alternativas distintas, nenhuma altera a cotação do pendrive USB-C', () => {
+  const intent = { name: 'SanDisk Flash Drive USB Tipo C Ultra Luxe',
+    required_terms: ['usb 3 2'], unit_rule: { basis: 'unit' } };
+  const raw = ['Sandisk Ultra Luxe', 'Sandisk Ultra Eco', 'Sandisk Ultra Eco', 'Kingston', 'X', 'Y', 'Z']
+    .map((model,i) => candidate('Pendrive USB 3.2 USB-C ' + model, i, 100 - i));
+  const result = rankOffersForIntent(intent, [...raw, candidate('Pendrive USB 3.2 USB-A Sandisk Ultra Luxe', 12)]);
+  assert.equal(result.best.price, 100);
+  assert.equal(result.best.unit_price, 100);
+  assert.equal(result.similar.length, 3);
+  assert.equal(new Set(result.similar.map(o => o.title)).size, 3);
+  assert.ok(result.similar.every(o => o.attributes.connector === 'usbc'));
+});
+
+test('preço por lenço usa o total do pacote sem multiplicar alegações de rendimento', () => {
+  for (const [title, quantity] of [
+    ['Lenços Umedecidos Huggies Rosto e Corpo Limpeza 4 x 48 Un', 192],
+    ['Lenços Umedecidos Pampers Higiene Completa - 48 lenços', 48],
+    ['Huggies Lenços Umedecidos Higiene Diária Rendem 2x Mais 88 Un', 88],
+    ['Lenços Umedecidos Huggies Puro e Natural 3×48 toalhas', 144],
+    ['Kit 2 Lenços Umedecidos Bebê Total 192 Un Aloe Vera', 192],
+    ['Kit 12 Lenços Umedecidos Pampers Higiene Completa c/ 48 Unidades cada', 576],
+    ['Kit Lenços Huggies Hidratação e Nutrição 4 Pacotes de 48 Unidades Cada', 192],
+    ['Lenços Umedecidos Huggies 4 pacotes de 48 unidades', 192],
+    ['Fraldas Joonya Pull-Up Pants Tamanho GG - Pacote com 6x23 unidades', 138],
+    ['Fralda infantil com 42 unids', 42],
+  ]) {
+    const attrs = extractOfferAttributes(title);
+    assert.equal(attrs.package_count, quantity, title);
+    assert.equal(computeUnitPrice(quantity * 0.2, attrs, { basis: 'unit' }), 0.2);
+  }
+});
+
+test('lenço no singular corresponde ao produto sem misturar linhas da mesma marca', () => {
+  const product = { name: 'Lenços Umedecidos Huggies Hidratação e Nutrição',
+    required_terms: ['lencos', 'umedecidos', 'huggies', 'hidratacao', 'nutricao'], unit_rule: { basis: 'unit' } };
+  const ranked = rankOffersForIntent(product, [
+    candidate('Lenço Umedecido Huggies Hidratação e Nutrição 192 Unidades'),
+    candidate('Lenços Umedecidos Huggies Higiene Diária 88 Un', 2),
+  ]);
+  assert.equal(ranked.accepted.length, 1);
+  assert.equal(ranked.best.normalized_quantity, 192);
+});
+
+test('a busca infantil GG exclui roupas, produtos adultos, tamanhos mistos e kits sem total claro', () => {
+  const product = { name: 'Fralda infantil', characteristics: 'Tamanho GG', required_terms: ['fralda'],
+    required_attributes: { child: true, size: 'GG' }, unit_rule: { basis: 'unit' } };
+  const offers = [
+    'Body Bebê Infantil Troco sua opinião por fraldas - TAMANHO GG 2 unidades',
+    'Fralda para adulto GG 50 unidades',
+    'Fralda calça geriátrica infantil GG 50 unidades',
+    'Fralda infantil XG 60 unidades',
+    'Fralda infantil X-GG 60 unidades',
+    'Fralda infantil XX-GG 50 unidades',
+    'Fralda bebê G/GG 36 unidades',
+    'Kit 3 Fraldas infantis GG 48 unidades',
+    'Fraldas Joonya Pull-Up Pants Tamanho GG - Pacote com 6x23 unidades',
+  ].map((title, i) => candidate(title, i));
+  const ranked = rankOffersForIntent(product, offers);
+  assert.deepEqual(ranked.accepted.map(o => o.title), [offers.at(-1).title]);
+  assert.equal(ranked.best.normalized_quantity, 138);
+  assert.deepEqual(ranked.similar, []);
+});
+
+test('fralda de vestir G mantém o estilo e o tamanho nas alternativas', () => {
+  const product = { name: 'Fralda Huggies Pants Supreme Care', characteristics: 'Tamanho G',
+    required_terms: ['fralda','huggies','supreme care'], unit_rule: { basis: 'unit' },
+    required_attributes: { child: true, size: 'G', diaper_style: 'pants' } };
+  const ranked = rankOffersForIntent(product, [
+    candidate('Fralda Huggies Supreme Care G 80 unidades'),
+    candidate('Fralda Huggies Supreme Care Pants GG 70 unidades',2),
+    candidate('Fralda Pampers Roupinha G 60 unidades',3),
+  ]);
+  assert.equal(ranked.best, null);
+  assert.deepEqual(ranked.similar.map(o => o.title), ['Fralda Pampers Roupinha G 60 unidades']);
+  const packs = rankOffersForIntent(product, [
+    candidate('Fralda Huggies Pants Supreme Care Tamanho G com 60 unidades', 1, 184.35),
+    candidate('Kit Fralda Huggies Roupinha Supreme Care G 240 unidades', 2, 405.16),
+    candidate('Fralda Huggies Supreme Care Pants GG 70 unidades', 3, 50),
+  ]);
+  assert.equal(packs.best.normalized_quantity, 240);
+  assert.equal(packs.best.unit_price, 1.69);
+});

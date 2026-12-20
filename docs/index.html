@@ -17,99 +17,199 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="./style.css?v=20260801a">
+    <link rel="stylesheet" href="./style.css?v=20261220a">
+    <link rel="stylesheet" href="./shop.css?v=2">
   </head>
   <body>
     <div class="bg-shape bg-shape-a" aria-hidden="true"></div>
     <div class="bg-shape bg-shape-b" aria-hidden="true"></div>
 
     <div class="app-shell">
-      <aside class="side-nav" aria-label="Navegação principal">
-        <div class="side-brand">
-          <strong>Git Scraper</strong>
-          <span>v2.4.0-stable</span>
-        </div>
-
-        <nav class="side-nav-links" aria-label="Seções">
-          <a class="is-active" href="#overview">Dashboard</a>
-          <a href="#diagnostics">Analytics</a>
-          <a href="#inventory">Intenções</a>
-          <a href="#history-section">Operações</a>
-        </nav>
-
-        <div class="side-nav-footer">
-          <button class="btn btn-primary side-cta" type="button" data-open-add-modal>+ Nova Busca</button>
-          <a href="./manage.html">Settings</a>
-          <a href="./data/latest.json" target="_blank" rel="noopener noreferrer">Documentation</a>
-        </div>
-      </aside>
-
       <div class="app-content">
-        <header class="topbar">
-          <div class="topbar-title">
-            <span class="topbar-icon" aria-hidden="true">$</span>
-            <strong>Operação de Preços</strong>
-          </div>
-
-          <nav class="topbar-nav" aria-label="Navegação do dashboard">
-            <a class="is-active" href="#overview">Resumo</a>
-            <a href="#diagnostics">Diagnósticos</a>
-            <a href="#history-section">Histórico</a>
-          </nav>
-
-          <div class="topbar-actions">
-            <label class="topbar-search" for="global-dashboard-search">
-              <span>Buscar produtos</span>
-              <input id="global-dashboard-search" type="search" placeholder="Buscar produtos...">
-            </label>
-            <a
-              id="latest-json-link"
-              class="btn btn-ghost"
-              href="./data/latest.json"
-              target="_blank"
-              rel="noopener noreferrer"
-            >latest.json</a>
-            <button class="btn btn-ghost theme-toggle" type="button" data-theme-toggle>Tema claro</button>
-            <button id="open-add-modal" class="btn btn-primary" type="button">Adicionar</button>
+        <header class="shop-header">
+          <div class="shop-bar">
+            <a class="wordmark" href="./index.html" aria-label="Git Scraper, ofertas">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <rect width="36" height="36" rx="11" fill="currentColor"/>
+                <path d="M9 12l7 7 4-4 7 7m-8 1h9v-9" fill="none" stroke="#111822" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>Git Scraper</a>
+            <nav class="shop-nav" aria-label="Seções">
+              <a href="#ofertas">Ofertas</a>
+              <a href="#inventory">Meus produtos</a>
+              <a href="#history-section">Histórico</a>
+              <a href="./manage.html">Gestão</a>
+              <a href="#overview">Diagnósticos</a>
+            </nav>
+            <button type="button" class="theme-control" data-theme-toggle>Tema claro</button>
+            <button id="open-add-modal" class="btn btn-primary add-btn" type="button">Adicionar</button>
           </div>
         </header>
-
     <main class="page">
-      <header class="hero hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Git Scraper</p>
-          <h1>Operação de Preços</h1>
-          <p class="subtitle">
-            GitHub Pages / Actions / JSON
-          </p>
-          <p class="warning">
-            Adicionar produto cria uma issue e o bot atualiza o catálogo automaticamente.
-          </p>
+      <section id="ofertas">
+        <div class="shop-title"><div><h1>Ofertas</h1><p class="updated" id="last-check" role="status">Carregando catálogo…</p></div>
+          <div class="shop-search"><input id="global-dashboard-search" type="search" aria-label="Buscar produtos" placeholder="Buscar produtos…"></div>
+        </div>
+        <div class="store-filters">
+          <div id="shelves" role="group" aria-label="Exibir produtos"></div>
+          <select id="shelf-category" aria-label="Categoria de produtos"><option value="">Todas as categorias</option></select>
+        </div>
+        <div id="offers-grid" class="shop-grid"></div>
+      </section>
+      <section id="inventory" class="card" aria-labelledby="table-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Catálogo ativo</p>
+            <h2 id="table-title">Meus produtos</h2>
+            <p id="table-filter-summary" class="section-note"></p>
+          </div>
+          <div class="shop-search"><input id="inventory-search" type="search" aria-label="Filtrar meus produtos" placeholder="Filtrar produtos…"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Produto</th>
+                <th>Loja</th>
+                <th>Valor exibido</th>
+                <th>Origem do valor</th>
+                <th>Unitário</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody">
+              <tr>
+                <td colspan="6">Carregando...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="history-section" class="card history-card" aria-labelledby="chart-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Análise</p>
+            <h2 id="chart-title">Histórico de preços</h2>
+          </div>
+          <select id="period" aria-label="Período do histórico"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option><option value="all">Tudo</option></select>
+        </div>
+        <div id="product-details"></div>
+
+        <div id="history-main" class="history-main">
+          <div id="history-scroll" class="history-scroll">
+            <div id="history-stage" class="history-stage">
+              <canvas id="history-chart" width="1200" height="420" role="img" aria-label="Histórico de preços do recorte atual">Seu navegador não oferece suporte ao gráfico histórico.</canvas>
+            </div>
+          </div>
+          <div id="history-hover-tooltip" class="chart-hover-tooltip" role="tooltip" aria-live="polite" hidden></div>
         </div>
 
-        <aside class="hero-rail">
-          <article class="hero-panel">
-            <div class="section-heading compact">
-            <div>
-              <p class="section-kicker">Pulse</p>
-              <h2>Saúde da Coleta</h2>
-            </div>
-              <span id="generated-at" class="meta-pill">Carregando...</span>
-            </div>
-            <div id="hero-metrics" class="hero-metrics-grid"></div>
-          </article>
-        </aside>
-      </header>
+        <section class="history-toolbar-panel compact-filter-panel" aria-label="Filtros do histórico">
+          <div class="filter-bar">
+            <label class="filter-field filter-search" for="dashboard-search">
+              <span>Buscar</span>
+              <input id="dashboard-search" type="search" placeholder="Produto, loja, categoria ou grupo">
+            </label>
 
-      <nav class="dashboard-nav" aria-label="Navegação do dashboard">
-        <a href="#overview">Resumo</a>
-        <a href="#diagnostics">Diagnósticos</a>
-        <a href="#insights">Oportunidades</a>
-        <a href="#history-section">Histórico</a>
-        <a href="#inventory">Produtos</a>
-      </nav>
+            <label class="filter-field" for="chart-scope">
+              <span>Modo</span>
+              <select id="chart-scope">
+                <option value="all-products">Todos os produtos</option>
+                <option value="by-category">Produtos por categoria</option>
+                <option value="comparison-group">Comparar lojas</option>
+                <option value="single-product">Produto específico</option>
+              </select>
+            </label>
 
-      <section id="overview" class="overview-layout" aria-label="Resumo geral">
+            <label class="filter-field" for="site-filter">
+              <span>Loja</span>
+              <select id="site-filter">
+                <option value="__all__">Todas</option>
+              </select>
+            </label>
+
+            <label class="filter-field" for="status-filter">
+              <span>Status</span>
+              <select id="status-filter">
+                <option value="__all__">Todos</option>
+                <option value="fresh_success">Coleta nova</option>
+                <option value="carried_forward">Reaproveitados</option>
+                <option value="hard_failure">Falhas definitivas</option>
+              </select>
+            </label>
+
+            <button id="dashboard-reset-filters" class="btn btn-ghost filter-reset" type="button">
+              Limpar
+            </button>
+          </div>
+
+              <label id="product-filter-card" class="filter-field filter-product" for="product-select" hidden>
+                <span>Produto</span>
+                <select id="product-select"></select>
+              </label>
+
+          <details id="advanced-filters" class="filter-drawer">
+            <summary>
+              <span>Ajustes</span>
+              <small>categoria, séries e zoom</small>
+            </summary>
+
+            <div class="filter-drawer-grid">
+              <label class="filter-field" for="history-category-filter">
+                <span>Categoria</span>
+                <select id="history-category-filter">
+                  <option value="__all__">Todas</option>
+                </select>
+              </label>
+
+              <div class="filter-tools">
+                <label class="toggle-chip" for="hide-legacy-series">
+                  <input id="hide-legacy-series" type="checkbox" checked>
+                  Ocultar séries legadas
+                </label>
+                <label class="toggle-chip" for="include-suspicious-series">
+                  <input id="include-suspicious-series" type="checkbox">
+                  Mostrar suspeitos/não verificados para auditoria
+                </label>
+              </div>
+
+              <div class="zoom-tools compact-zoom-tools" aria-label="Controles de zoom">
+                <button id="zoom-out" class="btn btn-ghost" type="button">Zoom -</button>
+                <button id="zoom-in" class="btn btn-ghost" type="button">Zoom +</button>
+                <button id="zoom-reset" class="btn btn-ghost" type="button">100%</button>
+              </div>
+            </div>
+          </details>
+
+          <div class="history-toolbar-footer">
+            <div id="active-filter-pills" class="filter-pill-row"></div>
+            <div id="toolbar-insights" class="toolbar-insights"></div>
+          </div>
+        </section>
+
+        <div class="history-detail-grid">
+          <section class="detail-panel detail-panel-primary">
+            <h3>Resumo do período</h3>
+            <div id="history-detail"></div>
+          </section>
+
+          <section class="detail-panel detail-panel-secondary">
+            <h3>Coletas do dia</h3>
+            <div id="history-run-drilldown" class="run-drilldown"></div>
+          </section>
+
+          <section class="detail-panel detail-panel-tertiary">
+            <h3>Legenda e Categorias</h3>
+            <div id="category-legend" class="category-legend"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="diag-head" id="overview">
+        <h2>Diagnósticos</h2><span id="generated-at"></span>
+        <a id="latest-json-link" href="./data/latest.json" target="_blank" rel="noopener noreferrer">Dados da coleta</a>
+        <div id="hero-metrics" class="hero-metrics-grid"></div>
+      </section>
+      <section class="overview-layout" aria-label="Resumo geral">
         <article class="card narrative-panel" aria-labelledby="overview-title">
           <div class="section-heading">
             <div>
@@ -118,6 +218,7 @@
             </div>
             <span id="overview-status" class="meta-pill">Carregando...</span>
           </div>
+          <p id="daily-coverage" class="section-note"></p>
           <p id="overall-narrative" class="narrative-copy">Carregando resumo...</p>
           <div id="run-health-strip" class="health-strip" aria-label="Indicadores principais"></div>
         </article>
@@ -227,152 +328,6 @@
         </article>
       </section>
 
-      <section id="history-section" class="card history-card" aria-labelledby="chart-title">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">Análise</p>
-            <h2 id="chart-title">Histórico de Preços</h2>
-          </div>
-        </div>
-
-        <section class="history-toolbar-panel compact-filter-panel" aria-label="Filtros do histórico">
-          <div class="filter-bar">
-            <label class="filter-field filter-search" for="dashboard-search">
-              <span>Buscar</span>
-              <input id="dashboard-search" type="search" placeholder="Produto, loja, categoria ou grupo">
-            </label>
-
-            <label class="filter-field" for="chart-scope">
-              <span>Modo</span>
-              <select id="chart-scope">
-                <option value="all-products">Todos os produtos</option>
-                <option value="by-category">Produtos por categoria</option>
-                <option value="comparison-group">Comparar equivalentes</option>
-                <option value="single-product">Produto específico</option>
-              </select>
-            </label>
-
-            <label class="filter-field" for="site-filter">
-              <span>Loja</span>
-              <select id="site-filter">
-                <option value="__all__">Todas</option>
-              </select>
-            </label>
-
-            <label class="filter-field" for="status-filter">
-              <span>Status</span>
-              <select id="status-filter">
-                <option value="__all__">Todos</option>
-                <option value="fresh_success">Coleta nova</option>
-                <option value="carried_forward">Reaproveitados</option>
-                <option value="hard_failure">Falhas definitivas</option>
-              </select>
-            </label>
-
-            <button id="dashboard-reset-filters" class="btn btn-ghost filter-reset" type="button">
-              Limpar
-            </button>
-          </div>
-
-          <details id="advanced-filters" class="filter-drawer">
-            <summary>
-              <span>Ajustes</span>
-              <small>categoria, produto, séries e zoom</small>
-            </summary>
-
-            <div class="filter-drawer-grid">
-              <label class="filter-field" for="history-category-filter">
-                <span>Categoria</span>
-                <select id="history-category-filter">
-                  <option value="__all__">Todas</option>
-                </select>
-              </label>
-
-              <label id="product-filter-card" class="filter-field filter-product" for="product-select" hidden>
-                <span>Produto</span>
-                <select id="product-select"></select>
-              </label>
-
-              <div class="filter-tools">
-                <label class="toggle-chip" for="hide-legacy-series">
-                  <input id="hide-legacy-series" type="checkbox" checked>
-                  Ocultar séries legadas
-                </label>
-                <label class="toggle-chip" for="include-suspicious-series">
-                  <input id="include-suspicious-series" type="checkbox">
-                  Mostrar suspeitos/não verificados para auditoria
-                </label>
-              </div>
-
-              <div class="zoom-tools compact-zoom-tools" aria-label="Controles de zoom">
-                <button id="zoom-out" class="btn btn-ghost" type="button">Zoom -</button>
-                <button id="zoom-in" class="btn btn-ghost" type="button">Zoom +</button>
-                <button id="zoom-reset" class="btn btn-ghost" type="button">100%</button>
-              </div>
-            </div>
-          </details>
-
-          <div class="history-toolbar-footer">
-            <div id="active-filter-pills" class="filter-pill-row"></div>
-            <div id="toolbar-insights" class="toolbar-insights"></div>
-          </div>
-        </section>
-
-        <div id="history-main" class="history-main">
-          <div id="history-scroll" class="history-scroll">
-            <div id="history-stage" class="history-stage">
-              <canvas id="history-chart" width="1200" height="420" role="img" aria-label="Histórico de preços do recorte atual">Seu navegador não oferece suporte ao gráfico histórico.</canvas>
-            </div>
-          </div>
-          <div id="history-hover-tooltip" class="chart-hover-tooltip" role="tooltip" aria-live="polite" hidden></div>
-        </div>
-
-        <div class="history-detail-grid">
-          <section class="detail-panel detail-panel-primary">
-            <h3>Resumo do Recorte</h3>
-            <div id="history-detail"></div>
-          </section>
-
-          <section class="detail-panel detail-panel-secondary">
-            <h3>Runs do Dia</h3>
-            <div id="history-run-drilldown" class="run-drilldown"></div>
-          </section>
-
-          <section class="detail-panel detail-panel-tertiary">
-            <h3>Legenda e Categorias</h3>
-            <div id="category-legend" class="category-legend"></div>
-          </section>
-        </div>
-      </section>
-
-      <section id="inventory" class="card" aria-labelledby="table-title">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">Operação</p>
-            <h2 id="table-title">Intenções e Melhor Oferta</h2>
-            <p id="table-filter-summary" class="section-note"></p>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Intenção</th>
-                <th>Loja</th>
-                <th>Valor exibido</th>
-                <th>Origem do valor</th>
-                <th>Unitário</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="products-tbody">
-              <tr>
-                <td colspan="6">Carregando...</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
     </main>
       </div>
     </div>
@@ -381,39 +336,17 @@
       <div class="modal-overlay" data-close-modal="true"></div>
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
         <div class="modal-header">
-          <h2 id="add-modal-title">Adicionar Produto</h2>
+          <h2 id="add-modal-title">Adicionar produto</h2>
           <button id="close-add-modal" class="icon-btn" type="button" aria-label="Fechar">x</button>
         </div>
 
-        <form id="add-product-form" class="form-grid">
-          <label>
-            Repositório GitHub (owner/repo)
-            <input type="text" id="ap-repo" required>
-          </label>
-
-          <div class="batch-toolbar full-width">
-            <div>
-              <strong>Lote de intenções</strong>
-              <p class="section-note">
-                Um único envio abre uma única issue e o workflow aplica tudo no mesmo commit.
-                Cadastre o que procurar; as URLs serão descobertas automaticamente por loja.
-              </p>
-            </div>
-            <button id="ap-add-item" type="button" class="btn btn-ghost">Adicionar mais um</button>
-          </div>
-
-          <div id="ap-items" class="batch-items full-width"></div>
-          <datalist id="ap-category-list"></datalist>
-
-          <div class="form-actions full-width">
-            <button type="submit" class="btn btn-primary">Abrir Issue no GitHub</button>
-          </div>
+        <form id="add-product-form" class="shop-form">
         </form>
       </div>
     </div>
 
-    <script src="./vendor/visuals-runtime.js?v=20260801a"></script>
-    <script src="./theme.js?v=20260801a"></script>
-    <script type="module" src="./app.js?v=20260801a"></script>
+    <script src="./vendor/visuals-runtime.js?v=20261220a"></script>
+    <script src="./theme.js?v=20261220a"></script>
+    <script type="module" src="./app.js?v=20261220a"></script>
   </body>
 </html>

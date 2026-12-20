@@ -197,3 +197,67 @@ test('mutateProducts aborts batch when one operation fails', () => {
   assert.equal(result.status, 'invalid');
   assert.match(result.message, /Operacao 2\/2 falhou/);
 });
+
+import { canApplyIssue } from '../.github/scripts/catalog_access.mjs';
+import { ingestIssueEvent } from '../.github/scripts/ingest_issue.mjs';
+import { makeTempDataRoot, withDataRoot, writeProducts, readJson } from '../test_support/data_root.js';
+
+test('owner identity, revision, editor and initiator are required even on replay', async () => {
+  const id = 105324664;
+  const issue = { id: 4, state: 'open', user: { id }, title: '[ADD PRODUCT] Test', updated_at: 't1',
+    body: ['```json', JSON.stringify({ name: 'Memória', category: 'hardware' }), '```'].join('\n') };
+  const event = { issue, original: { ...issue }, action: 'opened', repositoryId: 1170454127, ownerId: id,
+    actorId: id, triggeringId: id, senderId: id, editorId: id };
+  for (const key of ['ownerId', 'actorId', 'triggeringId', 'senderId', 'editorId', 'repositoryId']) {
+    assert.equal(canApplyIssue({ ...event, manual: true, [key]: 12 }), false);
+  }
+  assert.equal(canApplyIssue({ ...event, manual: true, original: undefined }), true);
+  assert.equal(canApplyIssue({ ...event, issue: { ...issue, user: { id: 22 } } }), false);
+  assert.equal(canApplyIssue({ ...event, issue: { ...issue, body: 'changed' } }), false);
+  assert.equal(canApplyIssue({ ...event, issue: { ...issue, updated_at: 't2' } }), false);
+  const root = await makeTempDataRoot();
+  await withDataRoot(root, async () => {
+    await writeProducts(root, []);
+    assert.equal((await ingestIssueEvent({ ...event, actorId: 22 })).status, 'skipped');
+    assert.deepEqual(await readJson(root, 'data/products.json'), []);
+    assert.equal((await ingestIssueEvent(event)).status, 'success');
+    assert.deepEqual(await readJson(root, 'data/products.json'), await readJson(root, 'docs/data/products.json'));
+  });
+});
+
+test('alterações preservam ID, rejeitam link duplicado e permitem remover a meta', () => {
+  const link = 'https://www.kabum.com.br/produto/1/teclado';
+  const add = { action: 'add', name: 'Teclado K835', category: 'perifericos', target_price: 200, original_url: link, allow_similar: false };
+  const { products } = mutateProducts([], add);
+  assert.equal(products[0].allow_similar, false);
+  assert.equal(products[0].target_price, 200);
+  assert.equal(mutateProducts(products, { ...add, name: 'Outro', original_url: link + '?ref=foo' }).status, 'duplicate');
+  const edit = mutateProducts(products, { action: 'edit', product_id: products[0].id, clear: ['target_price'] });
+  assert.equal(edit.products[0].target_price, undefined);
+  assert.equal(edit.products[0].original_url, link);
+  assert.equal(edit.products[0].id, products[0].id);
+});
+
+test('a confirmação consulta autor, último editor e versão atual também no replay manual', async () => {
+  const { checkedEvent } = await import('../.github/scripts/catalog_access.mjs');
+  const user = { id: 105324664 };
+  const issue = { user, state: 'open', title: 'Produto', body: 'Dados', updated_at: 'hoje' };
+  const revision = { ...issue, lastEditedAt: 'hoje', editor: { databaseId: user.id } };
+  const input = {
+    context: { eventName: 'workflow_dispatch', repo: { owner: 'Matheus-Sanchez', repo: 'git-scraper' },
+      payload: { sender: user, repository: { id: 1170454127, owner: user } } },
+    github: {
+      rest: { issues: { get: async () => ({ data: issue }) }, users: { getByUsername: async () => ({ data: user }) } },
+      graphql: async () => ({ repository: { issue: revision } }),
+    },
+    triggeringActor: 'Matheus-Sanchez', actorId: String(user.id), number: 10,
+  };
+  assert.ok(await checkedEvent(input));
+  revision.editor.databaseId = 88;
+  assert.equal(await checkedEvent(input), null);
+  revision.editor = null;
+  assert.equal(await checkedEvent(input), null);
+  revision.lastEditedAt = null;
+  revision.body = 'outra versão';
+  assert.equal(await checkedEvent(input), null);
+});

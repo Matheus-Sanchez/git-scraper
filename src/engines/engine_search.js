@@ -2,7 +2,8 @@ import { chromium } from 'playwright';
 import { runWithPool, sleep } from '../utils/pool.js';
 import { classifyPlaywrightFailure, mergeFailureMetadata } from '../utils/failure.js';
 import { getSearchStoreAdapter } from '../search/store_adapters.js';
-import { buildSearchQuery } from '../search/text.js';
+import { collectStore, storeQueue } from '../search/store_search.js';
+import { productLink } from '../../docs/product.js';
 import { rankOffersForIntent } from '../search/ranking.js';
 import {
   getStoreSupportById,
@@ -145,7 +146,10 @@ function enabledStoresForIntent(intent, allowedStoreIds) {
       .map((storeId) => String(storeId || '').trim().toLowerCase())
       .filter((storeId) => isKnownStoreId(storeId)))
     : null;
-  return [...new Set((intent?.stores || []).filter((storeId) => (
+  const selected = [...(intent?.stores || [])];
+  const original = productLink(intent.original_url);
+  if (original) selected.push(original.store);
+  return [...new Set(selected.filter((storeId) => (
     explicitAllowlist ? explicitAllowlist.has(storeId) : isSearchEnabledStoreId(storeId)
   )))];
 }
@@ -207,7 +211,7 @@ function primaryRankingFailure(rawOffers, storeErrors) {
 
 async function fetchStoreOffers({
   browser,
-  intent,
+  query,
   storeId,
   env,
   engineName,
@@ -215,7 +219,6 @@ async function fetchStoreOffers({
   sharedContext = null,
 }) {
   const adapter = getSearchStoreAdapter(storeId);
-  const query = buildSearchQuery(intent);
   const searchUrl = adapter.buildSearchUrl(query);
   const fetchedAt = new Date().toISOString();
   let context;
@@ -228,6 +231,13 @@ async function fetchStoreOffers({
       waitUntil: 'domcontentloaded',
       timeout: env.HTTP_TIMEOUT_MS + 10000,
     });
+    const status = response?.status?.();
+    if (status >= 400) {
+      const code = status === 429 ? 'rate_limited' : status === 403 ? 'captcha_or_block' : 'store_http_error';
+      return { offers: [], failure: toFailure(code, 'HTTP ' + status, {
+        store_id: storeId, http_status: status, search_url: searchUrl,
+      }) };
+    }
     await sleepFn(900);
     const html = await page.content();
 
@@ -256,7 +266,7 @@ async function fetchStoreOffers({
         offers: [],
         failure: classified
           ? mergeFailureMetadata(classified, { store_id: storeId, search_url: searchUrl, http_status: httpStatus })
-          : toFailure('no_search_offers', 'No usable offers were found in the search results', {
+          : toFailure('extraction_failed', 'No usable offers were found in the search results', {
             store_id: storeId,
             search_url: searchUrl,
             http_status: httpStatus,
@@ -376,7 +386,8 @@ async function runWithBrowser(intents, {
       }
     }
 
-    const results = await runWithPool(intents, env.CONCURRENCY, async (intent) => {
+    const queue = storeQueue();
+    const results = await runWithPool(intents, engineName === LIGHTPANDA_ENGINE ? 1 : env.CONCURRENCY, async (intent) => {
       const startedAt = Date.now();
       const storeErrors = [];
       const rawOffers = [];
@@ -387,21 +398,24 @@ async function runWithBrowser(intents, {
         disabled_stores: (intent.stores || []).filter((storeId) => !enabledStores.includes(storeId)),
       });
 
+      const stats = new Map();
       for (const storeId of enabledStores) {
-        const storeOutcome = await fetchStoreOffers({
-          browser,
-          intent,
-          storeId,
-          env,
-          engineName,
-          sleepFn,
-          sharedContext: sharedContext?.context || null,
-        });
-
+        const storeOutcome = await queue(storeId, async pause => {
+          const context = sharedContext?.context || await browser.newContext(contextOptions({ env, engineName }));
+          try {
+            return await collectStore({
+              intent, storeId, env, pause, engineName, context,
+              search: query => fetchStoreOffers({ browser, query, storeId, env, engineName, sleepFn, sharedContext: context }),
+            });
+          } finally {
+            if (!sharedContext) await context.close().catch(() => undefined);
+          }
+        }).catch(error => ({ offers: [], failure: {
+          ...toFailure('browser_context_failed', String(error.message || error)), store_id: storeId,
+        } }));
+        stats.set(storeId, { searches: storeOutcome.searches || 0, original_status: storeOutcome.originalStatus });
         rawOffers.push(...storeOutcome.offers);
-        if (storeOutcome.failure) {
-          storeErrors.push(storeOutcome.failure);
-        }
+        if (storeOutcome.failure) storeErrors.push(storeOutcome.failure);
       }
 
       const ranking = rankOffersForIntent(intent, rawOffers, {
@@ -414,6 +428,7 @@ async function runWithBrowser(intents, {
         ranking,
         engineName,
       });
+      for (const outcome of storeOutcomes) Object.assign(outcome, stats.get(outcome.store_id));
       const elapsedMs = Date.now() - startedAt;
 
       if (!ranking.best) {
@@ -428,12 +443,14 @@ async function runWithBrowser(intents, {
           rejected_offers: ranking.rejected_count,
           store_errors: storeErrors,
           store_outcomes: storeOutcomes,
+          similar: ranking.similar,
           offers: ranking.offers,
           ...primaryRankingFailure(rawOffers, storeErrors),
         };
       }
 
       const result = buildBestResult(intent, ranking.best, engineName, storeOutcomes);
+      result.similar = ranking.similar;
 
       log.product('info', intent, 'Search success', {
         store_id: result.store_id,
@@ -474,6 +491,12 @@ export async function runSearchEngine(intents, {
   browserFactories = {},
   allowedStoreIds,
 } = {}) {
+  if (env.SEARCH_ENGINE !== 'lightpanda' && env.SEARCH_ENGINE !== 'lightpanda-fallback') {
+    return runWithBrowser(intents, {
+      env, logger, sleepFn, allowedStoreIds, engineName: CHROMIUM_ENGINE,
+      browserFactory: browserFactories.chromium || (() => chromium.launch({ headless: true })),
+    });
+  }
   const lightpandaAttempts = await runWithBrowser(intents, {
     env,
     logger,
@@ -488,7 +511,7 @@ export async function runSearchEngine(intents, {
     .filter((attempt) => !attempt.ok)
     .map((attempt) => attempt.product);
 
-  if (failedIntents.length === 0) {
+  if (env.SEARCH_ENGINE === 'lightpanda' || failedIntents.length === 0) {
     return lightpandaAttempts;
   }
 

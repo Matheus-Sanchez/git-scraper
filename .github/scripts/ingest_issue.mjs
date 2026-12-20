@@ -1,6 +1,6 @@
-import { appendFile, readFile } from 'node:fs/promises';
+import { productLink } from '../../docs/product.js';
+import { canApplyIssue } from './catalog_access.mjs';
 import { createHash } from 'node:crypto';
-import { pathToFileURL } from 'node:url';
 import { ZodError } from 'zod';
 import { readProducts, writeProducts } from '../../src/io/products.js';
 import {
@@ -165,12 +165,19 @@ export function normalizeAction(value) {
   return 'invalid';
 }
 
+const shoppingKeys = ['original_url', 'target_price', 'allow_similar', 'brand', 'model'];
+function shoppingFields(payload) {
+  return Object.fromEntries(shoppingKeys.filter(key => payload[key] !== undefined).map(key => [key, payload[key]]));
+}
+
 function normalizeMutationPayload(rawPayload, action) {
   try {
     return {
       ok: true,
       payload: validateNormalizedMutation({
         action,
+        ...shoppingFields(rawPayload),
+        clear: rawPayload.clear,
         id: rawPayload.id,
         product_id: rawPayload.product_id,
         name: rawPayload.name !== undefined ? String(rawPayload.name).trim() : undefined,
@@ -227,6 +234,7 @@ export function validateAndBuildProduct(rawPayload) {
 
   try {
     const product = parseStoredProduct({
+      ...shoppingFields(rawPayload),
       id,
       name,
       characteristics,
@@ -250,7 +258,12 @@ export function validateAndBuildProduct(rawPayload) {
 
 export function detectDuplicate(products, productToInsert) {
   const candidateKey = intentKey(productToInsert);
-  return products.find((existing) => intentKey(existing) === candidateKey);
+  const link = productLink(productToInsert.original_url);
+  return products.find(existing => {
+    const other = productLink(existing.original_url);
+    return (productToInsert.id && existing.id === productToInsert.id) || intentKey(existing) === candidateKey
+      || (link && link.store === other?.store && link.id === other.id);
+  });
 }
 
 function decodeTitleFallback(title) {
@@ -278,7 +291,8 @@ function findProductIndex(products, payload) {
 }
 
 function applyEdit(existing, payload) {
-  const draft = { ...existing };
+  const draft = { ...existing, ...shoppingFields(payload) };
+  for (const field of payload.clear || []) delete draft[field];
 
   for (const field of [
     'name',
@@ -395,7 +409,7 @@ function mutateSingleProductAction(products, rawPayload, issueTitle = '') {
     return { ok: false, status: 'invalid', message: edited.error };
   }
 
-  const duplicate = products.find((item) => item.id !== target.id && intentKey(item) === intentKey(edited.product));
+  const duplicate = detectDuplicate(products.filter(item => item.id !== target.id), edited.product);
   if (duplicate) {
     return {
       ok: false,
@@ -491,26 +505,11 @@ export function mutateProducts(products, rawPayload, issueTitle = '') {
   return mutateSingleProductAction(products, payload, issueTitle);
 }
 
-async function writeOutput(key, value) {
-  const outputPath = process.env.GITHUB_OUTPUT;
-  if (!outputPath) return;
-
-  const safe = String(value ?? '');
-  await appendFile(outputPath, `${key}<<__EOF__\n${safe}\n__EOF__\n`);
-}
-
-async function finish(status, message, productId = '') {
-  await writeOutput('status', status);
-  await writeOutput('message', message);
-  await writeOutput('product_id', productId);
-}
-
 export async function ingestIssueEvent(eventPayload) {
-  const issue = eventPayload?.issue;
-  if (!issue) {
-    return { status: 'error', message: 'Missing issue payload in event', product_id: '' };
+  if (!canApplyIssue(eventPayload)) {
+    return { status: 'skipped', message: 'Alteração sem autorização do proprietário.', product_id: '' };
   }
-
+  const issue = eventPayload.issue;
   const parse = parseIssuePayload(issue.body || '');
   if (!parse.ok) {
     return { status: 'invalid', message: parse.error, product_id: '' };
@@ -533,30 +532,4 @@ export async function ingestIssueEvent(eventPayload) {
     message: mutation.message,
     product_id: mutation.product_id || '',
   };
-}
-
-async function main() {
-  try {
-    const eventPath = process.env.GITHUB_EVENT_PATH;
-    if (!eventPath) {
-      await finish('error', 'GITHUB_EVENT_PATH is not available');
-      return;
-    }
-
-    const raw = await readFile(eventPath, 'utf8');
-    const eventPayload = JSON.parse(raw);
-    const result = await ingestIssueEvent(eventPayload);
-    await finish(result.status, result.message, result.product_id || '');
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    await finish('error', message);
-  }
-}
-
-const isDirectRun = process.argv[1]
-  ? import.meta.url === pathToFileURL(process.argv[1]).href
-  : false;
-
-if (isDirectRun) {
-  main();
 }

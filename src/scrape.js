@@ -32,8 +32,13 @@ function buildEngineSummary(attempts) {
   };
 }
 
+function collectionMetadata() {
+  return { collection_version: 2, scheduled: process.env.GITHUB_EVENT_NAME === 'schedule' };
+}
+
 function buildEmptySummary(startedAt) {
   return {
+    ...collectionMetadata(),
     total_products: 0,
     success_count: 0,
     failure_count: 0,
@@ -52,6 +57,7 @@ function toFailureEntry(intent, attempts) {
     name: intent.name,
     characteristics: intent.characteristics || '',
     status: 'failed',
+    similar: lastErrorAttempt?.similar || [],
     fetched_at: new Date().toISOString(),
     attempts: attempts.map((item) => ({
       engine: item.engine,
@@ -315,9 +321,9 @@ export async function runScrape({
     run_date: runDate,
     concurrency: runtimeEnv.CONCURRENCY,
     timeout_ms: runtimeEnv.HTTP_TIMEOUT_MS,
-    lightpanda_cdp_url: runtimeEnv.LIGHTPANDA_CDP_URL,
+    search_engine: runtimeEnv.SEARCH_ENGINE || 'chromium',
     top_n_per_store: runtimeEnv.SEARCH_TOP_N_PER_STORE,
-    chromium_fallback: true,
+
   });
 
   let products;
@@ -403,6 +409,7 @@ export async function runScrape({
     .sort((a, b) => a.name.localeCompare(b.name));
 
   const summary = {
+    ...collectionMetadata(),
     total_products: activeProducts.length,
     success_count: successes.length,
     failure_count: failures.length,

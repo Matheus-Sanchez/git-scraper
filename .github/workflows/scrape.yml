@@ -11,10 +11,11 @@ concurrency:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   scrape:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:
@@ -39,25 +40,10 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install chromium
 
-      - name: Start Lightpanda CDP server
-        continue-on-error: true
-        run: docker run -d --name lightpanda -p 127.0.0.1:9222:9222 lightpanda/browser:nightly
-
-      - name: Probe Lightpanda readiness
-        shell: bash
-        run: |
-          for attempt in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:9222/json/version >/dev/null; then
-              echo "Lightpanda CDP is ready"
-              exit 0
-            fi
-            if [ "$(docker inspect -f '{{.State.Running}}' lightpanda 2>/dev/null || true)" != "true" ]; then
-              break
-            fi
-            sleep 1
-          done
-          echo "::warning::Lightpanda readiness probe failed; scraper will report the degradation and fall back to Chromium"
-          docker logs lightpanda || true
+      - name: Check scheduled validation history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/validated_stores.mjs >> "$GITHUB_ENV"
 
       - name: Run scraper
         id: scraper
@@ -68,7 +54,7 @@ jobs:
           CONCURRENCY: ${{ vars.CONCURRENCY }}
           USER_AGENT: ${{ vars.USER_AGENT }}
           PROXY_URL: ${{ secrets.PROXY_URL }}
-          LIGHTPANDA_CDP_URL: ws://127.0.0.1:9222
+          SEARCH_ENGINE: chromium
           SEARCH_TOP_N_PER_STORE: ${{ vars.SEARCH_TOP_N_PER_STORE }}
         run: npm run scrape
 
@@ -76,6 +62,10 @@ jobs:
         id: validate_history
         if: always()
         run: npm run test:data
+
+      - name: Summarize 14 daily collections
+        if: always() && steps.validate_history.outcome == 'success'
+        run: npm run --silent report:coverage >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit data changes
         if: always() && steps.validate_history.outcome == 'success'

@@ -176,6 +176,7 @@ test('saúde da loja mantém carried-forward e falha do mesmo produto em um úni
 
 test('oportunidades exigem coleta atual e usam preço unitário quando há regra de unidade', () => {
   const payloads = [
+    { price: 45, unitPrice: 4.5 },
     { price: 50, unitPrice: 5 },
     { price: 60, unitPrice: 4 },
     { price: 90, unitPrice: 3 },
@@ -189,11 +190,12 @@ test('oportunidades exigem coleta atual e usam preço unitário quando há regra
   assert.equal(opportunities[0].total_price, 90);
   assert.equal(opportunities[0].baseline, 4.5);
   assert.equal(opportunities[0].metric, 'unit_price');
-  assert.equal(opportunities[0].date, '2026-06-03');
+  assert.equal(opportunities[0].date, '2026-06-04');
+  assert.deepEqual(buildOpportunities(buildHistoryModel({ products: [products[0]], runs: payloads.slice(1) })), []);
 
   const staleModel = buildHistoryModel({
     products: [products[0]],
-    runs: [...payloads, run('2026-06-04', {
+    runs: [...payloads, run('2026-06-05', {
       results: [{ product_id: 'coffee', title: 'Cafe Especial', price: 90, unit_price: 3, status: 'carried_forward' }],
     })],
   });
@@ -651,4 +653,40 @@ test('estado operacional cobre manifestos legados, payload parcial e metadados f
   assert.equal(missing.run.failures.length, 2);
   assert.match(missing.run.failures[0].error_detail, /Falha global/);
   assert.equal(missing.run.failures[0].error_code, 'run_payload_unavailable');
+});
+
+test('cobertura de 14 dias separa exatos de similares e ignora manuais e reaproveitamentos', async () => {
+  const { coverageReport } = await import('../docs/coverage.js');
+  const daily = run_date => ({
+    run_date, summary: { scheduled: true, collection_version: 2, total_products: 10 },
+    results: [
+      ...Array.from({ length: 8 }, (_, product_id) => ({ product_id, status: 'ok', observation_status: 'fresh_success', price: 20 })),
+      { product_id: 8, status: 'carried_forward', price: 30 },
+      { product_id: 9, status: 'ok', observation_status: 'fresh_success', price: 200, unverified: true },
+    ],
+    failures: [{ product_id: 8, similar: [{ classification: 'similar', price: 19 }] }],
+  });
+  const runs = Array.from({ length: 13 }, (_, day) => daily(day));
+  runs.push(daily(12), { ...daily(13), summary: { scheduled: false } });
+  assert.equal(coverageReport({ runs }).complete, false);
+  runs.push(daily(13));
+  const report = coverageReport({ runs });
+  assert.equal(report.met, true);
+  assert.equal(report.exact, 112);
+  assert.equal(report.covered, 126);
+  runs[0].results[0].suspicious = true;
+  assert.equal(coverageReport({ runs }).met, false);
+});
+
+test('histórico distingue configurações de um mesmo modelo sem renomear o cadastro', () => {
+  const products = [
+    { id: 'a', name: 'Acer Aspire GO 15', characteristics: '8GB RAM' },
+    { id: 'b', name: 'Acer Aspire Go 15', characteristics: '16GB RAM' },
+    { id: 'c', name: 'Monitor', characteristics: '25 polegadas' },
+  ];
+  const { histories, productsById } = buildHistoryModel({ products });
+  assert.equal(histories.get('a').name, 'Acer Aspire GO 15 · 8GB RAM');
+  assert.equal(histories.get('b').name, 'Acer Aspire Go 15 · 16GB RAM');
+  assert.equal(histories.get('c').name, 'Monitor');
+  assert.equal(productsById.get('b').name, products[1].name);
 });

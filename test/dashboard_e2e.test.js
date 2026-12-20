@@ -8,8 +8,9 @@ import { chromium } from 'playwright';
 import { selectRecentRunFiles } from '../docs/dashboard-model.js';
 
 const docsRoot = path.resolve('docs');
-const DASHBOARD_ASSET_VERSION = '20260801a';
+const DASHBOARD_ASSET_VERSION = '20261220a';
 const mimeTypes = {
+  '.svg': 'image/svg+xml',
   '.css': 'text/css; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -302,6 +303,8 @@ test('dashboard desenha cinco gráficos e mantém controles funcionais sob subpa
     const expectedRunFiles = selectRecentRunFiles(fixtureManifest, 30);
     assert.equal(runRequests.size, expectedRunFiles.length, 'o app deve baixar somente os runs selecionados no manifesto');
 
+    await page.locator('.shop-nav [href="#overview"]').click();
+    await page.waitForSelector('#hero-metrics');
     const chartIds = [
       'store-health-chart',
       'engine-health-chart',
@@ -354,6 +357,8 @@ test('dashboard desenha cinco gráficos e mantém controles funcionais sob subpa
     assert.match(riskText, /Echo Pop/);
     assert.equal(await page.locator('#products-tbody img').count(), 0, 'títulos coletados precisam permanecer escapados');
     assert.equal(await page.locator('a[href^="javascript:"], a[href^="data:"]').count(), 0, 'links coletados exigem http(s)');
+    await page.locator('.shop-nav [href="#inventory"]').click();
+    await page.waitForSelector('#products-tbody');
     const carriedRowText = await page.locator('#products-tbody tr[data-product-id="speaker"]').innerText();
     assert.match(carriedRowText, /Reaproveitado após falha/i);
     assert.match(carriedRowText, /Valor histórico reaproveitado/);
@@ -369,6 +374,11 @@ test('dashboard desenha cinco gráficos e mantém controles funcionais sob subpa
     assert.ok(snapshot.datasets.some((dataset) => dataset.label === 'Produto Falhou' && dataset.data.at(-1) === null));
     assert.ok(!snapshot.datasets.some((dataset) => dataset.label === 'Produto Legado'));
 
+    await page.locator('.shop-nav [href="#history-section"]').click();
+    await page.waitForSelector('#history-chart');
+    assert.equal(await page.locator('#chart-scope').inputValue(), 'single-product');
+    await page.click('#dashboard-reset-filters');
+    await waitForHistoryState(page);
     const coffeePoint = await page.locator('#history-chart').evaluate((canvas) => {
       const chart = canvas.__dashboardChart;
       const datasetIndex = chart.config.data.datasets.findIndex((dataset) => dataset.label === 'Café Especial');
@@ -485,6 +495,8 @@ test('dashboard desenha cinco gráficos e mantém controles funcionais sob subpa
     assert.equal(initialCanvasPixel[3], 255);
     assert.equal(updatedCanvasPixel[3], 255);
 
+    await page.locator('.shop-nav [href="#inventory"]').click();
+    await page.waitForSelector('#products-tbody');
     const firstRow = page.locator('#products-tbody tr[data-product-id="coffee"]');
     await firstRow.focus();
     await page.keyboard.press('Enter');
@@ -495,7 +507,7 @@ test('dashboard desenha cinco gráficos e mantém controles funcionais sob subpa
     await page.waitForFunction(() => document.activeElement?.id === 'close-add-modal');
     assert.equal(await page.locator('.app-shell').evaluate((element) => element.inert), true);
     await page.keyboard.press('Shift+Tab');
-    assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), 'Abrir Issue no GitHub');
+    assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), 'Confirmar no GitHub');
     await page.locator('[data-field="name"]').first().fill('<img src=x onerror="window.__escaped=false">');
     await page.locator('#ap-add-item').click();
     assert.equal(await page.locator('#ap-items img').count(), 0, 'conteúdo do formulário precisa permanecer escapado');
@@ -536,6 +548,8 @@ test('dashboard desenha cinco gráficos e mantém controles funcionais sob subpa
       })).filter((entry) => entry.right > document.documentElement.clientWidth + 1).slice(0, 8),
     }));
     assert.ok(mobileLayout.overflow <= 1, `a página móvel não deve produzir overflow horizontal: ${JSON.stringify(mobileLayout)}`);
+    await page.locator('.shop-nav [href="#inventory"]').click();
+    await page.waitForSelector('#products-tbody');
     const mobileLabel = await page.locator('#products-tbody tr').first().locator('td').nth(3).evaluate((cell) => (
       getComputedStyle(cell, '::before').content.replaceAll('"', '')
     ));
@@ -583,7 +597,7 @@ test('gestão mantém escaping, modal acessível e rótulos móveis coerentes', 
     assert.equal(await page.locator('#manage-modal').getAttribute('aria-hidden'), 'false');
     assert.equal(await page.locator('.app-shell').evaluate((element) => element.inert), true);
     await page.keyboard.press('Shift+Tab');
-    assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), 'Abrir Issue de Alteração');
+    assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), 'Confirmar no GitHub');
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#manage-modal').getAttribute('aria-hidden'), 'true');
     assert.equal(await page.evaluate(() => document.activeElement?.id), 'open-add');
@@ -631,6 +645,8 @@ test('run fatal mais recente do manifesto prevalece sobre latest antigo sem apag
     await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.documentElement.dataset.dashboardReady === 'true');
 
+    await page.locator('.shop-nav [href="#overview"]').click();
+    await page.waitForSelector('#hero-metrics');
     assert.equal(await page.locator('#overview-status').innerText(), 'Falha fatal');
     assert.match(await page.locator('#generated-at').innerText(), /09\/01\/2026/);
     assert.match(await page.locator('#overall-narrative').innerText(), /Catálogo indisponível/);
@@ -730,6 +746,65 @@ test('dados reais carregam como smoke separado sem impor conteúdo volátil', as
   } catch (error) {
     await saveFailureArtifacts(page, 'dashboard-real-data-smoke', error);
     throw error;
+  } finally {
+    await page.close();
+  }
+});
+
+import { parseIssuePayload, mutateProducts } from '../.github/scripts/ingest_issue.mjs';
+
+test('ofertas, gráfico por unidade, lote por frase e link e pausa via confirmação no GitHub', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  page.setDefaultTimeout(8000);
+  try {
+    await neutralizeExternalAssets(page);
+    const diagnostics = monitorPage(page);
+    const products = fixtureProducts.map(p => p.id === 'coffee' ? { ...p, target_price: 6.5 } : p);
+    await page.route('**/data/products.json', route => route.fulfill({ json: products }));
+    await page.addInitScript(() => { window.open = url => { window.draft = url; }; });
+    await page.goto(baseUrl);
+    await page.waitForSelector('.deal');
+    assert.equal(await page.locator('.deal').count(), 4);
+    assert.equal(await page.locator('#overview').isVisible(), false);
+    await page.locator('[data-shelf="3"]').click();
+    assert.equal(await page.locator('.deal').count(), 1);
+    assert.match(await page.locator('.deal').innerText(), /Meta atingida/i);
+    await page.locator('[data-focus="coffee"]').click();
+    await page.waitForSelector('#product-details h3');
+    await page.selectOption('#period', '7');
+    await page.waitForFunction(() => !document.querySelector('#period').disabled);
+    const chart = await historySnapshot(page);
+    assert.equal(chart.datasets[0].data.length, 7);
+    assert.equal(chart.datasets[0].data.at(-1), 6);
+    assert.ok(chart.datasets[1].data.every(n => n === 6.5));
+    assert.match(await page.locator('#product-details').innerText(), /Loja B/);
+    await page.click('#open-add-modal');
+    const name = page.locator('[data-field="name"]').first();
+    await name.fill('https://example.com/produto/1');
+    assert.equal(await name.evaluate(el => el.checkValidity()), false);
+    await name.fill('Fralda Pampers G até R$ 1,20 por unidade');
+    await page.click('#ap-add-item');
+    await page.locator('[data-field="name"]').last().fill('https://www.kabum.com.br/produto/123/teclado-logitech-k835?ref=test');
+    await page.click('#add-modal [type="submit"]');
+    const issue = new URL(await page.evaluate(() => window.draft));
+    assert.equal(issue.origin + issue.pathname, 'https://github.com/Matheus-Sanchez/git-scraper/issues/new');
+    const { payload } = parseIssuePayload(issue.searchParams.get('body'));
+    const result = mutateProducts([], payload);
+    assert.equal(result.status, 'success', result.message);
+    assert.equal(result.products.length, 2);
+    const diaper = result.products.find(p => p.category === 'higiene');
+    assert.equal(diaper.name, 'Fralda Pampers G');
+    assert.equal(diaper.target_price, 1.2);
+    assert.equal(diaper.unit_rule.basis, 'unit');
+    assert.equal(diaper.required_attributes.size, 'G');
+    assert.equal(result.products.find(p => p.brand === 'logitech').original_url,
+      'https://www.kabum.com.br/produto/123/teclado-logitech-k835');
+    await page.goto(baseUrl + 'manage.html');
+    await page.click('[data-action="toggle"][data-id="coffee"]');
+    const pause = new URL(await page.evaluate(() => window.draft));
+    assert.deepEqual(parseIssuePayload(pause.searchParams.get('body')).payload,
+      { action: 'edit', product_id: 'coffee', is_active: false });
+    assert.deepEqual(diagnostics.pageErrors, []);
   } finally {
     await page.close();
   }

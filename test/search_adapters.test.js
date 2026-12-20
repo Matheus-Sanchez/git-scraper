@@ -379,3 +379,13 @@ test('adapter does not turn an isolated rating into a product price', () => {
 
   assert.deepEqual(offers, []);
 });
+
+test('o título do Magalu separa a quantidade da nota e das parcelas', () => {
+  const adapter = getSearchStoreAdapter('magalu');
+  const title = 'Lenços Umedecidos Pampers Higiene Completa 48 Unidades';
+  const html = '<div><a href="/lencos/p/abc123/"><h2>' + title + '</h2><span>4.8(176)</span>'
+    + '<span data-testid="price-value">Preço R$ 18,90</span></a></div>';
+  const [offer] = adapter.extractSearchResults({ html, searchUrl: adapter.buildSearchUrl('lenços') });
+  assert.equal(offer.title, title);
+  assert.equal(offer.price, 18.9);
+});

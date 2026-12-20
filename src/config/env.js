@@ -44,6 +44,7 @@ const concurrency = clamp(parseIntSafe(process.env.CONCURRENCY, 4), 1, 5);
 const httpTimeoutMs = Math.max(3000, parseIntSafe(process.env.HTTP_TIMEOUT_MS, 15000));
 
 export const env = Object.freeze({
+  SEARCH_ENGINE: process.env.SEARCH_ENGINE === 'lightpanda' ? 'lightpanda' : 'chromium',
   DEBUG: parseBool(process.env.DEBUG, false),
   HTTP_TIMEOUT_MS: httpTimeoutMs,
   CONCURRENCY: concurrency,

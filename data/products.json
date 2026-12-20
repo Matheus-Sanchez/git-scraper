@@ -93,6 +93,84 @@
     "excluded_terms": []
   },
   {
+    "id": "fralda-huggies-pants-supreme-care-ta-21842722",
+    "name": "Fralda Huggies Pants Supreme Care",
+    "characteristics": "Tamanho G",
+    "original_url": "https://www.amazon.com.br/dp/B07GR5T4RF",
+    "allow_similar": true,
+    "brand": "Huggies",
+    "model": "Supreme Care",
+    "category": "higiene",
+    "stores": [
+      "amazon",
+      "mercadolivre",
+      "magalu"
+    ],
+    "required_terms": [
+      "fralda",
+      "huggies",
+      "supreme care"
+    ],
+    "excluded_terms": [
+      "geriatrica",
+      "adulto",
+      "adulta",
+      "cachorro",
+      "piscina",
+      "pet",
+      "ecologica",
+      "reutilizavel",
+      "pano"
+    ],
+    "required_attributes": {
+      "size": "G",
+      "diaper_style": "pants",
+      "child": true
+    },
+    "unit_rule": {
+      "basis": "unit",
+      "label": "unidade"
+    },
+    "is_active": true,
+    "preferred_terms": []
+  },
+  {
+    "id": "fralda-infantil-tamanho-gg-2fff8dd9",
+    "name": "Fralda infantil",
+    "characteristics": "Tamanho GG",
+    "allow_similar": true,
+    "category": "higiene",
+    "stores": [
+      "amazon",
+      "mercadolivre",
+      "magalu"
+    ],
+    "required_terms": [
+      "fralda"
+    ],
+    "excluded_terms": [
+      "geriatrica",
+      "adulto",
+      "adulta",
+      "cachorro",
+      "piscina",
+      "pet",
+      "ecologica",
+      "reutilizavel",
+      "pano"
+    ],
+    "required_attributes": {
+      "size": "GG",
+      "child": true
+    },
+    "unit_rule": {
+      "basis": "unit",
+      "label": "unidade"
+    },
+    "is_active": true,
+    "preferred_terms": []
+  },
+  {
     "id": "fralda-pampers-confort-sec-g-5c5a56c0",
     "name": "Fralda Pampers Confort Sec",
     "characteristics": "G",
@@ -122,6 +200,48 @@
     "is_active": true,
     "preferred_terms": [],
     "excluded_terms": []
+  },
+  {
+    "id": "fralda-pampers-pants-ajuste-total-ta-da6a8f37",
+    "name": "Fralda Pampers Pants Ajuste Total",
+    "characteristics": "Tamanho G",
+    "original_url": "https://www.amazon.com.br/dp/B0GW48ZKYM",
+    "allow_similar": true,
+    "brand": "Pampers",
+    "model": "Ajuste Total",
+    "category": "higiene",
+    "stores": [
+      "amazon",
+      "mercadolivre",
+      "magalu"
+    ],
+    "required_terms": [
+      "fralda",
+      "pampers",
+      "ajuste total"
+    ],
+    "excluded_terms": [
+      "geriatrica",
+      "adulto",
+      "adulta",
+      "cachorro",
+      "piscina",
+      "pet",
+      "ecologica",
+      "reutilizavel",
+      "pano"
+    ],
+    "required_attributes": {
+      "size": "G",
+      "diaper_style": "pants",
+      "child": true
+    },
+    "unit_rule": {
+      "basis": "unit",
+      "label": "unidade"
+    },
+    "is_active": true,
+    "preferred_terms": []
   },
   {
     "id": "fralda-pom-pom-protek-protecao-de-ma-a559a2e1",
@@ -187,6 +307,41 @@
     "excluded_terms": []
   },
   {
+    "id": "headset-havit-fuxi-h5d-50mm-p3-multi-ea4643fc",
+    "name": "Headset Havit Fuxi H5D",
+    "characteristics": "50mm P3 multiplataforma preto",
+    "original_url": "https://www.kabum.com.br/produto/938476/headset-gamer-havit-fuxi-h5d-rgb-drivers-50mm-conexao-p3-multiplataforma-preto-e-vermelho-fuxi-h5d-black-red",
+    "allow_similar": true,
+    "brand": "Havit",
+    "model": "Fuxi H5D",
+    "category": "perifericos",
+    "stores": [
+      "amazon",
+      "kabum",
+      "mercadolivre",
+      "magalu"
+    ],
+    "required_terms": [
+      "headset",
+      "havit",
+      "fuxi",
+      "h5d",
+      "p3"
+    ],
+    "excluded_terms": [
+      "almofada",
+      "espuma",
+      "reposicao"
+    ],
+    "required_attributes": {
+      "driver_mm": 50,
+      "platform": "multiplataforma",
+      "color": "preto"
+    },
+    "is_active": true,
+    "preferred_terms": []
+  },
+  {
     "id": "headset-hyperx-cloud-stinger-2",
     "name": "Headset HyperX Cloud Stinger 2",
     "characteristics": "driver 50mm multiplataforma preto",
@@ -221,6 +376,108 @@
     ]
   },
   {
+    "id": "headset-hyperx-cloud-stinger-2-core--30f55431",
+    "name": "Headset HyperX Cloud Stinger 2 Core",
+    "characteristics": "683L9AA preto",
+    "original_url": "https://www.kabum.com.br/produto/523555/fone-headset-gamer-hyperx-cloud-stinger-2-core-3-5mm-preto-683l9aa",
+    "allow_similar": true,
+    "brand": "HyperX",
+    "model": "Cloud Stinger 2 Core",
+    "category": "perifericos",
+    "stores": [
+      "amazon",
+      "kabum",
+      "mercadolivre",
+      "magalu"
+    ],
+    "required_terms": [
+      "headset",
+      "hyperx",
+      "cloud",
+      "stinger 2 core",
+      "683l9aa"
+    ],
+    "excluded_terms": [
+      "almofada",
+      "espuma",
+      "reposicao",
+      "xbox",
+      "playstation",
+      "ps5",
+      "ps4"
+    ],
+    "required_attributes": {
+      "color": "preto"
+    },
+    "preferred_attributes": {
+      "driver_mm": 40
+    },
+    "is_active": true,
+    "preferred_terms": []
+  },
+  {
+    "id": "lencos-umedecidos-huggies-hidratacao-fff2aedc",
+    "name": "Lenços Umedecidos Huggies Hidratação e Nutrição",
+    "original_url": "https://www.amazon.com.br/dp/B07FSTTZVM",
+    "allow_similar": true,
+    "brand": "Huggies",
+    "model": "Hidratação e Nutrição",
+    "category": "higiene",
+    "stores": [
+      "amazon",
+      "mercadolivre",
+      "magalu"
+    ],
+    "required_terms": [
+      "lencos",
+      "umedecidos",
+      "huggies",
+      "hidratacao",
+      "nutricao"
+    ],
+    "excluded_terms": [
+      "fralda",
+      "demaquilante"
+    ],
+    "unit_rule": {
+      "basis": "unit",
+      "label": "unidade"
+    },
+    "is_active": true,
+    "preferred_terms": []
+  },
+  {
+    "id": "lencos-umedecidos-huggies-higiene-di-a7649769",
+    "name": "Lenços Umedecidos Huggies Higiene Diária",
+    "original_url": "https://www.amazon.com.br/dp/B0C8PT9NBZ",
+    "allow_similar": true,
+    "brand": "Huggies",
+    "model": "Higiene Diária",
+    "category": "higiene",
+    "stores": [
+      "amazon",
+      "mercadolivre",
+      "magalu"
+    ],
+    "required_terms": [
+      "lencos",
+      "umedecidos",
+      "huggies",
+      "higiene",
+      "diaria"
+    ],
+    "excluded_terms": [
+      "fralda",
+      "demaquilante"
+    ],
+    "unit_rule": {
+      "basis": "unit",
+      "label": "unidade"
+    },
+    "is_active": true,
+    "preferred_terms": []
+  },
+  {
     "id": "lencos-umedecidos-huggies-rosto-e-co-253fd12e",
     "name": "Lenços Umedecidos Huggies Rosto e Corpo",
     "category": "higiene",
@@ -247,6 +504,37 @@
     "is_active": true,
     "preferred_terms": [],
     "excluded_terms": []
+  },
+  {
+    "id": "lencos-umedecidos-pampers-higiene-co-7419433b",
+    "name": "Lenços Umedecidos Pampers Higiene Completa",
+    "original_url": "https://www.amazon.com.br/dp/B08T82FC9P",
+    "allow_similar": true,
+    "brand": "Pampers",
+    "model": "Higiene Completa",
+    "category": "higiene",
+    "stores": [
+      "amazon",
+      "mercadolivre",
+      "magalu"
+    ],
+    "required_terms": [
+      "lencos",
+      "umedecidos",
+      "pampers",
+      "higiene",
+      "completa"
+    ],
+    "excluded_terms": [
+      "fralda",
+      "demaquilante"
+    ],
+    "unit_rule": {
+      "basis": "unit",
+      "label": "unidade"
+    },
+    "is_active": true,
+    "preferred_terms": []
   },
   {
     "id": "exemplo-memoria-ram-ddr4-16gb",
@@ -278,6 +566,38 @@
     "excluded_terms": []
   },
   {
+    "id": "memoria-ram-rise-mode-z-16gb-ddr4-32-05fbb640",
+    "name": "Memória RAM Rise Mode Z",
+    "characteristics": "16GB DDR4 3200MHz RM-D4-16G-3200ZW",
+    "original_url": "https://www.kabum.com.br/produto/580130/memoria-rise-mode-z-cl16-ddr4-3200mhz-com-dissipador-branco-rm-d4-16g-3200zw",
+    "allow_similar": true,
+    "brand": "Rise Mode",
+    "model": "Z",
+    "category": "hardware",
+    "stores": [
+      "amazon",
+      "kabum",
+      "mercadolivre",
+      "magalu"
+    ],
+    "required_terms": [
+      "memoria",
+      "rise mode",
+      "rm d4 16g 3200zw"
+    ],
+    "excluded_terms": [
+      "sodimm",
+      "notebook"
+    ],
+    "required_attributes": {
+      "memory_type": "ddr4",
+      "capacity_total_gb": 16,
+      "speed_mhz": 3200
+    },
+    "is_active": true,
+    "preferred_terms": []
+  },
+  {
     "id": "haiz-monitor-gamer-25-144hz--1ca0f11f",
     "name": "Monitor gamer",
     "characteristics": "25 polegadas 144Hz IPS FHD HDMI DisplayPort VESA",
@@ -301,6 +621,76 @@
     ],
     "is_active": true,
     "excluded_terms": []
+  },
+  {
+    "id": "monitor-gamer-husky-boreal-25-polega-ff77dff8",
+    "name": "Monitor gamer Husky Boreal",
+    "characteristics": "25 polegadas IPS Full HD 200Hz",
+    "original_url": "https://www.kabum.com.br/produto/873588/monitor-gamer-husky-boreal-25-fhd-200hz-1ms-ips-adaptive-sync-displayport-e-hdmi-hdr-hmg00325pt",
+    "allow_similar": true,
+    "brand": "Husky",
+    "model": "Boreal",
+    "category": "hardware",
+    "stores": [
+      "amazon",
+      "kabum",
+      "mercadolivre",
+      "magalu"
+    ],
+    "required_terms": [
+      "monitor",
+      "husky",
+      "boreal"
+    ],
+    "excluded_terms": [
+      "suporte para",
+      "pelicula"
+    ],
+    "required_attributes": {
+      "screen_inches": 25,
+      "refresh_hz": 200,
+      "panel": "ips",
+      "resolution": "fhd"
+    },
+    "is_active": true,
+    "preferred_terms": []
+  },
+  {
+    "id": "notebook-acer-aspire-go-15-core-i7-1-f0b494a8",
+    "name": "Notebook Acer Aspire Go 15",
+    "characteristics": "Core i7 16GB RAM SSD 512GB",
+    "original_url": "https://www.kabum.com.br/produto/1066359/notebook-acer-aspire-go-15-ag15-71p-747n-intel-core-i7-13620h-16gb-ram-intel-uhd-ssd-512gb-15-6-fhd-linux-cinza-nx-jh6al-004",
+    "allow_similar": true,
+    "brand": "Acer",
+    "model": "Aspire Go 15",
+    "category": "hardware",
+    "stores": [
+      "amazon",
+      "kabum",
+      "mercadolivre",
+      "magalu"
+    ],
+    "required_terms": [
+      "notebook",
+      "acer",
+      "aspire",
+      "go",
+      "15"
+    ],
+    "excluded_terms": [
+      "core i3",
+      "core i5",
+      "256gb",
+      "carregador para",
+      "capa para"
+    ],
+    "required_attributes": {
+      "cpu_tier": "i7",
+      "ram_gb": 16,
+      "storage_gb": 512
+    },
+    "is_active": true,
+    "preferred_terms": []
   },
   {
     "id": "notebook-acer-aspire-go-15-f27ed9a1",
@@ -371,6 +761,40 @@
     ]
   },
   {
+    "id": "placa-mae-asus-tuf-gaming-b760m-plus-2adbbd03",
+    "name": "Placa Mãe ASUS TUF Gaming B760M-Plus WiFi II",
+    "characteristics": "LGA 1700 DDR5",
+    "original_url": "https://www.kabum.com.br/produto/523144/placa-mae-asus-tuf-gaming-b760m-plus-wifi-ii-intel-ddr5-preto-90mb1he0-m0eay0",
+    "allow_similar": true,
+    "brand": "ASUS",
+    "model": "B760M-Plus",
+    "category": "hardware",
+    "stores": [
+      "amazon",
+      "kabum",
+      "mercadolivre",
+      "magalu"
+    ],
+    "required_terms": [
+      "asus",
+      "tuf",
+      "b760m",
+      "plus",
+      "wifi",
+      "ii"
+    ],
+    "excluded_terms": [
+      "ddr4",
+      "kit upgrade"
+    ],
+    "required_attributes": {
+      "chipset": "b760",
+      "memory_type": "ddr5"
+    },
+    "is_active": true,
+    "preferred_terms": []
+  },
+  {
     "id": "sandisk-cartao-de-memoria-ultra-micr-7d44e36d",
     "name": "SanDisk Cartão de memória Ultra MicroSDXC",
     "characteristics": "Cartão Micro SD",
@@ -423,6 +847,78 @@
     "is_active": true,
     "preferred_terms": [],
     "excluded_terms": []
+  },
+  {
+    "id": "teclado-husky-sled-tkl-mecanico-abnt-23e37719",
+    "name": "Teclado Husky Sled TKL",
+    "characteristics": "Mecânico ABNT2 branco Gateron Red",
+    "original_url": "https://www.kabum.com.br/produto/538698/teclado-mecanico-gamer-husky-sled-tkl-branco-abnt2-rgb-switch-gateron-g-pro-red-htg500brvr",
+    "allow_similar": true,
+    "brand": "Husky",
+    "model": "Sled",
+    "category": "perifericos",
+    "stores": [
+      "amazon",
+      "kabum",
+      "mercadolivre",
+      "magalu"
+    ],
+    "required_terms": [
+      "teclado",
+      "husky",
+      "sled",
+      "tkl",
+      "red"
+    ],
+    "excluded_terms": [
+      "brown",
+      "blue",
+      "ansi",
+      "keycaps"
+    ],
+    "required_attributes": {
+      "layout": "abnt2",
+      "keyboard_format": "tkl",
+      "mechanical": true,
+      "color": "branco"
+    },
+    "is_active": true,
+    "preferred_terms": []
+  },
+  {
+    "id": "teclado-logitech-g413-tkl-se-mecanic-d655408b",
+    "name": "Teclado Logitech G413 TKL SE",
+    "characteristics": "Mecânico ABNT2",
+    "original_url": "https://www.kabum.com.br/produto/460207/teclado-mecanico-gamer-logitech-g413-tkl-se-switch-tatico-anti-ghosting-abnt2-preto-920-010562",
+    "allow_similar": true,
+    "brand": "Logitech",
+    "model": "G413 TKL SE",
+    "category": "perifericos",
+    "stores": [
+      "amazon",
+      "kabum",
+      "mercadolivre",
+      "magalu"
+    ],
+    "required_terms": [
+      "teclado",
+      "logitech",
+      "g413",
+      "tkl",
+      "se"
+    ],
+    "excluded_terms": [
+      "ansi",
+      "layout us",
+      "keycaps"
+    ],
+    "required_attributes": {
+      "layout": "abnt2",
+      "keyboard_format": "tkl",
+      "mechanical": true
+    },
+    "is_active": true,
+    "preferred_terms": []
   },
   {
     "id": "teclado-logitech-k835",

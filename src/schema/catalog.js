@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { productLink } from '../../docs/product.js';
 import {
   isKnownStoreId,
   listSearchEnabledStoreIds,
@@ -163,10 +164,20 @@ function normalizeIntent(intent) {
   };
 }
 
+const shoppingFields = {
+  original_url: z.string().max(2048).refine(value => productLink(value), 'Link de produto inválido')
+    .transform(value => productLink(value).url).optional(),
+  target_price: z.number().finite().positive().optional(),
+  allow_similar: z.boolean().optional(),
+  brand: z.string().trim().max(100).optional(),
+  model: z.string().trim().max(150).optional(),
+};
+
 export const storedProductSchema = z.object({
   id: z.string().trim().min(1, 'id is required'),
   name: z.string().trim().min(1, 'name is required'),
   characteristics: z.string().trim().optional().default(''),
+  ...shoppingFields,
   category: z.string().trim().min(1, 'category is required'),
   stores: storedStoresField,
   required_terms: stringArrayField('required_terms'),
@@ -186,6 +197,7 @@ export const normalizedMutationSchema = z.object({
   product_id: z.string().trim().min(1).optional(),
   name: z.string().trim().min(1).optional(),
   characteristics: z.string().trim().optional(),
+  ...shoppingFields,
   category: z.string().trim().optional(),
   stores: mutationStoresField,
   required_terms: stringArrayField('required_terms'),
@@ -196,6 +208,8 @@ export const normalizedMutationSchema = z.object({
   unit_rule: unitRuleSchema.optional(),
   is_active: z.boolean().optional(),
   notes: z.string().trim().optional(),
+  clear: z.array(z.enum(['original_url', 'target_price', 'brand', 'model', 'unit_rule', 'notes',
+    'required_terms', 'preferred_terms', 'excluded_terms', 'required_attributes', 'preferred_attributes'])).optional(),
   default_action: z.enum(['add', 'edit', 'remove']).optional(),
 }).strict()
   .transform((payload) => cleanObject({
