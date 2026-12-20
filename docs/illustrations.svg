@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#edf2fa"/><stop offset=".6" stop-color="#91a2bb"/><stop offset="1" stop-color="#4c5869"/></linearGradient>
+    <linearGradient id="lcd" x1="0" y1="1" x2="1" y2=".2"><stop stop-color="#0e1453"/><stop offset=".48" stop-color="#584df8"/><stop offset=".77" stop-color="#e490ff"/><stop offset="1" stop-color="#ffbea9"/></linearGradient>
+    <linearGradient id="water" x2=".7" y2="1"><stop stop-color="#0b3673"/><stop offset=".54" stop-color="#15b1ae"/><stop offset="1" stop-color="#b4fff1"/></linearGradient>
+    <linearGradient id="case" x2=".98" y2=".9"><stop stop-color="#8996ad"/><stop offset=".42" stop-color="#34425a"/><stop offset="1" stop-color="#152237"/></linearGradient>
+    <pattern id="keys" width="7" height="5" patternUnits="userSpaceOnUse"><rect width="6" height="4" rx=".7" fill="#132137"/></pattern>
+    <pattern id="gold" width="3" height="4" patternUnits="userSpaceOnUse"><rect width="2.2" height="4" fill="#e8bc66"/></pattern>
+    <pattern id="chips" width="14" height="18" patternUnits="userSpaceOnUse"><rect width="12" height="17" rx="1" fill="#101923" stroke="#546172"/><path d="M2 5h7M2 8h5" stroke="#445267"/></pattern>
+    <pattern id="vents" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0v5" stroke="#0e192a" stroke-width="3"/></pattern>
+  </defs>
+  <symbol id="monitor" viewBox="0 0 160 116">
+    <path d="M75 78h12l2 17 30 7-38-3-37 5 30-10" fill="url(#metal)"/>
+    <g transform="translate(11 18) skewY(-4)">
+      <rect width="138" height="79" rx="5" fill="#101522" stroke="#65738b"/>
+      <rect x="4" y="4" width="130" height="67" rx="2" fill="url(#lcd)"/>
+      <path d="M4 47Q50 18 69 33T134 9V71H4" fill="#e8a0fe" opacity=".66"/>
+      <path d="M4 23Q35 65 70 43T134 28V71H4" fill="#5e30c8"/>
+      <path d="M4 45Q33 62 76 50T134 39V71H4" fill="#362684"/>
+      <path d="M4 65Q70 61 134 45V71H4" fill="#151a57"/>
+      <path d="M67 75h6" stroke="#90a1b6"/>
+    </g>
+  </symbol>
+  <symbol id="notebook" viewBox="0 0 160 116">
+    <g transform="translate(15 16) skewY(4)">
+      <path d="M1 0H112Q116 0 116 4L126 67H11Z" fill="#131c2c" stroke="#a9b4c5"/>
+      <g transform="translate(5 4) skewX(9)">
+        <rect width="107" height="58" fill="url(#water)"/>
+        <path d="M0 45Q52 -4 107 11V0H0" fill="#102965"/>
+        <path d="M0 55Q42 3 107 23V15Q54 3 0 49" fill="#5fe5ff"/>
+        <path d="M0 58Q58 15 107 25V58" fill="#048993"/>
+        <path d="M20 58Q64 26 107 29V58" fill="#043456"/>
+      </g>
+      <path d="M11 67H126L143 78V81H-5V78Z" fill="url(#metal)"/>
+      <path d="M18 68h101l9 6H9Z" fill="url(#keys)"/>
+      <path d="M57 75h26l2 3H55Z" fill="#61718a"/>
+    </g>
+  </symbol>
+  <symbol id="memoria" viewBox="0 0 160 116">
+    <g transform="translate(5 47) rotate(-17)">
+      <path d="M4 6H138V38H4Z" fill="#183635" stroke="#6c8b8d"/>
+      <path d="M8 39H70M75 39H134" stroke="url(#gold)" stroke-width="5"/>
+      <path d="M0 0H30L37 5H104L111 0H142V33H0Z" fill="url(#case)" stroke="#8597b2"/>
+      <path d="M2 2H22L40 30H19ZM120 2H140L120 30H102Z" fill="url(#vents)"/>
+      <path d="M33 4l11 3h56l8-3-9 9H42Z" fill="#76f6c8"/>
+      <rect x="43" y="13" width="56" height="18" fill="url(#chips)"/>
+      <path d="M12 22h9M120 22h9" stroke="#c3dcf8"/>
+    </g>
+  </symbol>
+  <symbol id="placa" viewBox="0 0 160 116">
+    <g transform="translate(38 6) rotate(6)">
+      <rect width="89" height="95" fill="#1a2536" stroke="#728296" rx="2"/>
+      <path d="M2 2h56v13H21v27H2Z" fill="url(#case)"/>
+      <path d="M4 5h51v8H18v26H4Z" fill="url(#vents)"/>
+      <rect x="26" y="19" width="31" height="27" fill="#102238" stroke="url(#metal)" stroke-width="4"/>
+      <rect x="31" y="23" width="21" height="19" fill="url(#gold)"/>
+      <path d="M63 6v48M68 6v48M73 6v48M78 6v48" stroke="#a4bac3" stroke-width="2"/>
+      <path d="M4 54h52M4 71h45M4 87h45" stroke="#9babbe" stroke-width="4"/>
+      <path d="M5 62h51M5 79h45M84 34V5" stroke="#f5b653" stroke-width="2"/>
+      <path d="M64 61H86V86H55V70Z" fill="url(#case)"/>
+      <path d="M58 79L75 64M62 83l16-16" stroke="#efb857" stroke-width="3"/>
+      <circle cx="15" cy="28" r="3" fill="#bac1d2"/>
+    </g>
+  </symbol>
+  <symbol id="teclado" viewBox="0 0 160 116"><g transform="translate(9 43) rotate(-12) skewX(10)"><rect width="132" height="48" fill="url(#metal)" rx="5"/><rect x="4" y="4" width="124" height="38" fill="url(#keys)"/><path d="M32 37h40" stroke="#1c2535" stroke-width="6"/></g></symbol>
+  <symbol id="echo" viewBox="0 0 160 116"><circle cx="80" cy="58" r="42" fill="url(#case)"/><ellipse cx="72" cy="60" rx="35" ry="39" fill="url(#vents)"/><path d="M54 24q21-14 41 0" fill="none" stroke="#57e4ff" stroke-width="4"/></symbol>
+  <symbol id="headset" viewBox="0 0 160 116"><path d="M38 72Q18 16 80 13Q142 16 122 72" fill="none" stroke="url(#metal)" stroke-width="10"/><g fill="url(#case)" stroke="#46cfb3" stroke-width="3"><rect x="30" y="53" width="30" height="43" rx="12"/><rect x="100" y="53" width="30" height="43" rx="12"/></g><path d="M115 89Q116 104 78 104" stroke="#8c99b2" stroke-width="5" fill="none"/></symbol>
+  <symbol id="pack" viewBox="0 0 160 116"><path d="M28 27l85-9 20 17-4 56-80 7-20-16Z" fill="url(#water)"/><path d="M28 27l21 13 84-5-20-17Z" fill="#baf6eb"/><path d="M49 40v58L29 82l-1-55Z" fill="#335e98"/><path d="M88 59c-16-16-29 3 0 21 29-18 16-37 0-21" fill="#fff"/></symbol>
+  <symbol id="package" viewBox="0 0 160 116"><path d="M38 33L81 12l41 21v49l-41 22-43-22Z" fill="url(#case)" stroke="#8299ae"/><path d="M38 33l43 22 41-22M81 55v49M58 23l42 21v16" fill="none" stroke="#b3bed0" stroke-width="4"/></symbol>
+</svg>

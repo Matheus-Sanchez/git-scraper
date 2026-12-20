@@ -408,7 +408,7 @@
       let max = Math.max(...allValues);
 
       if (min === max) {
-        const padding = Math.max(1, Math.abs(min) * 0.08);
+        const padding = Math.max(0.0001, Math.abs(min) * 0.08);
         min -= padding;
         max += padding;
       } else {
@@ -423,11 +423,11 @@
       const yTicks = createNiceTicks(min, max, maxTicksLimit);
       const domainMin = yTicks[0];
       const domainMax = yTicks[yTicks.length - 1];
-      const domainSpan = Math.max(domainMax - domainMin, 1);
+      const domainSpan = domainMax - domainMin || 1;
 
       const pad = {
         top: 18,
-        right: datasets.length === 1 ? 98 : 26,
+        right: datasets.length === 1 && datasets[0].showLatestPrice ? 98 : 16,
         bottom: 42,
         left: 78,
       };
@@ -476,17 +476,16 @@
       ctx.stroke();
 
       const stepX = labels.length > 1 ? chartWidth / (labels.length - 1) : 0;
-      const xLabelIndices = new Set([0, Math.max(0, labels.length - 1)]);
-      const xStep = Math.max(1, Math.ceil(labels.length / xTickLimit));
-      for (let index = 0; index < labels.length; index += xStep) {
-        xLabelIndices.add(index);
-      }
+      // Distribute ticks evenly and reserve room for the two end dates.
+      const count = Math.min(labels.length, xTickLimit, Math.max(1, Math.floor(chartWidth / 68)));
+      const xLabelIndices = Array.from({ length: count }, (_, i) => count === 1
+        ? labels.length - 1 : Math.round(i * (labels.length - 1) / (count - 1)));
 
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       ctx.fillStyle = theme.axis;
 
-      [...xLabelIndices].sort((left, right) => left - right).forEach((index) => {
+      xLabelIndices.forEach((index) => {
         const x = labels.length <= 1
           ? this.chartArea.left + (chartWidth / 2)
           : this.chartArea.left + (index * stepX);
@@ -516,7 +515,7 @@
         const deEmphasize = activeDatasetIndex !== null && activeDatasetIndex !== undefined && !isActive;
         const lineOpacity = clamp(Number(dataset.lineOpacity ?? (deEmphasize ? 0.28 : 0.94)), 0.1, 1);
         const strokeWidth = Number(dataset.borderWidth || 2.5) + (isActive ? 0.9 : 0);
-        const smoothing = clamp(Number(dataset.tension || 0.2), 0, 0.45) * 0.28;
+        const smoothing = clamp(Number(dataset.tension ?? 0.2), 0, 0.45) * 0.28;
         const points = values.map((rawValue, index) => {
           if (!isFiniteNumber(rawValue)) return null;
           const numericValue = Number(rawValue);
@@ -547,10 +546,9 @@
             gradient.addColorStop(1, alphaColor(lineColor, 0));
 
             ctx.beginPath();
-            ctx.moveTo(segment[0].x, this.chartArea.bottom);
-            ctx.lineTo(segment[0].x, segment[0].y);
             traceLineSegment(ctx, segment, smoothing);
             ctx.lineTo(segment[segment.length - 1].x, this.chartArea.bottom);
+            ctx.lineTo(segment[0].x, this.chartArea.bottom);
             ctx.closePath();
             ctx.fillStyle = gradient;
             ctx.fill();

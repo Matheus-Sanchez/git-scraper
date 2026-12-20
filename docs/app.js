@@ -1,3 +1,6 @@
+import { coverageReport } from './coverage.js';
+import { createShelf, detailPanel } from './shop.js';
+import { mountEditor } from './editor.js';
 import {
   ALL,
   buildCategoryCounts,
@@ -14,9 +17,11 @@ import {
   resolveOperationalState,
   selectLatestManifestRun,
   selectRecentRunFiles,
-} from './dashboard-model.js?v=20260801a';
+} from './dashboard-model.js?v=20261220a';
 
 const HISTORY_LIMIT = 30;
+const period = document.getElementById('period');
+const renderShelf = createShelf({ focus: focusProduct, categoryLabel: formatCategoryLabel });
 const CATEGORY_LABELS = Object.freeze({
   armazenamento: 'Armazenamento',
   audio: 'Áudio',
@@ -27,7 +32,6 @@ const CATEGORY_LABELS = Object.freeze({
   perifericos: 'Periféricos',
 });
 let resolvedDataRoot = null;
-let draftCounter = 0;
 
 const els = {
   generatedAt: document.getElementById('generated-at'),
@@ -73,9 +77,6 @@ const els = {
   closeModal: document.getElementById('close-add-modal'),
   modal: document.getElementById('add-modal'),
   addForm: document.getElementById('add-product-form'),
-  addItems: document.getElementById('ap-items'),
-  addItemButton: document.getElementById('ap-add-item'),
-  addCategoryList: document.getElementById('ap-category-list'),
 };
 
 const state = {
@@ -89,8 +90,8 @@ const state = {
   products: [],
   productsById: new Map(),
   charts: new Map(),
-  drafts: [],
   viewportSize: HISTORY_LIMIT,
+  historyCache: new Map(),
   selectedRunDate: '',
   runLoadFailures: [],
   lastFocusedElement: null,
@@ -105,22 +106,8 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-function splitLines(text) {
-  return String(text || '')
-    .split(/\r?\n|,/)
-    .map((line) => line.trim())
-    .filter(Boolean);
-}
-
 function normalizeSearchText(value) {
   return normalizeText(value);
-}
-
-function slugifyLoose(value, fallback = '') {
-  const normalized = normalizeSearchText(value)
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-  return normalized || fallback;
 }
 
 function formatCategoryLabel(value) {
@@ -133,7 +120,7 @@ function formatCategoryLabel(value) {
 function formatMoney(value) {
   const numeric = positiveNumber(value);
   if (numeric === null) return '-';
-  return numeric.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  return numeric.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: numeric < 0.1 ? 4 : 2 });
 }
 
 function formatDateTime(iso) {
@@ -349,7 +336,7 @@ function currentRows() {
   return state.products.filter((product) => product.is_active !== false).map((product) => {
     const item = results.find((entry) => entry.product_id === product.id) || null;
     const failure = failures.find((entry) => entry.product_id === product.id) || null;
-    const status = item?.observation_status || (failure ? 'hard_failure' : 'hard_failure');
+    const status = item?.observation_status || (failure || state.operational?.is_fatal ? 'hard_failure' : 'pending');
     return {
       product,
       item,
@@ -402,9 +389,7 @@ function renderFilterOptions() {
     ))].join('');
     els.historyCategoryFilter.value = categories.includes(previousCategory) ? previousCategory : ALL;
   }
-  if (els.addCategoryList) {
-    els.addCategoryList.innerHTML = categories.map((category) => `<option value="${escapeHtml(category)}"></option>`).join('');
-  }
+
 }
 
 function productCandidates() {
@@ -432,6 +417,7 @@ function renderProductSelect() {
 }
 
 function renderSummary() {
+  document.getElementById('daily-coverage').textContent = coverageReport(state.model).label;
   const summary = state.latest?.summary || {};
   const health = buildStoreHealth(state.latestRun, state.products);
   const totals = health.reduce((acc, row) => ({
@@ -444,7 +430,7 @@ function renderSummary() {
   const excluded = rows.filter((row) => row.item?.suspicious || row.item?.unverified).length;
   const trusted = rows.filter((row) => row.item && !row.item.suspicious && !row.item.unverified).length;
   const rawCoverage = total ? Math.round(((totals.fresh + totals.carried) / total) * 100) : 0;
-  const trustedCoverage = total ? Math.round((trusted / total) * 100) : 0;
+  const trustedCoverage = rows.length ? Math.round((trusted / rows.length) * 100) : 0;
   const fatal = state.operational?.is_fatal;
   const dataError = state.operational?.status === 'data_error';
   const operationalDetail = state.operational?.operational_error?.error_detail
@@ -478,7 +464,7 @@ function renderSummary() {
   if (els.heroMetrics) {
     els.heroMetrics.innerHTML = [
       ['Estado operacional', fatal ? 'Fatal' : dataError ? 'Erro de dados' : 'Disponível', state.operational?.latest_is_stale ? 'latest.json é anterior ao manifesto' : 'alinhado ao manifesto'],
-      ['Cobertura confiável', `${trustedCoverage}%`, `${trusted}/${total} observações verificadas`],
+      ['Cobertura confiável', `${trustedCoverage}%`, `${trusted}/${rows.length} produtos verificados, incluindo histórico`],
       ['Coleta real', totals.fresh, `${totals.carried} reaproveitado(s)`],
       ['Janela', state.model.dates.length, `${state.model.dates[0] || '-'} até ${state.model.dates.at(-1) || '-'}`],
       ['Cobertura bruta', `${rawCoverage}%`, state.runLoadFailures.length ? `${state.runLoadFailures.length} run(s) indisponível(is)` : 'manifesto carregado'],
@@ -576,18 +562,20 @@ function historyDatasets(series, dates) {
   const dateSet = new Set(dates);
   return series.map((entry) => {
     const points = entry.points.filter((point) => dateSet.has(point.date));
-    const color = colorFor(entry.id);
+    const color = series.length === 1 ? chartTheme().accent : colorFor(entry.id);
     return {
       label: entry.label,
       data: points.map((point) => point.value),
       borderColor: color,
       backgroundColor: color,
       borderWidth: series.length === 1 ? 3 : 2,
-      tension: 0.2,
+      fillOpacity: series.length === 1 ? 0.16 : 0,
+      tension: 0,
       spanGaps: false,
       pointRadius(context) {
         const point = points[context.dataIndex];
         if (point?.suspicious || point?.unverified) return 5;
+        if (points.length > 60 && point?.status !== 'carried_forward') return 0;
         return point?.status === 'carried_forward' ? 4 : (series.length === 1 ? 3 : 1);
       },
       pointStyle(context) {
@@ -623,9 +611,29 @@ function historyDatasets(series, dates) {
 function renderHistoryChart() {
   const series = buildHistorySeries(state.model, historyOptions());
   const dates = visibleDates();
+  const product = state.productsById.get(selectedProductId());
+  const single = currentScope() === 'single-product';
+  const focused = single || currentScope() === 'comparison-group';
+  const row = focused && currentRows().find(entry => entry.product.id === selectedProductId());
+  const details = document.getElementById('product-details');
+  const history = state.model.histories.get(selectedProductId());
+  details.innerHTML = detailPanel(row, history?.points.filter(p => dates.includes(p.date)));
+  if (single && product?.unit_rule) {
+    for (const line of series) {
+      line.unit = 'BRL/' + product.unit_rule.basis;
+      line.points = line.points.map(p => ({ ...p, value: p.value === null ? null : positiveNumber(p.raw?.unit_price) }));
+    }
+  }
   const datasets = historyDatasets(series, dates);
   const theme = chartTheme();
   const indexed = ['all-products', 'by-category'].includes(currentScope());
+  if (focused && product?.target_price && datasets.some(d => d.data.some(v => v !== null))) {
+    datasets.push({
+      label: 'Meta ' + formatMoney(product.target_price),
+      data: dates.map(() => product.target_price), _points: dates.map(date => ({ date, status: 'target' })),
+      borderColor: theme.warn, borderWidth: 2, highlightLastPoint: false, segment: { borderDash: () => [5, 5] }, pointRadius: 0,
+    });
+  }
   createChart('history', els.historyCanvas, {
     type: 'line',
     data: { labels: dates, datasets },
@@ -645,6 +653,7 @@ function renderHistoryChart() {
             label(context) {
               const point = context.dataset._points?.[context.dataIndex];
               const value = indexed ? `índice ${Number(context.parsed.y).toLocaleString('pt-BR')}` : formatMoney(context.parsed.y);
+              if (point?.status === 'target') return context.dataset.label;
               const stale = point?.suspicious
                 ? ' · suspeito (auditoria)'
                 : point?.unverified
@@ -733,7 +742,7 @@ function renderHistoryHover(event) {
     ...(point?.quality_reasons || []),
     ...(point?.quality_unknown_reasons || []),
   ];
-  const status = point?.suspicious
+  const status = point?.status === 'target' ? 'Preço desejado' : point?.suspicious
     ? 'Suspeito — somente auditoria'
     : point?.unverified
       ? 'Não verificado — somente auditoria'
@@ -784,13 +793,13 @@ function renderRunDrilldown() {
 }
 
 function renderInsights() {
-  const opportunities = buildOpportunities(state.model);
+  const opportunities = buildOpportunities(state.model).filter(row => row.change_pct < 0);
   if (els.priceOpportunities) {
     els.priceOpportunities.innerHTML = opportunities.map((row) => {
       const unitSuffix = row.metric === 'unit_price' ? ` / ${escapeHtml(row.unit || 'unidade')}` : '';
       const totalNote = row.metric === 'unit_price' ? ` · pacote ${formatMoney(row.total_price)}` : '';
       return `<article class="opportunity-row ${row.change_pct <= 0 ? 'is-good' : 'is-neutral'}"><div><strong>${escapeHtml(row.name)}</strong><small>${escapeHtml(row.store || 'Sem loja')} · referência mediana ${formatMoney(row.baseline)}${unitSuffix} · observação ${escapeHtml(row.date)}</small></div><div class="opportunity-value"><strong>${formatMoney(row.price)}${unitSuffix}</strong><small>${row.change_pct > 0 ? '+' : ''}${row.change_pct.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}% vs histórico${totalNote}</small></div></article>`;
-    }).join('') || '<div class="empty-state">Ainda não há observações novas e confiáveis suficientes para comparar com o histórico.</div>';
+    }).join('') || '<div class="empty-state">Nenhuma queda confirmada em relação à mediana dos 30 dias anteriores.</div>';
   }
   const risks = buildRiskRows(state.model, state.latestRun);
   if (els.riskList) {
@@ -853,6 +862,7 @@ function renderTableValue(row) {
 }
 
 function renderTableOrigin(row) {
+  if (row.status === 'pending') return '—';
   if (!row.item) {
     return `<div class="table-value-stack"><strong>Falha de coleta</strong><small>${escapeHtml(failureReason(row.failure))}</small></div>`;
   }
@@ -863,6 +873,7 @@ function renderTableOrigin(row) {
 }
 
 function renderTableStatus(row) {
+  if (row.status === 'pending') return 'Aguardando primeira coleta';
   const qualityReasons = [
     ...(row.item?.quality_reasons || []),
     ...(row.item?.quality_unknown_reasons || []),
@@ -890,7 +901,7 @@ function renderTableStatus(row) {
 function renderTable() {
   const rows = currentRows().filter(rowMatchesFilters);
   if (els.tableFilterSummary) {
-    els.tableFilterSummary.textContent = `${rows.length} intenção(ões) no recorte. Valores reaproveitados são históricos e exibem a origem; ofertas rejeitadas aparecem apenas na auditoria.`;
+    els.tableFilterSummary.textContent = `${rows.length} produto(s). Selecione uma linha para ver o histórico.`;
   }
   if (!els.tbody) return;
   if (!rows.length) {
@@ -935,15 +946,21 @@ function renderActiveFilters(series) {
   if (els.toolbarInsights) els.toolbarInsights.innerHTML = `<span class="insight-chip"><strong>${series.length}</strong><small>séries</small></span><span class="insight-chip"><strong>${visibleDates().length}</strong><small>dias visíveis</small></span>`;
 }
 
+function windowLength() {
+  const days = period.value === 'all' ? Infinity : Number(period.value);
+  const dates = state.model?.dates || [];
+  return dates.filter(d => (Date.parse(dates.at(-1)) - Date.parse(d)) / 86400000 < days).length;
+}
+
 function updateZoomButtons() {
-  const total = state.model?.dates.length || 0;
+  const total = windowLength();
   if (els.zoomIn) els.zoomIn.disabled = total <= 3 || state.viewportSize <= 3;
   if (els.zoomOut) els.zoomOut.disabled = state.viewportSize >= total;
   if (els.zoomReset) els.zoomReset.disabled = state.viewportSize >= total;
 }
 
 function zoomHistory(direction) {
-  const total = state.model?.dates.length || 0;
+  const total = windowLength();
   if (!total) return;
   state.viewportSize = direction === 'in'
     ? Math.max(3, Math.floor(state.viewportSize * 0.7))
@@ -953,13 +970,16 @@ function zoomHistory(direction) {
 
 function focusProduct(productId) {
   if (!state.model.histories.has(productId)) return;
+  els.dashboardSearch.value = '';
+  els.siteFilter.value = ALL;
+  els.statusFilter.value = ALL;
   els.chartScope.value = 'single-product';
-  const entry = state.model.histories.get(productId);
-  if (els.historyCategoryFilter) els.historyCategoryFilter.value = entry.category;
+  if (els.historyCategoryFilter) els.historyCategoryFilter.value = ALL;
   renderProductSelect();
   els.productSelect.value = productId;
   renderLinkedViews({ filters: false, diagnostics: false });
-  document.getElementById('history-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (location.hash !== '#history-section') location.hash = 'history-section';
+  else window.scrollTo(0, 0);
 }
 
 function renderLinkedViews({ filters = false, diagnostics = true } = {}) {
@@ -972,116 +992,6 @@ function renderLinkedViews({ filters = false, diagnostics = true } = {}) {
   renderActiveFilters(series);
   renderInsights();
   renderTable();
-}
-
-function detectDefaultRepo() {
-  const host = window.location.hostname;
-  const pathParts = window.location.pathname.split('/').filter(Boolean);
-  if (host.endsWith('.github.io')) {
-    const owner = host.split('.')[0];
-    const repo = pathParts[0] || '';
-    if (owner && repo) return `${owner}/${repo}`;
-  }
-  if (pathParts.length >= 2) return `${pathParts[0]}/${pathParts[1]}`;
-  return '';
-}
-
-function parseRepoInput(value) {
-  const cleaned = String(value || '')
-    .trim()
-    .replace(/^https?:\/\/github\.com\//i, '')
-    .replace(/^\/+|\/+$/g, '');
-  const parts = cleaned.split('/').filter(Boolean);
-  if (parts.length < 2) return null;
-  return `${parts[0]}/${parts[1]}`;
-}
-
-function createEmptyDraft(seed = {}) {
-  draftCounter += 1;
-  return {
-    draftId: `draft-${draftCounter}`,
-    name: '',
-    characteristics: '',
-    category: '',
-    stores: '',
-    required_terms: '',
-    preferred_terms: '',
-    excluded_terms: '',
-    required_attributes: '',
-    preferred_attributes: '',
-    unit_basis: '',
-    active: 'true',
-    notes: '',
-    ...seed,
-  };
-}
-
-function syncDraftsFromDom() {
-  if (!els.addItems) return;
-  const cards = [...els.addItems.querySelectorAll('[data-draft-id]')];
-  state.drafts = cards.map((card) => ({
-    draftId: card.dataset.draftId,
-    name: card.querySelector('[data-field="name"]')?.value || '',
-    characteristics: card.querySelector('[data-field="characteristics"]')?.value || '',
-    category: card.querySelector('[data-field="category"]')?.value || '',
-    stores: card.querySelector('[data-field="stores"]')?.value || '',
-    required_terms: card.querySelector('[data-field="required_terms"]')?.value || '',
-    preferred_terms: card.querySelector('[data-field="preferred_terms"]')?.value || '',
-    excluded_terms: card.querySelector('[data-field="excluded_terms"]')?.value || '',
-    required_attributes: card.querySelector('[data-field="required_attributes"]')?.value || '',
-    preferred_attributes: card.querySelector('[data-field="preferred_attributes"]')?.value || '',
-    unit_basis: card.querySelector('[data-field="unit_basis"]')?.value || '',
-    active: card.querySelector('[data-field="active"]')?.value || 'true',
-    notes: card.querySelector('[data-field="notes"]')?.value || '',
-  }));
-}
-
-function renderDrafts() {
-  if (!els.addItems) return;
-  if (!state.drafts.length) state.drafts = [createEmptyDraft()];
-  els.addItems.innerHTML = state.drafts.map((draft, index) => `
-    <section class="batch-item-card" data-draft-id="${escapeHtml(draft.draftId)}">
-      <div class="batch-item-header">
-        <div>
-          <h3>Intenção ${index + 1}</h3>
-          <p class="section-note">Cadastre o que procurar. URLs serão descobertas pelas lojas.</p>
-        </div>
-        <button type="button" class="btn btn-ghost" data-action="remove-draft" ${state.drafts.length === 1 ? 'disabled' : ''}>Remover</button>
-      </div>
-      <div class="form-grid compact-form-grid">
-        <label>Nome do produto<input type="text" data-field="name" value="${escapeHtml(draft.name)}" required></label>
-        <label>Características<input type="text" data-field="characteristics" value="${escapeHtml(draft.characteristics)}" placeholder="DDR4 16GB, tamanho G, 1kg..."></label>
-        <label>Categoria<input type="text" data-field="category" list="ap-category-list" value="${escapeHtml(draft.category)}" required aria-required="true" placeholder="ex.: periféricos"></label>
-        <label>Lojas<input type="text" data-field="stores" value="${escapeHtml(draft.stores)}" placeholder="vazio = todas; ou amazon,kabum"></label>
-        <label>Unidade-base<select data-field="unit_basis">
-          <option value="">Sem unitário</option>
-          <option value="unit" ${draft.unit_basis === 'unit' ? 'selected' : ''}>Unidade</option>
-          <option value="gb" ${draft.unit_basis === 'gb' ? 'selected' : ''}>GB</option>
-          <option value="kg" ${draft.unit_basis === 'kg' ? 'selected' : ''}>kg</option>
-          <option value="g" ${draft.unit_basis === 'g' ? 'selected' : ''}>g</option>
-          <option value="l" ${draft.unit_basis === 'l' ? 'selected' : ''}>l</option>
-          <option value="ml" ${draft.unit_basis === 'ml' ? 'selected' : ''}>ml</option>
-        </select></label>
-        <label>Ativo<select data-field="active"><option value="true" ${draft.active !== 'false' ? 'selected' : ''}>Sim</option><option value="false" ${draft.active === 'false' ? 'selected' : ''}>Não</option></select></label>
-        <details class="batch-item-advanced full-width">
-          <summary>Prioridades e restrições</summary>
-          <div class="form-grid compact-form-grid">
-            <label class="full-width">Termos obrigatórios<textarea data-field="required_terms" rows="2" placeholder="ddr4&#10;fralda">${escapeHtml(draft.required_terms)}</textarea></label>
-            <label class="full-width">Termos preferenciais<textarea data-field="preferred_terms" rows="2" placeholder="16gb&#10;bluetooth">${escapeHtml(draft.preferred_terms)}</textarea></label>
-            <label class="full-width">Termos banidos<textarea data-field="excluded_terms" rows="2" placeholder="usado&#10;reembalado">${escapeHtml(draft.excluded_terms)}</textarea></label>
-            <label class="full-width">Atributos obrigatórios JSON<textarea data-field="required_attributes" rows="2" placeholder='{"memory_type":"ddr4"} ou {"size":"G"}'>${escapeHtml(draft.required_attributes)}</textarea></label>
-            <label class="full-width">Atributos preferenciais JSON<textarea data-field="preferred_attributes" rows="2" placeholder='{"capacity_total_gb":16}'>${escapeHtml(draft.preferred_attributes)}</textarea></label>
-            <label class="full-width">Observações<textarea data-field="notes" rows="2">${escapeHtml(draft.notes)}</textarea></label>
-          </div>
-        </details>
-      </div>
-    </section>
-  `).join('');
-}
-
-function resetAddModal() {
-  state.drafts = [createEmptyDraft()];
-  renderDrafts();
 }
 
 function modalIsOpen() {
@@ -1101,15 +1011,12 @@ function setModalBackgroundInert(value) {
 }
 
 function openModal(event) {
-  const repoInput = document.getElementById('ap-repo');
-  const previousRepo = repoInput?.value || '';
   state.lastFocusedElement = event?.currentTarget instanceof HTMLElement
     ? event.currentTarget
     : document.activeElement;
   if (els.modal) els.modal.setAttribute('aria-hidden', 'false');
   setModalBackgroundInert(true);
-  resetAddModal();
-  if (repoInput && !repoInput.value.trim()) repoInput.value = previousRepo || detectDefaultRepo();
+  mountEditor(els.addForm, state.products, closeModal);
   requestAnimationFrame(() => els.closeModal?.focus());
 }
 
@@ -1141,83 +1048,44 @@ function trapModalFocus(event) {
   }
 }
 
-function parseJsonField(value, label) {
-  const text = String(value || '').trim();
-  if (!text) return undefined;
-  try {
-    return JSON.parse(text);
-  } catch {
-    throw new Error(`${label}: JSON inválido.`);
+function switchView() {
+  const anchor = location.hash.slice(1);
+  const view = ['inventory','history-section','overview'].includes(anchor) ? anchor : 'ofertas';
+  let diagnostic = false;
+  for (const section of document.querySelectorAll('main.page > section')) {
+    if (section.id === 'overview') diagnostic = true;
+    section.hidden = diagnostic ? view !== 'overview' : section.id !== view;
   }
-}
-
-function buildOperation(draft, index) {
-  const name = draft.name.trim();
-  const characteristics = draft.characteristics.trim();
-  const category = slugifyLoose(draft.category);
-  if (!name) throw new Error(`Intenção ${index + 1}: preencha o nome.`);
-  if (!category) throw new Error(`Intenção ${index + 1}: informe uma categoria.`);
-
-  return {
-    action: 'add',
-    name,
-    ...(characteristics ? { characteristics } : {}),
-    category,
-    ...(splitLines(draft.stores).length ? { stores: splitLines(draft.stores) } : {}),
-    ...(splitLines(draft.required_terms).length ? { required_terms: splitLines(draft.required_terms) } : {}),
-    ...(splitLines(draft.preferred_terms).length ? { preferred_terms: splitLines(draft.preferred_terms) } : {}),
-    ...(splitLines(draft.excluded_terms).length ? { excluded_terms: splitLines(draft.excluded_terms) } : {}),
-    ...(parseJsonField(draft.required_attributes, `Intenção ${index + 1} atributos obrigatórios`) ? { required_attributes: parseJsonField(draft.required_attributes, `Intenção ${index + 1} atributos obrigatórios`) } : {}),
-    ...(parseJsonField(draft.preferred_attributes, `Intenção ${index + 1} atributos preferenciais`) ? { preferred_attributes: parseJsonField(draft.preferred_attributes, `Intenção ${index + 1} atributos preferenciais`) } : {}),
-    ...(draft.unit_basis ? { unit_rule: { basis: draft.unit_basis } } : {}),
-    is_active: draft.active !== 'false',
-    ...(draft.notes.trim() ? { notes: draft.notes.trim() } : {}),
-  };
-}
-
-function buildIssueBody(payload) {
-  return [
-    '## Manage Product Request',
-    '',
-    '```json',
-    JSON.stringify(payload, null, 2),
-    '```',
-    '',
-    'Criado via dashboard estatico.',
-  ].join('\n');
-}
-
-function onSubmitAddProduct(event) {
-  event.preventDefault();
-  syncDraftsFromDom();
-  const repo = parseRepoInput(document.getElementById('ap-repo')?.value);
-  if (!repo) {
-    alert('Informe o repositorio GitHub no formato owner/repo.');
-    return;
+  for (const link of document.querySelectorAll('.shop-nav a')) {
+    if (link.hash === '#' + view) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
   }
-
-  let operations;
-  try {
-    operations = state.drafts.map((draft, index) => buildOperation(draft, index));
-  } catch (error) {
-    alert(error instanceof Error ? error.message : String(error));
-    return;
+  if (state.model) {
+    if (view === 'inventory') {
+      els.dashboardResetFilters.click();
+      document.getElementById('inventory-search').value = '';
+    }
+    if (view === 'history-section') renderHistoryChart();
+    if (view === 'overview') renderDiagnosticCharts();
   }
-
-  const payload = operations.length === 1 ? operations[0] : { action: 'batch', operations };
-  const title = operations.length === 1
-    ? `[MANAGE PRODUCT] ADD ${operations[0].name}`
-    : `[MANAGE PRODUCT] BATCH ADD ${operations.length} INTENCOES`;
-  const issueUrl = `https://github.com/${repo}/issues/new?labels=manage-product&title=${encodeURIComponent(title)}&body=${encodeURIComponent(buildIssueBody(payload))}`;
-
-  window.open(issueUrl, '_blank', 'noopener,noreferrer');
-  closeModal();
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
+document.querySelector('.shop-nav [href="#history-section"]').addEventListener('click', event => {
+  if (!state.model || currentScope() !== 'all-products' || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const first = currentRows().find(r => r.status === 'fresh_success' && !r.item.suspicious && !r.item.unverified);
+  if (first) {
+    event.preventDefault();
+    focusProduct(first.product.id);
+  }
+});
+window.addEventListener('hashchange', switchView);
+switchView();
 
-async function init() {
+async function init(limit = HISTORY_LIMIT) {
   markCharts('loading', 'Carregando dados históricos...');
   try {
-    const [products, latest, manifest] = await Promise.all([
+    const [products, latest, manifest] = state.manifest
+      ? [state.products, state.latestSnapshot, state.manifest] : await Promise.all([
       fetchDataJson('products.json'),
       fetchDataJson('latest.json'),
       fetchDataJson('runs/index.json'),
@@ -1227,7 +1095,13 @@ async function init() {
     state.productsById = new Map(state.products.map((product) => [product.id, product]));
     state.latestSnapshot = latest;
     state.manifest = manifest;
-    const files = selectRecentRunFiles(manifest, HISTORY_LIMIT);
+    state.runLoadFailures = [];
+    const all = selectRecentRunFiles(manifest, Math.max(manifest.runs?.length || 0, manifest.files?.length || 0, HISTORY_LIMIT));
+    const newest = Date.parse(all[0]?.slice(0,10));
+    const files = all.filter((file, index) => {
+      const age = (newest - Date.parse(file.slice(0,10))) / 86400000;
+      return Number.isFinite(age) ? age < Math.max(31, limit) : index < Math.max(31, limit);
+    });
     const latestManifestEntry = selectLatestManifestRun(manifest);
     const fatalErrors = new Map();
     const loaded = [];
@@ -1238,7 +1112,8 @@ async function init() {
         cursor += 1;
         const file = files[index];
         try {
-          const payload = await fetchDataJson(`runs/${file}`);
+          const payload = state.historyCache.get(file) || await fetchDataJson(`runs/${file}`);
+          state.historyCache.set(file, payload);
           loaded.push({ file, payload });
         } catch (error) {
           state.runLoadFailures.push({ file, message: error instanceof Error ? error.message : String(error) });
@@ -1261,7 +1136,7 @@ async function init() {
     state.model = buildHistoryModel({
       products: state.products,
       runs: loaded,
-      limit: HISTORY_LIMIT,
+      limit: Math.max(31, limit),
       manifest,
       fatalErrors,
     });
@@ -1279,13 +1154,16 @@ async function init() {
       els.latestJsonLink.title = 'latest.json contém o último snapshot publicável, anterior à execução operacional indicada pelo manifesto.';
       els.latestJsonLink.dataset.state = 'stale-snapshot';
     }
-    state.viewportSize = state.model.dates.length;
+    state.viewportSize = windowLength();
+    document.getElementById('last-check').textContent = (state.operational.is_fatal ? 'Falha na coleta' : 'Última coleta')
+      + ' · ' + formatDateTime(state.latestRun?.generated_at) + (state.runLoadFailures.length ? ' · Histórico incompleto' : '');
+    renderShelf(state.model, currentRows());
     state.selectedRunDate = state.operational.entry?.run_date || state.model.dates.at(-1) || '';
-    renderDrafts();
     renderLinkedViews({ filters: true });
     document.documentElement.dataset.dashboardReady = 'true';
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
+    document.getElementById('last-check').textContent = 'Não foi possível carregar os dados. Confira os diagnósticos.';
     markCharts('error', `Falha ao carregar o dashboard: ${message}`);
     if (els.summaryGrid) els.summaryGrid.innerHTML = `<div class="summary-item"><span class="k">Erro</span><span class="v">${escapeHtml(message)}</span></div>`;
     if (els.tbody) els.tbody.innerHTML = '<tr><td colspan="6">Falha ao carregar dados.</td></tr>';
@@ -1296,11 +1174,17 @@ async function init() {
 function onSearchInput(event) {
   const value = event.currentTarget.value;
   if (els.dashboardSearch && event.currentTarget !== els.dashboardSearch) els.dashboardSearch.value = value;
-  if (els.globalDashboardSearch && event.currentTarget !== els.globalDashboardSearch) els.globalDashboardSearch.value = value;
+
   renderLinkedViews({ filters: false, diagnostics: false });
 }
 
-[els.dashboardSearch, els.globalDashboardSearch].forEach((input) => input?.addEventListener('input', onSearchInput));
+els.dashboardSearch.addEventListener('input', onSearchInput);
+document.getElementById('inventory-search').addEventListener('input', onSearchInput);
+period.onchange = async () => {
+  period.disabled = true;
+  try { await init(period.value === 'all' ? Number.MAX_SAFE_INTEGER : Number(period.value)); }
+  finally { period.disabled = false; }
+};
 [els.siteFilter, els.statusFilter, els.historyCategoryFilter, els.hideLegacySeries, els.includeSuspiciousSeries]
   .forEach((input) => input?.addEventListener('change', () => renderLinkedViews({ filters: false, diagnostics: false })));
 els.chartScope?.addEventListener('change', () => {
@@ -1310,20 +1194,20 @@ els.chartScope?.addEventListener('change', () => {
 els.productSelect?.addEventListener('change', () => renderLinkedViews({ filters: false, diagnostics: false }));
 els.dashboardResetFilters?.addEventListener('click', () => {
   if (els.dashboardSearch) els.dashboardSearch.value = '';
-  if (els.globalDashboardSearch) els.globalDashboardSearch.value = '';
+
   if (els.siteFilter) els.siteFilter.value = ALL;
   if (els.statusFilter) els.statusFilter.value = ALL;
   if (els.historyCategoryFilter) els.historyCategoryFilter.value = ALL;
   if (els.chartScope) els.chartScope.value = 'all-products';
   if (els.hideLegacySeries) els.hideLegacySeries.checked = true;
   if (els.includeSuspiciousSeries) els.includeSuspiciousSeries.checked = false;
-  state.viewportSize = state.model?.dates.length || HISTORY_LIMIT;
+  state.viewportSize = windowLength();
   renderLinkedViews({ filters: false, diagnostics: false });
 });
 els.zoomIn?.addEventListener('click', () => zoomHistory('in'));
 els.zoomOut?.addEventListener('click', () => zoomHistory('out'));
 els.zoomReset?.addEventListener('click', () => {
-  state.viewportSize = state.model?.dates.length || HISTORY_LIMIT;
+  state.viewportSize = windowLength();
   renderLinkedViews({ filters: false, diagnostics: false });
 });
 document.getElementById('history-scroll')?.addEventListener('wheel', (event) => {
@@ -1354,20 +1238,6 @@ els.closeModal?.addEventListener('click', closeModal);
 els.modal?.addEventListener('click', (event) => {
   if (event.target.dataset.closeModal === 'true') closeModal();
 });
-els.addItemButton?.addEventListener('click', () => {
-  syncDraftsFromDom();
-  state.drafts.push(createEmptyDraft());
-  renderDrafts();
-});
-els.addItems?.addEventListener('click', (event) => {
-  const button = event.target.closest('button[data-action="remove-draft"]');
-  if (!button) return;
-  const card = button.closest('[data-draft-id]');
-  syncDraftsFromDom();
-  state.drafts = state.drafts.filter((draft) => draft.draftId !== card?.dataset.draftId);
-  renderDrafts();
-});
-els.addForm?.addEventListener('submit', onSubmitAddProduct);
 document.addEventListener('keydown', (event) => {
   trapModalFocus(event);
   if (event.key === 'Escape' && modalIsOpen()) closeModal();

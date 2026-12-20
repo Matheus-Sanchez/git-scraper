@@ -1,3 +1,4 @@
+import { canonical, specifications } from './product.js';
 const ALL = '__all__';
 
 export function positiveNumber(value) {
@@ -306,8 +307,10 @@ function qualityReasons(record, product) {
   if (Array.isArray(record?.quality_flags)) reasons.push(...record.quality_flags);
 
   const title = normalizeText(record?.title || record?.name);
-  const requiredTerms = (product?.required_terms || []).map(normalizeText).filter(Boolean);
-  if (title && requiredTerms.some((term) => !includesNormalizedPhrase(title, term))) reasons.push('termo_obrigatorio_ausente');
+  const requested = specifications([product?.name, product?.characteristics].join(' '));
+  if (requested.connector && specifications(title).connector !== requested.connector) reasons.push('conector_incompativel');
+  const requiredTerms = (product?.required_terms || []).map(canonical).filter(Boolean);
+  if (title && requiredTerms.some((term) => !includesNormalizedPhrase(canonical(title), term) && !(term === 'b760' && /\bb760[mi]\b/.test(title)))) reasons.push('termo_obrigatorio_ausente');
 
   const excludedTerms = (product?.excluded_terms || []).map(normalizeText).filter(Boolean);
   if (title && excludedTerms.some((term) => includesNormalizedPhrase(title, term))) {
@@ -829,11 +832,13 @@ export function buildOpportunities(model, { limit = 6 } = {}) {
     ) continue;
     const historicalValues = entry.points.filter((point) => (
       point.date < latestDate
+      && Date.parse(latestDate) - Date.parse(point.date) <= 30 * 86400000
       && point.status === 'fresh_success'
       && !point.suspicious
       && !point.unverified
       && metricValue(point) !== null
     )).slice(-30).map(metricValue);
+    if (historicalValues.length < 3) continue;
     const baseline = median(historicalValues);
     if (!baseline) continue;
     const currentValue = metricValue(current);
