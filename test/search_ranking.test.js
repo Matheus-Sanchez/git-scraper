@@ -483,3 +483,27 @@ test('anúncio original usa preço do produto, bloqueia redirecionamento e compl
   const enriched = await collectStore({ ...params, intent: { ...intent, original_url: undefined } });
   assert.equal(rankOffersForIntent(intent, enriched.offers).best.price, 50);
 });
+
+test('variantes de monitores e cartões respeitam o tamanho, painel, capacidade e padrão', () => {
+  for (const [query, good, bad] of [
+    ['Monitor Acer 25 polegadas 144Hz IPS FHD', 'Monitor Dell 25" IPS 144Hz Full HD', 'Monitor Dell 24" IPS 144Hz Full HD'],
+    ['Cartão microSDXC SanDisk 128GB', 'Cartão microSDXC Samsung 128 GB', 'Cartão microSDXC Samsung 64GB'],
+  ]) {
+    const result = rankOffersForIntent(parseRequest(query), [candidate(good), candidate(bad, 2)]);
+    assert.equal(result.best, null);
+    assert.deepEqual(result.similar.map(o => o.title), [good]);
+  }
+});
+
+test('no máximo três alternativas distintas, nenhuma altera a cotação do pendrive USB-C', () => {
+  const intent = { name: 'SanDisk Flash Drive USB Tipo C Ultra Luxe',
+    required_terms: ['usb 3 2'], unit_rule: { basis: 'unit' } };
+  const raw = ['Sandisk Ultra Luxe', 'Sandisk Ultra Eco', 'Sandisk Ultra Eco', 'Kingston', 'X', 'Y', 'Z']
+    .map((model,i) => candidate('Pendrive USB 3.2 USB-C ' + model, i, 100 - i));
+  const result = rankOffersForIntent(intent, [...raw, candidate('Pendrive USB 3.2 USB-A Sandisk Ultra Luxe', 12)]);
+  assert.equal(result.best.price, 100);
+  assert.equal(result.best.unit_price, 100);
+  assert.equal(result.similar.length, 3);
+  assert.equal(new Set(result.similar.map(o => o.title)).size, 3);
+  assert.ok(result.similar.every(o => o.attributes.connector === 'usbc'));
+});

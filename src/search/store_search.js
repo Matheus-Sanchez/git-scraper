@@ -31,7 +31,10 @@ export async function collectStore({ intent, storeId, search, context, env, paus
   const add = offer => {
     const link = productLink(offer.url);
     const key = link ? link.store + ':' + link.id : offer.url;
-    if (!seen.get(key)?.price) seen.set(key, offer);
+    const previous = seen.get(key);
+    if (previous?.original) {
+      previous.price ??= offer.price;
+    } else if (!previous?.price) seen.set(key, offer);
   };
   async function detail(link) {
     try {
@@ -78,5 +81,5 @@ export async function collectStore({ intent, storeId, search, context, env, paus
     if (rankOffersForIntent(intent, candidates).best) break;
   }
   if (shouldPause(failure)) pause(failure);
-  return { offers: [...seen.values()], failure: seen.size && !shouldPause(failure) ? null : failure, searches, originalStatus };
+  return { offers: [...seen.values()], failure: seen.size && failure?.error_code === 'no_search_results' ? null : failure, searches, originalStatus };
 }

@@ -1,4 +1,4 @@
-import { canonical, family, specifications } from '../../docs/product.js';
+import { canonical, family, identityOf, specifications } from '../../docs/product.js';
 import { alternatives, constraints } from './recommendations.js';
 import { roundTo2 } from '../utils/price_parse.js';
 import { extractOfferAttributes, computeUnitPrice, quantityForUnitRule } from './unit.js';
@@ -116,6 +116,10 @@ export function decorateOfferForIntent(intent, rawOffer, { rank = 0 } = {}) {
       }
     }
   }
+  const kind = family(intent.name);
+  if (kind === 'pendrive' && family(title) === kind && !/\b(?:kit|pack|combo)\b/i.test(title)) {
+    attributes.package_count ??= 1;
+  }
   const unitPrice = computeUnitPrice(price, attributes, intent?.unit_rule);
   const normalizedQuantity = quantityForUnitRule(attributes, intent?.unit_rule);
   const required = requiredTerms(intent);
@@ -127,10 +131,15 @@ export function decorateOfferForIntent(intent, rawOffer, { rank = 0 } = {}) {
 
   if (!rawOffer?.title) rejectedReasons.push('missing_title');
   if (!rawOffer?.url) rejectedReasons.push('missing_url');
-  const kind = family(intent.name);
-  if (kind && (kind === 'pendrive' || kind === 'fralda') && family(title) !== kind) rejectedReasons.push('wrong_type');
-  if ((intent.brand && !hasAllRequiredTerms(title, [intent.brand])) ||
-      (intent.model && !hasAllRequiredTerms(title, [intent.model])) ||
+  if (['pendrive', 'fralda', 'monitor', 'teclado', 'headset', 'microSD'].includes(kind) &&
+      (family(title) !== kind || /^(?:capa|suporte|case|adaptador|almofadas?|cabo|pelicula)\b/.test(canonical(title)))) {
+    rejectedReasons.push('wrong_type');
+  }
+  const identity = identityOf(intent.name);
+  const brand = intent.brand || identity.brand;
+  const model = intent.model || identity.model;
+  if ((brand && !hasAllRequiredTerms(title, [brand])) ||
+      (model && !hasAllRequiredTerms(title, [model])) ||
       (/stinger 2(?! core)/.test(canonical(intent.name)) && /stinger 2 core/.test(canonical(title)))) {
     rejectedReasons.push('different_model');
   }

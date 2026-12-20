@@ -237,3 +237,27 @@ test('alterações preservam ID, rejeitam link duplicado e permitem remover a me
   assert.equal(edit.products[0].original_url, link);
   assert.equal(edit.products[0].id, products[0].id);
 });
+
+test('a confirmação consulta autor, último editor e versão atual também no replay manual', async () => {
+  const { checkedEvent } = await import('../.github/scripts/catalog_access.mjs');
+  const user = { id: 105324664 };
+  const issue = { user, state: 'open', title: 'Produto', body: 'Dados', updated_at: 'hoje' };
+  const revision = { ...issue, lastEditedAt: 'hoje', editor: { databaseId: user.id } };
+  const input = {
+    context: { eventName: 'workflow_dispatch', repo: { owner: 'Matheus-Sanchez', repo: 'git-scraper' },
+      payload: { sender: user, repository: { id: 1170454127, owner: user } } },
+    github: {
+      rest: { issues: { get: async () => ({ data: issue }) }, users: { getByUsername: async () => ({ data: user }) } },
+      graphql: async () => ({ repository: { issue: revision } }),
+    },
+    triggeringActor: 'Matheus-Sanchez', actorId: String(user.id), number: 10,
+  };
+  assert.ok(await checkedEvent(input));
+  revision.editor.databaseId = 88;
+  assert.equal(await checkedEvent(input), null);
+  revision.editor = null;
+  assert.equal(await checkedEvent(input), null);
+  revision.lastEditedAt = null;
+  revision.body = 'outra versão';
+  assert.equal(await checkedEvent(input), null);
+});

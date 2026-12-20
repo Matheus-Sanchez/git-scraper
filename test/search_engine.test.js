@@ -454,6 +454,20 @@ test('Chromium isolates a context failure without canceling the whole catalog', 
     browserFactories: { chromium: async () => chrome.browser },
   });
   assert.ok(attempts[0].ok);
-  assert.equal(attempts[1].error_code, 'browser_launch_failed');
+  assert.equal(attempts[1].error_code, 'browser_context_failed');
   assert.equal(chrome.calls.browsersClosed, 1);
+});
+
+test('Chromium preserva similares mesmo com sucesso exato sem misturar os preços', async () => {
+  const original = await readFixture('search-kabum.html');
+  const cheaper = original.replaceAll('Kingston','Crucial').replace('/123/', '/124/').replace('199,90', '149,90');
+  const chrome = makeBrowser({ html: original + cheaper });
+  const [attempt] = await runSearchEngine([makeIntent()], {
+    env: { ...runtimeEnv, SEARCH_ENGINE: 'chromium' }, logger: noopLogger, sleepFn: async () => {},
+    browserFactories: { chromium: async () => chrome.browser },
+  });
+  assert.equal(attempt.result.price, 199.9);
+  assert.equal(attempt.result.similar.length, 1);
+  assert.equal(attempt.result.similar[0].savings, 50);
+  assert.ok(attempt.result.similar[0].rejected);
 });

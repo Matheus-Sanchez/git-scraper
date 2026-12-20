@@ -47,9 +47,9 @@ const families = [
   ['fralda', 'higiene', /\bfralda\b/], ['lenços umedecidos', 'higiene', /\blencos? umedecidos?\b/],
   ['headset', 'audio', /\bheadset\b/], ['teclado', 'perifericos', /\bteclado\b/],
   ['notebook', 'hardware', /^(?:notebook|laptop)\b/], ['placa mãe', 'hardware', /\bplaca mae\b/],
+  ['microSD', 'armazenamento', /\b(?:microsd\w*|micro sd|cartao de memoria)\b/],
   ['memória RAM', 'hardware', /\b(?:ram|memoria|ddr[345])\b(?!.*\b(?:cartao|microsdxc)\b)/],
   ['pendrive', 'armazenamento', /\bpendrive\b/], ['monitor', 'hardware', /\bmonitor\b/],
-  ['microSD', 'armazenamento', /\b(?:microsd\w*|micro sd|cartao de memoria)\b/],
   ['echo', 'casa-inteligente', /\becho\b/], ['mouse', 'perifericos', /\bmouse\b/],
   ['smartphone', 'celulares', /\b(?:smartphone|iphone|celular)\b/],
   ['ração', 'pets', /\bracao\b/], ['café', 'mercado', /\bcafe\b/],
@@ -64,6 +64,7 @@ export function specifications(value) {
   const attributes = {};
   const kind = family(text);
   const get = re => text.match(re)?.[1];
+  if (kind === 'echo') attributes.is_accessory = /\b(suporte|pedestal|capa|base|carregador|pelicula|cabo|case|adaptador|acessorio)\b/.test(text);
   if (kind === 'fralda') attributes.size = get(/\b(rn|xxgg|xxg|xg|gg|g|m|p)\b/)?.toUpperCase();
   if (kind === 'memória RAM' || kind === 'placa mãe' || kind === 'notebook') {
     attributes.memory_type = get(/\b(ddr[345])\b/);
@@ -72,6 +73,25 @@ export function specifications(value) {
       const kit = text.match(/\b(\d+)\s*x\s*(\d+)gb\b/);
       attributes.capacity_total_gb = kit ? Number(kit[1]) * Number(kit[2]) : Number(get(/\b(\d+)gb\b/)) || undefined;
     }
+  }
+  if (kind === 'notebook') {
+    attributes.cpu_tier = get(/\b(i[3579])\b/);
+    const disk = text.match(/\b(?:ssd|nvme) (\d+)(gb|tb)\b/) || text.match(/\b(\d+)(gb|tb) (?:ssd|nvme)\b/);
+    if (disk) attributes.storage_gb = Number(disk[1]) * (disk[2] === 'tb' ? 1024 : 1);
+    attributes.ram_gb = Number(get(/\b(\d+)gb (?:de )?ram\b/)) || undefined;
+  }
+  if (kind === 'placa mãe') attributes.chipset = get(/\b([abhxz]\d{3}[a-z]?)\b/)?.replace(/^([abhxz]\d{3})[mi]$/, '$1');
+  if (kind === 'monitor') {
+    const size = value.match(/\b(\d{2}(?:[.,]\d)?)\s*(?:"|''|”|pol(?:egadas?)?\b)/i);
+    if (size) attributes.screen_inches = Number(size[1].replace(',', '.'));
+    attributes.refresh_hz = Number(get(/\b(\d+)hz\b/)) || undefined;
+    attributes.panel = get(/\b(ips|va|oled|tn)\b/);
+    if (/\b(fhd|full hd|1920 ?x ?1080)\b/.test(text)) attributes.resolution = 'fhd';
+    for (const name of ['hdmi', 'displayport']) if (text.split(' ').includes(name)) attributes[name] = true;
+  }
+  if (['pendrive', 'microSD'].includes(kind)) {
+    attributes.capacity_total_gb = Number(get(/\b(\d+)gb\b/)) || undefined;
+    if (kind === 'microSD') attributes.card_type = get(/\b(microsdxc|microsdhc)\b/);
   }
   if (kind === 'pendrive') attributes.connector = get(/\b(usbc)\b/) || get(/\b(usba)\b/);
   if (kind === 'teclado') {
@@ -87,6 +107,13 @@ export function specifications(value) {
   return Object.fromEntries(Object.entries(attributes).filter(([, v]) => v !== undefined));
 }
 
+export function identityOf(name) {
+  const brands = /\b(pampers|babysec|pom pom|huggies|logitech|sandisk|hyperx|acer|asus|kingston|samsung|apple|lenovo|dell|corsair)\b/;
+  const brand = plain(name).match(brands)?.[1];
+  const model = plain(name).match(/\b(?:k\d{3,4}|cloud stinger \d(?: core)?|echo (?:pop|dot|show)|b760m?|aspire go \d+|ultra luxe|iphone \d+(?: pro(?: max)?)?)\b/)?.[0];
+  return { brand, model };
+}
+
 export function parseRequest(input) {
   const text = input.trim();
   const link = productLink(text);
@@ -96,9 +123,7 @@ export function parseRequest(input) {
   const kind = family(name);
   const category = families.find(([label]) => label === kind)?.[1] || 'outros';
   const attrs = specifications(name);
-  const brands = /\b(pampers|babysec|pom pom|huggies|logitech|sandisk|hyperx|acer|asus|kingston|samsung|apple|lenovo|dell|corsair)\b/;
-  const brand = plain(name).match(brands)?.[1];
-  const model = plain(name).match(/\b(?:k\d{3,4}|cloud stinger \d(?: core)?|echo (?:pop|dot|show)|b760m?|aspire go \d+|ultra luxe|iphone \d+(?: pro(?: max)?)?)\b/)?.[0];
+  const { brand, model } = identityOf(name);
   const basis = price?.[2]?.toLowerCase() || (category === 'higiene' ? 'unit' : '');
   const amount = price?.[1];
   const target = amount && Number(amount.includes(',') || /^\d{1,3}(\.\d{3})+$/.test(amount)

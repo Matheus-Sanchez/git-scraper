@@ -411,7 +411,7 @@ async function runWithBrowser(intents, {
             if (!sharedContext) await context.close().catch(() => undefined);
           }
         }).catch(error => ({ offers: [], failure: {
-          ...classifyBrowserAvailabilityFailure(error), store_id: storeId,
+          ...toFailure('browser_context_failed', String(error.message || error)), store_id: storeId,
         } }));
         stats.set(storeId, { searches: storeOutcome.searches || 0, original_status: storeOutcome.originalStatus });
         rawOffers.push(...storeOutcome.offers);
@@ -450,6 +450,7 @@ async function runWithBrowser(intents, {
       }
 
       const result = buildBestResult(intent, ranking.best, engineName, storeOutcomes);
+      result.similar = ranking.similar;
 
       log.product('info', intent, 'Search success', {
         store_id: result.store_id,
