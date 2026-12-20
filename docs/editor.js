@@ -7,7 +7,7 @@ const units = { '': 'Preço total', unit: 'Por unidade', gb: 'Por GB', kg: 'Por 
 const labels = {
   screen_inches: 'Polegadas', refresh_hz: 'Frequência (Hz)', panel: 'Painel', resolution: 'Resolução',
   hdmi: 'HDMI', displayport: 'DisplayPort', card_type: 'Tipo de cartão',
-  size: 'Tamanho', platform: 'Plataforma', connector: 'Conector', format: 'Formato', memory_type: 'Memória',
+  child: 'Infantil', diaper_style: 'Tipo de fralda', size: 'Tamanho', platform: 'Plataforma', connector: 'Conector', format: 'Formato', memory_type: 'Memória',
   capacity_total_gb: 'Capacidade (GB)', layout: 'Layout', keyboard_format: 'Formato', mechanical: 'Mecânico',
   switch: 'Switch', driver_mm: 'Driver (mm)', chipset: 'Chipset', color: 'Cor', ram_gb: 'RAM (GB)',
   cpu_tier: 'Processador', storage_gb: 'Disco (GB)', is_accessory: 'Acessório',

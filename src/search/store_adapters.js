@@ -384,7 +384,14 @@ function extractGenericAnchors({ html, searchUrl, storeId, productUrlPattern, li
     ].join(','));
     const container = structuredContainer.length > 0 ? structuredContainer : $anchor.parent();
     const context = compactText(container.text(), 800);
-    const title = compactText($anchor.text()) || compactText(context, 120);
+    // On Magalu, the same anchor can include the rating, price and installments.
+    // Keep these separate from sizes and quantities in the product title.
+    const sourceTitle = storeId === 'magalu'
+      ? firstText($anchor, ['[data-testid="product-title"]', 'h2', 'h3'])
+        || compactText($anchor.find('img[alt]').first().attr('alt'))
+        || compactText($anchor.contents().map((_, node) => $(node).text()).get().join(' '))
+      : compactText($anchor.text());
+    const title = sourceTitle || compactText(context, 120);
     const price = firstPrice(container, GENERIC_PRICE_SELECTORS);
     if (!title || !Number.isFinite(price) || price <= 0) return undefined;
 

@@ -677,3 +677,16 @@ test('cobertura de 14 dias separa exatos de similares e ignora manuais e reaprov
   runs[0].results[0].suspicious = true;
   assert.equal(coverageReport({ runs }).met, false);
 });
+
+test('histórico distingue configurações de um mesmo modelo sem renomear o cadastro', () => {
+  const products = [
+    { id: 'a', name: 'Acer Aspire GO 15', characteristics: '8GB RAM' },
+    { id: 'b', name: 'Acer Aspire Go 15', characteristics: '16GB RAM' },
+    { id: 'c', name: 'Monitor', characteristics: '25 polegadas' },
+  ];
+  const { histories, productsById } = buildHistoryModel({ products });
+  assert.equal(histories.get('a').name, 'Acer Aspire GO 15 · 8GB RAM');
+  assert.equal(histories.get('b').name, 'Acer Aspire Go 15 · 16GB RAM');
+  assert.equal(histories.get('c').name, 'Monitor');
+  assert.equal(productsById.get('b').name, products[1].name);
+});

@@ -1,3 +1,4 @@
+import { plain } from '../../docs/product.js';
 import { roundTo2 } from '../utils/price_parse.js';
 
 function roundTo(value, precision) {
@@ -116,16 +117,28 @@ function extractVariantAttributes(text) {
 
 function extractPackageAttributes(text) {
   const out = {};
-  const count = firstMatch(text, /(\d+)\s*(?:un|und|unds|unid|unidade|unidades|fralda|fraldas|pe[cç]a|pe[cç]as|pcs?)\b/i);
+  // Count the contents of a pack before looking at labels such as "kit 2 fraldas".
+  const packs = firstMatch(text, /\b(\d+)\s+pacotes?\b/i)
+    || firstMatch(text, /\bkit\s+(?:com\s+|de\s+)?(\d+)\b(?!\s*[x×]\s*\d)/i);
+  const contents = packs ? text.slice(packs.index + packs[0].length) : text;
+  const count = firstMatch(contents, /(?:\b(\d+)\s*[x×]\s*)?(\d+)\s*(?:un|und|unds|unids?|unidades?|pe[cç]as?|pcs?|fraldas?|len[cç]os?|toalhas?)\b/i);
   const explicitSize = firstMatch(text, /\b(?:tamanho|tam\.?|size)\s*:?-?\s*(rn|xxgg|xxg|xg|gg|g|m|p)\b/i);
   const diaperSize = explicitSize || (/\bfrald(?:a|as)\b/i.test(text)
     ? firstMatch(text, /\b(rn|xxgg|xxg|xg|gg|g|m|p)\b/i)
     : null);
 
   if (count) {
-    out.package_count = Number(count[1]);
+    const each = /\bcada\b/i.test(text) || (packs && /pacotes?$/i.test(packs[0]) && /^\s+de\s+\d+/i.test(contents));
+    const total = firstMatch(text, /\btotal\s*(?:de\s*)?[:=]?\s*(\d+)\s*(?:un\w*|fraldas?|len[cç]os?|toalhas?)\b/i);
+    if (total) out.package_count = Number(total[1]);
+    else if (count[1]) out.package_count = Number(count[1]) * Number(count[2]);
+    else if (packs && each) out.package_count = Number(packs[1]) * Number(count[2]);
+    else if (!packs || Number(packs[1]) === 1) out.package_count = Number(count[2]);
   }
   if (diaperSize) {
+    if (/\b(?:infantil|infantis|bebes?|baby|joonya|huggies|pampers|babysec|pom ?pom|turma da monica)\b/.test(plain(text))) {
+      out.child = true;
+    }
     out.size = diaperSize[1].toUpperCase();
   }
 

@@ -507,3 +507,73 @@ test('no máximo três alternativas distintas, nenhuma altera a cotação do pen
   assert.equal(new Set(result.similar.map(o => o.title)).size, 3);
   assert.ok(result.similar.every(o => o.attributes.connector === 'usbc'));
 });
+
+test('preço por lenço usa o total do pacote sem multiplicar alegações de rendimento', () => {
+  for (const [title, quantity] of [
+    ['Lenços Umedecidos Huggies Rosto e Corpo Limpeza 4 x 48 Un', 192],
+    ['Lenços Umedecidos Pampers Higiene Completa - 48 lenços', 48],
+    ['Huggies Lenços Umedecidos Higiene Diária Rendem 2x Mais 88 Un', 88],
+    ['Lenços Umedecidos Huggies Puro e Natural 3×48 toalhas', 144],
+    ['Kit 2 Lenços Umedecidos Bebê Total 192 Un Aloe Vera', 192],
+    ['Kit 12 Lenços Umedecidos Pampers Higiene Completa c/ 48 Unidades cada', 576],
+    ['Kit Lenços Huggies Hidratação e Nutrição 4 Pacotes de 48 Unidades Cada', 192],
+    ['Lenços Umedecidos Huggies 4 pacotes de 48 unidades', 192],
+    ['Fraldas Joonya Pull-Up Pants Tamanho GG - Pacote com 6x23 unidades', 138],
+    ['Fralda infantil com 42 unids', 42],
+  ]) {
+    const attrs = extractOfferAttributes(title);
+    assert.equal(attrs.package_count, quantity, title);
+    assert.equal(computeUnitPrice(quantity * 0.2, attrs, { basis: 'unit' }), 0.2);
+  }
+});
+
+test('lenço no singular corresponde ao produto sem misturar linhas da mesma marca', () => {
+  const product = { name: 'Lenços Umedecidos Huggies Hidratação e Nutrição',
+    required_terms: ['lencos', 'umedecidos', 'huggies', 'hidratacao', 'nutricao'], unit_rule: { basis: 'unit' } };
+  const ranked = rankOffersForIntent(product, [
+    candidate('Lenço Umedecido Huggies Hidratação e Nutrição 192 Unidades'),
+    candidate('Lenços Umedecidos Huggies Higiene Diária 88 Un', 2),
+  ]);
+  assert.equal(ranked.accepted.length, 1);
+  assert.equal(ranked.best.normalized_quantity, 192);
+});
+
+test('a busca infantil GG exclui roupas, produtos adultos, tamanhos mistos e kits sem total claro', () => {
+  const product = { name: 'Fralda infantil', characteristics: 'Tamanho GG', required_terms: ['fralda'],
+    required_attributes: { child: true, size: 'GG' }, unit_rule: { basis: 'unit' } };
+  const offers = [
+    'Body Bebê Infantil Troco sua opinião por fraldas - TAMANHO GG 2 unidades',
+    'Fralda para adulto GG 50 unidades',
+    'Fralda calça geriátrica infantil GG 50 unidades',
+    'Fralda infantil XG 60 unidades',
+    'Fralda infantil X-GG 60 unidades',
+    'Fralda infantil XX-GG 50 unidades',
+    'Fralda bebê G/GG 36 unidades',
+    'Kit 3 Fraldas infantis GG 48 unidades',
+    'Fraldas Joonya Pull-Up Pants Tamanho GG - Pacote com 6x23 unidades',
+  ].map((title, i) => candidate(title, i));
+  const ranked = rankOffersForIntent(product, offers);
+  assert.deepEqual(ranked.accepted.map(o => o.title), [offers.at(-1).title]);
+  assert.equal(ranked.best.normalized_quantity, 138);
+  assert.deepEqual(ranked.similar, []);
+});
+
+test('fralda de vestir G mantém o estilo e o tamanho nas alternativas', () => {
+  const product = { name: 'Fralda Huggies Pants Supreme Care', characteristics: 'Tamanho G',
+    required_terms: ['fralda','huggies','supreme care'], unit_rule: { basis: 'unit' },
+    required_attributes: { child: true, size: 'G', diaper_style: 'pants' } };
+  const ranked = rankOffersForIntent(product, [
+    candidate('Fralda Huggies Supreme Care G 80 unidades'),
+    candidate('Fralda Huggies Supreme Care Pants GG 70 unidades',2),
+    candidate('Fralda Pampers Roupinha G 60 unidades',3),
+  ]);
+  assert.equal(ranked.best, null);
+  assert.deepEqual(ranked.similar.map(o => o.title), ['Fralda Pampers Roupinha G 60 unidades']);
+  const packs = rankOffersForIntent(product, [
+    candidate('Fralda Huggies Pants Supreme Care Tamanho G com 60 unidades', 1, 184.35),
+    candidate('Kit Fralda Huggies Roupinha Supreme Care G 240 unidades', 2, 405.16),
+    candidate('Fralda Huggies Supreme Care Pants GG 70 unidades', 3, 50),
+  ]);
+  assert.equal(packs.best.normalized_quantity, 240);
+  assert.equal(packs.best.unit_price, 1.69);
+});

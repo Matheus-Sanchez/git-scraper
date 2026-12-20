@@ -456,6 +456,11 @@ export function buildHistoryModel({ products = [], runs = [], limit = 30, manife
   const allDates = [...new Set(normalizedRuns.map((run) => run.run_date).filter(Boolean))].sort();
   const dates = allDates.slice(-Math.max(1, limit));
   const histories = new Map();
+  const nameCounts = new Map();
+  for (const product of products) {
+    const key = normalizeText(product.name);
+    nameCounts.set(key, (nameCounts.get(key) || 0) + 1);
+  }
 
   for (const product of productsById.values()) {
     const points = dates.map((date) => {
@@ -492,9 +497,10 @@ export function buildHistoryModel({ products = [], runs = [], limit = 30, manife
         raw: record,
       };
     });
+    const variant = product.characteristics && nameCounts.get(normalizeText(product.name)) > 1;
     histories.set(product.id, {
       product_id: product.id,
-      name: product.name || product.id,
+      name: variant ? `${product.name} · ${product.characteristics}` : product.name || product.id,
       category: normalizeCategory(product.category),
       legacy: Boolean(product.legacy),
       product,

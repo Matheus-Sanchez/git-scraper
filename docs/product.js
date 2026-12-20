@@ -36,6 +36,7 @@ export function plain(value) {
 
 export function canonical(value) {
   return plain(value).replace(/\bfraldas\b/g, 'fralda').replace(/\b(?:pendrive|pen drive|flash drive)\b/g, 'pendrive')
+    .replace(/\blenco\b/g, 'lencos').replace(/\bumedecido\b/g, 'umedecidos')
     .replace(/\b(?:usb )?(?:tipo|type) c\b|\busb c\b/g, 'usbc')
     .replace(/\b(?:usb )?(?:tipo|type) a\b|\busb a\b/g, 'usba')
     .replace(/\bmicro sd ?xc\b/g, 'microsdxc').replace(/\bddr ([345])\b/g, 'ddr$1')
@@ -65,7 +66,13 @@ export function specifications(value) {
   const kind = family(text);
   const get = re => text.match(re)?.[1];
   if (kind === 'echo') attributes.is_accessory = /\b(suporte|pedestal|capa|base|carregador|pelicula|cabo|case|adaptador|acessorio)\b/.test(text);
-  if (kind === 'fralda') attributes.size = get(/\b(rn|xxgg|xxg|xg|gg|g|m|p)\b/)?.toUpperCase();
+  if (kind === 'fralda') {
+    const sizeText = text.replace(/\b(xx?) (gg?)\b/g, '$1$2');
+    const sizes = new Set(sizeText.match(/\b(?:rn|x{0,2}gg?|m|p)\b/g));
+    if (sizes.size === 1) attributes.size = [...sizes][0].toUpperCase();
+    if (sizes.size > 1) attributes.size = 'indefinido';
+    if (/\b(?:pants|roupinha|calca|shortinho|pull up)\b/.test(text)) attributes.diaper_style = 'pants';
+  }
   if (kind === 'memória RAM' || kind === 'placa mãe' || kind === 'notebook') {
     attributes.memory_type = get(/\b(ddr[345])\b/);
     if (kind === 'memória RAM') {

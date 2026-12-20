@@ -135,6 +135,13 @@ export function decorateOfferForIntent(intent, rawOffer, { rank = 0 } = {}) {
       (family(title) !== kind || /^(?:capa|suporte|case|adaptador|almofadas?|cabo|pelicula)\b/.test(canonical(title)))) {
     rejectedReasons.push('wrong_type');
   }
+  const childDiaper = kind === 'fralda' && intent.required_attributes?.child;
+  if (childDiaper && /\b(?:adult[ao]s?|geriatric[ao]s?|senior|pet|cachorro|piscina|body|bodies|porta fraldas?|bolsa|trocador)\b/.test(canonical(title))) {
+    rejectedReasons.push('wrong_type');
+  }
+  if (intent.unit_rule?.basis === 'unit' && (childDiaper || kind === 'lenços umedecidos') && unitPrice === null) {
+    rejectedReasons.push('missing_package_count');
+  }
   const identity = identityOf(intent.name);
   const brand = intent.brand || identity.brand;
   const model = intent.model || identity.model;
@@ -181,6 +188,8 @@ export function decorateOfferForIntent(intent, rawOffer, { rank = 0 } = {}) {
 }
 
 function compareOffers(intent) {
+  const hygiene = intent.unit_rule?.basis === 'unit' && ['fralda', 'lenços umedecidos'].includes(family(intent.name));
+  const unitCost = offer => offer.normalized_quantity ? offer.price / offer.normalized_quantity : Infinity;
   return (left, right) => {
     if (left.rejected !== right.rejected) return left.rejected ? 1 : -1;
 
@@ -188,6 +197,10 @@ function compareOffers(intent) {
       return right.priority_score - left.priority_score;
     }
 
+    // For compatible packs, "roupinha" instead of "pants" should not outweigh the unit price.
+    if (hygiene && !left.rejected && unitCost(left) !== unitCost(right)) {
+      return unitCost(left) - unitCost(right);
+    }
     if (right.match_score !== left.match_score) return right.match_score - left.match_score;
 
     const useUnitPrice = Boolean(intent?.unit_rule);
