@@ -224,3 +224,16 @@ test('owner identity, revision, editor and initiator are required even on replay
     assert.deepEqual(await readJson(root, 'data/products.json'), await readJson(root, 'docs/data/products.json'));
   });
 });
+
+test('alterações preservam ID, rejeitam link duplicado e permitem remover a meta', () => {
+  const link = 'https://www.kabum.com.br/produto/1/teclado';
+  const add = { action: 'add', name: 'Teclado K835', category: 'perifericos', target_price: 200, original_url: link, allow_similar: false };
+  const { products } = mutateProducts([], add);
+  assert.equal(products[0].allow_similar, false);
+  assert.equal(products[0].target_price, 200);
+  assert.equal(mutateProducts(products, { ...add, name: 'Outro', original_url: link + '?ref=foo' }).status, 'duplicate');
+  const edit = mutateProducts(products, { action: 'edit', product_id: products[0].id, clear: ['target_price'] });
+  assert.equal(edit.products[0].target_price, undefined);
+  assert.equal(edit.products[0].original_url, link);
+  assert.equal(edit.products[0].id, products[0].id);
+});

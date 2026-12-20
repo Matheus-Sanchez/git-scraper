@@ -116,7 +116,7 @@ function extractVariantAttributes(text) {
 
 function extractPackageAttributes(text) {
   const out = {};
-  const count = firstMatch(text, /(\d+)\s*(?:un|unid|unidade|unidades|fralda|fraldas|pe[cç]a|pe[cç]as|pcs?)\b/i);
+  const count = firstMatch(text, /(\d+)\s*(?:un|und|unds|unid|unidade|unidades|fralda|fraldas|pe[cç]a|pe[cç]as|pcs?)\b/i);
   const explicitSize = firstMatch(text, /\b(?:tamanho|tam\.?|size)\s*:?-?\s*(rn|xxgg|xxg|xg|gg|g|m|p)\b/i);
   const diaperSize = explicitSize || (/\bfrald(?:a|as)\b/i.test(text)
     ? firstMatch(text, /\b(rn|xxgg|xxg|xg|gg|g|m|p)\b/i)

@@ -1,0 +1,113 @@
+// Shared by the static form and Node. Do not depend on DOM APIs here.
+export const storeNames = { amazon: 'Amazon', kabum: 'KaBuM', mercadolivre: 'Mercado Livre', magalu: 'Magalu' };
+
+const routes = [
+  ['amazon', /^(?:www\.)?amazon\.com\.br$/, /^\/(?:([^/]+)\/)?(?:dp|gp\/product)\/([a-z0-9]{10})(?:\/ref=[^/]*)?\/?$/i],
+  ['kabum', /^(?:www\.)?kabum\.com\.br$/, /^\/produto\/(\d+)(?:\/([^/]+))?\/?$/],
+  ['mercadolivre', /^(?:www\.)?mercadolivre\.com\.br$/, /^\/(?:([^/]+)\/)?p\/(MLB\d+)\/?$/i],
+  ['mercadolivre', /^produto\.mercadolivre\.com\.br$/, /^\/(MLB-\d+)(?:-([^/]+))?\/?$/i],
+  ['magalu', /^(?:www\.)?magazineluiza\.com\.br$/, /^\/([^/]+)\/p\/([a-z0-9]+)(?:\/[a-z0-9-]+){0,2}\/?$/i],
+];
+
+export function productLink(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || url.username || url.password || url.port ||
+      /%2f|%5c|%00|%25/i.test(url.pathname)) return null;
+    for (const [store, host, pattern] of routes) {
+      if (!host.test(url.hostname)) continue;
+      const match = url.pathname.match(pattern);
+      if (!match) continue;
+      const idFirst = store === 'kabum' || url.hostname.startsWith('produto.');
+      const id = match[idFirst ? 1 : 2].toUpperCase();
+      const slug = decodeURIComponent(match[idFirst ? 2 : 1] || '').replace(/_JM$/i, '').replace(/[-_]+/g, ' ').trim();
+      url.search = '';
+      url.hash = '';
+      return { url: url.href, store, id, slug };
+    }
+  } catch { return null; }
+  return null;
+}
+
+export function plain(value) {
+  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+export function canonical(value) {
+  return plain(value).replace(/\bfraldas\b/g, 'fralda').replace(/\b(?:pendrive|pen drive|flash drive)\b/g, 'pendrive')
+    .replace(/\b(?:usb )?(?:tipo|type) c\b|\busb c\b/g, 'usbc')
+    .replace(/\b(?:usb )?(?:tipo|type) a\b|\busb a\b/g, 'usba')
+    .replace(/\bmicro sd ?xc\b/g, 'microsdxc').replace(/\bddr ([345])\b/g, 'ddr$1')
+    .replace(/\b(\d+) (gb|tb|hz|mm|mhz)\b/g, '$1$2').replace(/\bhead set\b/g, 'headset')
+    .replace(/\b(?:tkl|tenkeyless)\b/g, 'tkl').replace(/\bblack\b/g, 'preto').replace(/\bwhite\b/g, 'branco');
+}
+
+const families = [
+  ['fralda', 'higiene', /\bfralda\b/], ['lenços umedecidos', 'higiene', /\blencos? umedecidos?\b/],
+  ['headset', 'audio', /\bheadset\b/], ['teclado', 'perifericos', /\bteclado\b/],
+  ['notebook', 'hardware', /^(?:notebook|laptop)\b/], ['placa mãe', 'hardware', /\bplaca mae\b/],
+  ['memória RAM', 'hardware', /\b(?:ram|memoria|ddr[345])\b(?!.*\b(?:cartao|microsdxc)\b)/],
+  ['pendrive', 'armazenamento', /\bpendrive\b/], ['monitor', 'hardware', /\bmonitor\b/],
+  ['microSD', 'armazenamento', /\b(?:microsd\w*|micro sd|cartao de memoria)\b/],
+  ['echo', 'casa-inteligente', /\becho\b/], ['mouse', 'perifericos', /\bmouse\b/],
+  ['smartphone', 'celulares', /\b(?:smartphone|iphone|celular)\b/],
+  ['ração', 'pets', /\bracao\b/], ['café', 'mercado', /\bcafe\b/],
+];
+export function family(value) {
+  const text = canonical(value);
+  return families.find(([, , pattern]) => pattern.test(text))?.[0];
+}
+
+export function specifications(value) {
+  const text = canonical(value);
+  const attributes = {};
+  const kind = family(text);
+  const get = re => text.match(re)?.[1];
+  if (kind === 'fralda') attributes.size = get(/\b(rn|xxgg|xxg|xg|gg|g|m|p)\b/)?.toUpperCase();
+  if (kind === 'memória RAM' || kind === 'placa mãe' || kind === 'notebook') {
+    attributes.memory_type = get(/\b(ddr[345])\b/);
+    if (kind === 'memória RAM') {
+      attributes.format = /\b(?:so ?dimm|notebook)\b/.test(text) ? 'sodimm' : /\b(?:dimm|desktop)\b/.test(text) ? 'dimm' : undefined;
+      const kit = text.match(/\b(\d+)\s*x\s*(\d+)gb\b/);
+      attributes.capacity_total_gb = kit ? Number(kit[1]) * Number(kit[2]) : Number(get(/\b(\d+)gb\b/)) || undefined;
+    }
+  }
+  if (kind === 'pendrive') attributes.connector = get(/\b(usbc)\b/) || get(/\b(usba)\b/);
+  if (kind === 'teclado') {
+    attributes.layout = get(/\b(abnt2|ansi|abnt)\b/);
+    attributes.keyboard_format = get(/\b(tkl|compacto)\b/);
+    attributes.switch = get(/\bswitch (red|blue|brown)\b/);
+    attributes.mechanical = /\bmecanic[oa]\b/.test(text) || undefined;
+  }
+  if (kind === 'headset') {
+    attributes.driver_mm = Number(get(/\b(\d+)mm\b/)) || undefined;
+    if (/\bmultiplataforma\b/.test(text)) attributes.platform = 'multiplataforma';
+  }
+  return Object.fromEntries(Object.entries(attributes).filter(([, v]) => v !== undefined));
+}
+
+export function parseRequest(input) {
+  const text = input.trim();
+  const link = productLink(text);
+  if (/^(?:\w+:|www\.)/i.test(text) && !link) throw new Error('Cole um link HTTPS de produto da Amazon Brasil, KaBuM, Mercado Livre ou Magalu.');
+  const price = text.match(/\s+(?:at[ée]|por no m[áa]ximo|meta)\s*(?:r\$\s*)?([\d.]+(?:,\d{1,4})?)(?:\s*(?:por|\/)\s*(unidade|un|kg|gb|ml|l|g))?\s*$/i);
+  const name = link ? link.slug : text.slice(0, price?.index ?? text.length).trim();
+  const kind = family(name);
+  const category = families.find(([label]) => label === kind)?.[1] || 'outros';
+  const attrs = specifications(name);
+  const brands = /\b(pampers|babysec|pom pom|huggies|logitech|sandisk|hyperx|acer|asus|kingston|samsung|apple|lenovo|dell|corsair)\b/;
+  const brand = plain(name).match(brands)?.[1];
+  const model = plain(name).match(/\b(?:k\d{3,4}|cloud stinger \d(?: core)?|echo (?:pop|dot|show)|b760m?|aspire go \d+|ultra luxe|iphone \d+(?: pro(?: max)?)?)\b/)?.[0];
+  const basis = price?.[2]?.toLowerCase() || (category === 'higiene' ? 'unit' : '');
+  const amount = price?.[1];
+  const target = amount && Number(amount.includes(',') || /^\d{1,3}(\.\d{3})+$/.test(amount)
+    ? amount.replaceAll('.', '').replace(',', '.') : amount);
+  return {
+    name, category, brand, model,
+    ...(link && { original_url: link.url }),
+    ...(target && { target_price: target }),
+    ...(basis && { unit_rule: { basis: /^un/.test(basis) ? 'unit' : basis } }),
+    required_attributes: attrs,
+  };
+}

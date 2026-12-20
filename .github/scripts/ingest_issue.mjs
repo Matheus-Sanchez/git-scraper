@@ -1,3 +1,4 @@
+import { productLink } from '../../docs/product.js';
 import { canApplyIssue } from './catalog_access.mjs';
 import { createHash } from 'node:crypto';
 import { ZodError } from 'zod';
@@ -164,12 +165,19 @@ export function normalizeAction(value) {
   return 'invalid';
 }
 
+const shoppingKeys = ['original_url', 'target_price', 'allow_similar', 'brand', 'model'];
+function shoppingFields(payload) {
+  return Object.fromEntries(shoppingKeys.filter(key => payload[key] !== undefined).map(key => [key, payload[key]]));
+}
+
 function normalizeMutationPayload(rawPayload, action) {
   try {
     return {
       ok: true,
       payload: validateNormalizedMutation({
         action,
+        ...shoppingFields(rawPayload),
+        clear: rawPayload.clear,
         id: rawPayload.id,
         product_id: rawPayload.product_id,
         name: rawPayload.name !== undefined ? String(rawPayload.name).trim() : undefined,
@@ -226,6 +234,7 @@ export function validateAndBuildProduct(rawPayload) {
 
   try {
     const product = parseStoredProduct({
+      ...shoppingFields(rawPayload),
       id,
       name,
       characteristics,
@@ -249,7 +258,12 @@ export function validateAndBuildProduct(rawPayload) {
 
 export function detectDuplicate(products, productToInsert) {
   const candidateKey = intentKey(productToInsert);
-  return products.find((existing) => intentKey(existing) === candidateKey);
+  const link = productLink(productToInsert.original_url);
+  return products.find(existing => {
+    const other = productLink(existing.original_url);
+    return (productToInsert.id && existing.id === productToInsert.id) || intentKey(existing) === candidateKey
+      || (link && link.store === other?.store && link.id === other.id);
+  });
 }
 
 function decodeTitleFallback(title) {
@@ -277,7 +291,8 @@ function findProductIndex(products, payload) {
 }
 
 function applyEdit(existing, payload) {
-  const draft = { ...existing };
+  const draft = { ...existing, ...shoppingFields(payload) };
+  for (const field of payload.clear || []) delete draft[field];
 
   for (const field of [
     'name',
@@ -394,7 +409,7 @@ function mutateSingleProductAction(products, rawPayload, issueTitle = '') {
     return { ok: false, status: 'invalid', message: edited.error };
   }
 
-  const duplicate = products.find((item) => item.id !== target.id && intentKey(item) === intentKey(edited.product));
+  const duplicate = detectDuplicate(products.filter(item => item.id !== target.id), edited.product);
   if (duplicate) {
     return {
       ok: false,

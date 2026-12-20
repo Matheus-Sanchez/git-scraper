@@ -1,3 +1,5 @@
+import { canonical, family, specifications } from '../../docs/product.js';
+import { alternatives, constraints } from './recommendations.js';
 import { roundTo2 } from '../utils/price_parse.js';
 import { extractOfferAttributes, computeUnitPrice, quantityForUnitRule } from './unit.js';
 import {
@@ -30,7 +32,12 @@ function preferredTerms(intent) {
 }
 
 function hasAllRequiredTerms(title, terms) {
-  return terms.every((term) => includesNormalized(title, term));
+  return terms.every(term => {
+    const needle = canonical(term);
+    const text = canonical(title);
+    return (' ' + text + ' ').includes(' ' + needle + ' ')
+      || (needle === 'b760' && /\bb760[mi]\b/.test(text));
+  });
 }
 
 function hasExcludedTerms(title, terms) {
@@ -38,12 +45,12 @@ function hasExcludedTerms(title, terms) {
 }
 
 function scoreOffer(intent, offer, required) {
-  const title = normalizeSearchText(offer.title);
-  const queryTokens = tokenizeSearchText(`${intent.name || ''} ${intent.characteristics || ''}`);
+  const title = canonical(offer.title);
+  const queryTokens = tokenizeSearchText(canonical(`${intent.name || ''} ${intent.characteristics || ''}`));
   if (queryTokens.length === 0 && required.length === 0) return 1;
 
   const queryHits = queryTokens.filter((token) => title.includes(token)).length;
-  const requiredHits = required.filter((term) => includesNormalized(title, term)).length;
+  const requiredHits = required.filter((term) => hasAllRequiredTerms(title, [term])).length;
   const queryRatio = queryTokens.length > 0 ? queryHits / queryTokens.length : 1;
   const requiredRatio = required.length > 0 ? requiredHits / required.length : 1;
 
@@ -81,7 +88,7 @@ function preferredAttributeScore(attributes, rules = {}) {
 
 function preferredTermScore(title, terms) {
   if (!terms || terms.length === 0) return 0;
-  const hits = terms.filter((term) => includesNormalized(title, term)).length;
+  const hits = terms.filter((term) => hasAllRequiredTerms(title, [term])).length;
   return hits / terms.length;
 }
 
@@ -98,18 +105,35 @@ function priorityScore(intent, rawOffer, attributes) {
 
 export function decorateOfferForIntent(intent, rawOffer, { rank = 0 } = {}) {
   const price = positiveFiniteNumber(rawOffer?.price);
-  const attributes = extractOfferAttributes(rawOffer?.title);
+  const title = rawOffer?.title || '';
+  const attributes = { ...extractOfferAttributes(title), ...specifications(title) };
+  if (rawOffer?.specification) {
+    const details = extractOfferAttributes(rawOffer.specification);
+    const more = specifications(title + ' ' + rawOffer.specification);
+    for (const key of Object.keys(constraints(intent))) {
+      if (attributes[key] === undefined && key !== 'is_accessory') {
+        attributes[key] = more[key] ?? details[key];
+      }
+    }
+  }
   const unitPrice = computeUnitPrice(price, attributes, intent?.unit_rule);
   const normalizedQuantity = quantityForUnitRule(attributes, intent?.unit_rule);
   const required = requiredTerms(intent);
   const excluded = excludedTerms(intent);
   const matchScore = scoreOffer(intent, rawOffer, required);
-  const requiredAttributesMissing = missingRequiredAttributes(attributes, intent?.required_attributes);
+  const requiredAttributesMissing = missingRequiredAttributes(attributes, constraints(intent));
   const offerPriorityScore = priorityScore(intent, rawOffer, attributes);
   const rejectedReasons = [];
 
   if (!rawOffer?.title) rejectedReasons.push('missing_title');
   if (!rawOffer?.url) rejectedReasons.push('missing_url');
+  const kind = family(intent.name);
+  if (kind && (kind === 'pendrive' || kind === 'fralda') && family(title) !== kind) rejectedReasons.push('wrong_type');
+  if ((intent.brand && !hasAllRequiredTerms(title, [intent.brand])) ||
+      (intent.model && !hasAllRequiredTerms(title, [intent.model])) ||
+      (/stinger 2(?! core)/.test(canonical(intent.name)) && /stinger 2 core/.test(canonical(title)))) {
+    rejectedReasons.push('different_model');
+  }
   if (price === null) rejectedReasons.push('missing_price');
   if (!hasAllRequiredTerms(rawOffer?.title, required)) rejectedReasons.push('missing_required_terms');
   if (requiredAttributesMissing.length > 0) rejectedReasons.push(`missing_required_attributes:${requiredAttributesMissing.join(',')}`);
@@ -140,6 +164,8 @@ export function decorateOfferForIntent(intent, rawOffer, { rank = 0 } = {}) {
     source: rawOffer.source || 'search-result',
     engine_used: rawOffer.engine_used,
     fetched_at: rawOffer.fetched_at,
+    classification: rejectedReasons.length ? 'rejected' : 'exact',
+    ...(rawOffer.original && { original: true }),
     rejected: rejectedReasons.length > 0,
     rejected_reasons: rejectedReasons,
   };
@@ -181,6 +207,7 @@ export function rankOffersForIntent(intent, rawOffers, { topPerStore = 5 } = {})
     .filter((offer) => !offer.rejected)
     .sort(compareOffers(intent));
 
+  const similar = alternatives(intent, decorated, accepted[0]);
   const topOffers = [];
   const byStore = new Map();
   for (const offer of decorated.sort(compareOffers(intent))) {
@@ -196,8 +223,9 @@ export function rankOffersForIntent(intent, rawOffers, { topPerStore = 5 } = {})
 
   return {
     best: accepted[0] || null,
+    similar,
     accepted,
-    offers: topOffers.sort((left, right) => {
+    offers: [...topOffers, ...decorated.filter(o => o.original && !topOffers.includes(o))].sort((left, right) => {
       if (left.store_id !== right.store_id) return String(left.store_id).localeCompare(String(right.store_id));
       return compareOffers(intent)(left, right);
     }),
