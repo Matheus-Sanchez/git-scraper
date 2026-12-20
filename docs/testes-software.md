@@ -39,7 +39,7 @@ Fatal errors fora dos engines tambem devem carregar `engine: "pipeline"` para ma
 ### CI separado de smoke real
 
 - `CI`: roda localmente e no GitHub Actions a cada `push` e `pull_request`; usa apenas fixtures e ambiente controlado.
-- `Smoke real`: roda em workflow separado, manual ou agendado, com internet, Lightpanda e Chromium fallback.
+- `Smoke real`: roda em workflow separado, manual ou agendado, com internet e Chromium.
 
 ## 3. Camadas da suite
 
@@ -91,7 +91,9 @@ Cobertura principal:
 - espelhamento entre `data/` e `docs/data/`
 - continuidade de historico com carry-forward
 - persistencia de `latest.items` e `latest.offers`
-- Lightpanda mockado e fallback Chromium no pipeline de busca
+- Chromium simulado, limites de consultas e interrupção por loja após bloqueio
+- Lightpanda isolado e caminho legado de contingência sob testes
+- controle de acesso às Issues, lotes, links de anúncio e separação das recomendações
 
 ### Contratos e integridade de dados
 
@@ -160,14 +162,14 @@ Regra de aceite para `dedicated_validated`:
 - o smoke real precisa obter pelo menos um sucesso direto na execucao atual
 - `carried_forward` nao conta como loja saudavel no smoke real
 
-Somente Amazon e KaBuM estao em `dedicated_validated`. Mercado Livre, Magalu, Shopee, Pichau e Petz estao em `backlog_unvalidated`, fora das buscas regulares. Cada uma so pode ser promovida depois de fixtures deterministicas verdes e tres smokes agendados consecutivos com sucesso direto, oferta aceita e identidade/variante corretas.
+Amazon e KaBuM são as lojas padrão. Mercado Livre e Magalu dependem de três testes agendados consecutivos e válidos por loja. Os demais adaptadores ficam disponíveis para testes manuais.
 
 ## 5. Flakiness e retries
 
 Politica:
 
 - sem retry em suites de PR
-- fallback controlado de Lightpanda para Chromium local quando readiness, CDP ou navegacao falham, sempre com degradacao explicita na telemetria
+- Chromium por padrão e Lightpanda isolado para diagnóstico experimental
 - smoke real pode falhar por bloqueio, captcha ou mudanca de DOM; nesses casos o artifacto deve ser publicado para analise
 - flakiness nunca deve ser mascarada em CI principal
 
@@ -215,11 +217,11 @@ Executa em:
 Passos obrigatorios:
 
 - `npm ci`
-- `npx playwright install --with-deps chromium`
-- inicializacao do container Lightpanda
+- `npx playwright install chromium`
+- `npm run test:fixtures`
 - `npm run smoke:real`
 
-O agendamento executa todos os casos registrados, inclusive os de `backlog_unvalidated`; `workflow_dispatch` pode limitar a execucao com `store_ids`. Se o Lightpanda nao ficar pronto, o Chromium assume e o resultado registra a degradacao explicitamente.
+O agendamento cobre Amazon, KaBuM, Mercado Livre e Magalu. O parâmetro `store_ids` permite selecionar casos manualmente. O critério de ativação usa somente relatórios agendados.
 
 Resultado esperado:
 

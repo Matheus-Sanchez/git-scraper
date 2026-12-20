@@ -70,3 +70,15 @@ export function listRegisteredSmokeCases({ enabledOnly = false } = {}) {
   if (!enabledOnly) return [...smokeCases];
   return smokeCases.filter((entry) => getStoreSupportById(entry.store_id).smoke_real);
 }
+
+export function validatedCandidates(reports) {
+  if (reports.length !== 3 || new Set(reports.map(r => r.run?.run_id)).size !== 3 ||
+      reports.some(r => !r.run?.run_id)) return [];
+  return ['mercadolivre', 'magalu'].filter(id => reports.every(report => {
+    const name = getStoreSupportById(id).store;
+    const expected = smokeCases.find(c => c.store_id === id);
+    return report.selected_products.some(item => item.case_id === expected.id && item.original_id === expected.product_id)
+      && report.store_results.some(result => result.store === name && result.status === 'pass'
+        && result.direct_success_count === 1 && result.accepted_offer_count === 1 && !result.identity_failure_count);
+  }));
+}

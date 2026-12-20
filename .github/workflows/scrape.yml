@@ -63,6 +63,10 @@ jobs:
         if: always()
         run: npm run test:data
 
+      - name: Summarize 14 daily collections
+        if: always() && steps.validate_history.outcome == 'success'
+        run: npm run --silent report:coverage >> "$GITHUB_STEP_SUMMARY"
+
       - name: Commit data changes
         if: always() && steps.validate_history.outcome == 'success'
         run: |

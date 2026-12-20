@@ -32,8 +32,13 @@ function buildEngineSummary(attempts) {
   };
 }
 
+function collectionMetadata() {
+  return { collection_version: 2, scheduled: process.env.GITHUB_EVENT_NAME === 'schedule' };
+}
+
 function buildEmptySummary(startedAt) {
   return {
+    ...collectionMetadata(),
     total_products: 0,
     success_count: 0,
     failure_count: 0,
@@ -404,6 +409,7 @@ export async function runScrape({
     .sort((a, b) => a.name.localeCompare(b.name));
 
   const summary = {
+    ...collectionMetadata(),
     total_products: activeProducts.length,
     success_count: successes.length,
     failure_count: failures.length,

@@ -70,5 +70,6 @@ jobs:
         with:
           name: store-check-${{ github.run_id }}
           path: .cache/smoke-real/summary.json
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 14

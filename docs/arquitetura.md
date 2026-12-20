@@ -17,7 +17,7 @@ Este documento descreve a arquitetura atual do projeto em visao de componentes, 
 - Entrada por UI web (`docs/manage.html`) que abre issue no GitHub com payload.
 - Workflow de ingestao processa issue e atualiza catalogo.
 
-O catalogo nao aceita URL direta de anuncio. Cada entrada descreve o que comprar (`name`, `characteristics`, `category`, lojas e regras de comparacao). URLs aparecem somente depois da busca, como evidencia das ofertas descobertas.
+O formulário compartilhado em `docs/editor.js` interpreta frases e links com `docs/product.js`. O catálogo permite `original_url` com endereço HTTPS de produto. A validação de domínio, caminho e identificador é repetida pelo schema no servidor. Parâmetros e fragmentos são removidos. O anúncio original é acompanhado em paralelo à pesquisa por nome nas lojas habilitadas.
 
 ### 2.2 Camada de orquestracao
 
@@ -28,19 +28,13 @@ O catalogo nao aceita URL direta de anuncio. Cada entrada descreve o que comprar
   - consolidar resultados e falhas;
   - persistir snapshots e manifestos.
 
-### 2.3 Camada de busca e coleta
+### 2.3 Busca e coleta
 
-- `src/engines/engine_search.js`
-  - monta queries por intencao;
-  - abre paginas de busca por loja;
-  - usa Lightpanda via `chromium.connectOverCDP`;
-  - usa Chromium/Playwright local como fallback tecnico.
-- `src/search/store_adapters.js`
-  - define `buildSearchUrl(query)`;
-  - extrai ofertas da pagina de resultados;
-  - classifica falhas de busca por loja.
+`src/engines/engine_search.js` usa Chromium com Playwright. O pool processa vários produtos, com uma fila serial por loja. O modo experimental Lightpanda usa um contexto e uma tarefa por vez.
 
-A estrategia e Lightpanda primeiro, Chromium local apenas quando a conexao CDP ou a navegacao falhar.
+`src/search/store_search.js` testa a descrição completa, uma consulta abreviada e, quando aplicável, a família com atributos essenciais. Para na primeira consulta com oferta exata. Um bloqueio ou HTTP 403, 429 ou 503 interrompe a fila da loja até a próxima execução. Outras lojas continuam.
+
+`src/search/details.js` lê o anúncio original e até dois detalhes de candidatos por loja e produto. Valida cada redirecionamento, aceita somente a mesma loja e o mesmo identificador e extrai dados do HTML sem executar scripts nessas consultas. `src/search/recommendations.js` separa até três alternativas com atributos compatíveis. O campo `similar` fica nos resultados ou nas falhas e preserva a distinção entre alternativa e oferta exata.
 
 ### 2.4 Camada de extracao e normalizacao
 
@@ -87,29 +81,15 @@ As regras sao genericas:
 5. Arquivos de `data/` e `docs/data/` sao atualizados.
 6. Workflow commita as mudancas.
 
-## 3.2 Fluxo B - Cadastro/gestao via issue
+## 3.2 Gestão via Issue
 
-1. Usuario preenche formulario na UI.
-2. UI abre issue com payload de mutacao.
-3. Workflow `ingest_issue.yml` valida e normaliza payload.
-4. Catalogo e atualizado em `data/products.json` e espelhado em `docs/data/products.json`.
-5. Issue recebe comentario de status e e encerrada.
+1. A interface gera uma Issue com os parâmetros do cadastro, da edição ou do lote. O dono confirma no GitHub.
+2. O workflow verifica IDs de repositório, proprietário, autor e iniciador. `.github/scripts/catalog_access.mjs` lê a Issue aberta, confere a identidade da conta que disparou a execução e consulta o último editor via GraphQL. Uma edição alheia ou versão divergente interrompe a operação. O reprocessamento manual também exige o dono.
+3. `ingest_issue.mjs` valida todas as operações antes da gravação, preserva IDs nas edições e atualiza o catálogo e o espelho. Antes do envio o workflow reconfere a versão e verifica a igualdade dos arquivos.
+4. A automação comenta o resultado e fecha a Issue em caso de sucesso ou duplicidade. O site público não recebe credenciais de escrita.
 
-## 4. Decisoes arquiteturais relevantes
+## 4. Visão de preços
 
-- **Sem banco e sem API**: reduz custo operacional e complexidade, com trade-off de menor capacidade transacional.
-- **JSON versionado no Git**: garante historico/auditoria nativa, com limite de escala para volumes muito altos.
-- **Sem URL direta no cadastro**: evita acoplamento a um unico anuncio e permite comparar variacoes entre lojas.
-- **Lightpanda como engine principal**: reduz custo de browser completo e mantem API CDP compativel com Playwright.
-- **Fallback Chromium local**: mantem caminho tecnico quando Lightpanda falha.
-- **Regras separadas de obrigatorio/prioridade**: permite modelar produtos diferentes sem hardcode por categoria.
-- **Pages estatico**: deploy simples e barato, sem necessidade de infraestrutura backend.
+`docs/dashboard-model.js` classifica observações novas, reaproveitadas e suspeitas. `docs/shop.js` monta os cartões e os detalhes. A mediana de referência exige pelo menos três dias com preço válido nos 30 dias anteriores. `docs/coverage.js` mede os resultados das coletas agendadas da versão 2. Um mesmo produto conta no máximo uma vez por data em cada indicador.
 
-## 5. Riscos tecnicos e mitigacoes
-
-- Bloqueios anti-bot em lojas:
-  - mitigacao: Lightpanda, fallback Chromium e classificacao de falha para observabilidade.
-- Crescimento de arquivos historicos:
-  - mitigacao: uso de indice (`runs/index.json`) e possibilidade de politica de retencao futura.
-- Mudancas frequentes de HTML das lojas:
-  - mitigacao: adapters de busca por loja e fixtures deterministicas.
+O painel lê inicialmente até 31 dias corridos para calcular a referência e reutiliza arquivos em memória ao ampliar o período. O gráfico de uma intenção usa reais ou o preço por unidade. Os agrupamentos de categorias e do catálogo usam base 100.

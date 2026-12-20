@@ -13,11 +13,11 @@ Esta matriz define quais lojas estao oficialmente suportadas para busca, qual o 
 | --- | --- | --- | --- | --- | --- | --- |
 | Amazon | `amazon.com.br`, `amazon.com` | `dedicated_validated` | Sim | Sim | Sim | Fixtures verdes + ao menos 1 sucesso real direto e correto antes da publicacao |
 | KaBuM | `kabum.com.br` | `dedicated_validated` | Sim | Sim | Sim | Fixtures verdes + ao menos 1 sucesso real direto e correto antes da publicacao |
-| Mercado Livre | `mercadolivre.com.br` | `backlog_unvalidated` | Sim | Nao | Sim | Fixtures verdes + 3 smokes agendados consecutivos, diretos e corretos |
-| Magalu | `magazineluiza.com.br`, `magalu.com` | `backlog_unvalidated` | Sim | Nao | Sim | Fixtures verdes + 3 smokes agendados consecutivos, diretos e corretos |
-| Shopee | `shopee.com.br` | `backlog_unvalidated` | Sim | Nao | Sim | Fixtures verdes + 3 smokes agendados consecutivos, diretos e corretos |
-| Pichau | `pichau.com.br` | `backlog_unvalidated` | Sim | Nao | Sim | Fixtures verdes + 3 smokes agendados consecutivos, diretos e corretos |
-| Petz | `petz.com.br` | `backlog_unvalidated` | Sim | Nao | Sim | Fixtures verdes + 3 smokes agendados consecutivos, diretos e corretos |
+| Mercado Livre | `mercadolivre.com.br` | `backlog_unvalidated` | Sim | Condicional | Sim | Fixtures verdes + 3 smokes agendados consecutivos, diretos e corretos |
+| Magalu | `magazineluiza.com.br`, `magalu.com` | `backlog_unvalidated` | Sim | Condicional | Sim | Fixtures verdes + 3 smokes agendados consecutivos, diretos e corretos |
+| Shopee | `shopee.com.br` | `backlog_unvalidated` | Sim | Não | Não | Apenas diagnóstico manual |
+| Pichau | `pichau.com.br` | `backlog_unvalidated` | Sim | Não | Não | Apenas diagnóstico manual |
+| Petz | `petz.com.br` | `backlog_unvalidated` | Sim | Não | Não | Apenas diagnóstico manual |
 
 ## Regras de aceite por loja
 
@@ -42,6 +42,6 @@ Uma loja em `backlog_unvalidated` nao participa das buscas regulares. Para promo
 - Pichau: ASUS TUF B760 DDR5
 - Petz: Pampers Confort Sec G
 
-O workflow agendado executa todos os casos registrados. A selecao manual pode limitar `store_ids`, inclusive para diagnosticar uma loja do backlog sem promove-la.
+O workflow agendado usa Chromium para Amazon, KaBuM, Mercado Livre e Magalu. As outras lojas ficam disponíveis para diagnóstico manual com `store_ids`.
 
-Lightpanda e a primeira engine tentada. Se o readiness check, a conexao CDP ou a navegacao falhar, Chromium pode assumir; essa degradacao deve aparecer explicitamente na telemetria e no painel.
+`scripts/validated_stores.mjs` lê os relatórios das três últimas execuções agendadas na branch principal. O resultado é independente por loja. Apenas Mercado Livre e Magalu podem ser habilitados dinamicamente além das lojas padrão. Falta de artefato, caso diferente, falha de identidade ou cobertura incompleta suspendem a ativação. O catálogo mantém as preferências de loja anteriores.

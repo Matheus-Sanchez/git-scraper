@@ -240,3 +240,18 @@ test('summarizeSmokeRun rejects a cheap accessory even if the scrape status is o
     'required_attributes:is_accessory',
   ]);
 });
+
+test('só três execuções distintas e corretas liberam cada loja candidata', async () => {
+  const { validatedCandidates } = await import('../src/smoke/cases.js');
+  const reports = [1,2,3].map(run_id => ({
+    run: { run_id },
+    selected_products: [{ case_id: 'mercadolivre-logitech-k835', original_id: 'teclado-logitech-k835' }],
+    store_results: [{ store: 'Mercado Livre', status: 'pass', direct_success_count: 1,
+      accepted_offer_count: 1, identity_failure_count: 0 }],
+  }));
+  assert.deepEqual(validatedCandidates(reports), ['mercadolivre']);
+  assert.deepEqual(validatedCandidates(reports.slice(1)), []);
+  assert.deepEqual(validatedCandidates([reports[0], ...reports.slice(0,2)]), []);
+  reports[1].store_results[0].identity_failure_count = 1;
+  assert.deepEqual(validatedCandidates(reports), []);
+});
