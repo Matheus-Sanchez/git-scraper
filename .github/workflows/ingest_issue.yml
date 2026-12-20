@@ -2,7 +2,7 @@ name: Ingest Product Issues
 
 on:
   issues:
-    types: [opened, edited, labeled, reopened]
+    types: [opened, edited]
   workflow_dispatch:
     inputs:
       issue_numbers:
@@ -15,11 +15,16 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
-  issues: write
+  contents: read
+  issues: read
 
 jobs:
   resolve-issues:
+    if: >-
+      github.repository_id == '1170454127' && github.repository_owner_id == '105324664' &&
+      github.actor_id == '105324664' && github.event.sender.id == 105324664 &&
+      github.ref_name == github.event.repository.default_branch &&
+      (github.event_name == 'workflow_dispatch' || github.event.issue.user.id == 105324664)
     runs-on: ubuntu-latest
     outputs:
       default_branch: ${{ steps.resolve.outputs.default_branch }}
@@ -33,7 +38,7 @@ jobs:
         with:
           script: |
             const eventName = context.eventName;
-            const rawInput = core.getInput('issue_numbers').trim();
+            const rawInput = String(context.payload.inputs?.issue_numbers || '').trim();
             const prefixes = ['[ADD PRODUCT]', '[MANAGE PRODUCT]'];
 
             function isRelevant(issue) {
@@ -41,7 +46,7 @@ jobs:
                 typeof label === 'string' ? label : label.name,
               );
               const title = String(issue.title || '');
-              return (
+              return issue.user?.id === 105324664 && issue.state === 'open' && (
                 labels.includes('add-product') ||
                 labels.includes('manage-product') ||
                 prefixes.some((prefix) => title.startsWith(prefix))
@@ -102,6 +107,9 @@ jobs:
             core.setOutput('matrix', JSON.stringify(selectedIssues));
 
   ingest:
+    permissions:
+      contents: write
+      issues: write
     needs: resolve-issues
     if: needs.resolve-issues.outputs.has_issues == 'true'
     runs-on: ubuntu-latest
@@ -125,38 +133,43 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
-      - name: Fetch issue payload
-        id: issue
+      - name: Authorize and apply the current issue revision
+        id: ingest
         uses: actions/github-script@v7
+        env:
+          NUMBER: ${{ matrix.issue_number }}
+          TRIGGER: ${{ github.triggering_actor }}
+          ACTOR_ID: ${{ github.actor_id }}
         with:
           script: |
-            const fs = require('fs');
-            const path = require('path');
-            const issueNumber = Number('${{ matrix.issue_number }}');
-            const { data: issue } = await github.rest.issues.get({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: issueNumber,
+            const { checkedEvent } = await import(process.cwd() + '/.github/scripts/catalog_access.mjs');
+            const { ingestIssueEvent } = await import(process.cwd() + '/.github/scripts/ingest_issue.mjs');
+            const check = () => checkedEvent({
+              github, context, number: Number(process.env.NUMBER),
+              triggeringActor: process.env.TRIGGER, actorId: process.env.ACTOR_ID,
             });
-            const eventPath = path.join(process.env.RUNNER_TEMP, `issue-event-${issueNumber}.json`);
-            fs.writeFileSync(eventPath, JSON.stringify({ issue }, null, 2));
-            core.setOutput('event_path', eventPath);
-            core.setOutput('issue_number', String(issue.number));
-
-      - name: Ingest issue payload
-        id: ingest
-        env:
-          GITHUB_EVENT_PATH: ${{ steps.issue.outputs.event_path }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node .github/scripts/ingest_issue.mjs
+            const event = await check();
+            if (!event) return core.notice('Issue ignorada por falta de autorização ou versão desatualizada.');
+            const result = await ingestIssueEvent(event);
+            const verified = await check();
+            if (!verified || verified.issue.updated_at !== event.issue.updated_at ||
+                verified.issue.body !== event.issue.body || verified.issue.title !== event.issue.title) {
+              return core.setFailed('A versão mudou. Nenhuma alteração será enviada.');
+            }
+            core.setOutput('status', result.status);
+            core.setOutput('message', result.message);
+            core.setOutput('product_id', result.product_id);
+            core.setOutput('revision', event.issue.updated_at);
 
       - name: Commit product update
         if: steps.ingest.outputs.status == 'success'
         env:
           DEFAULT_BRANCH: ${{ needs.resolve-issues.outputs.default_branch }}
         run: |
+          npm run validate:catalog
+          cmp data/products.json docs/data/products.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/products.json docs/data/products.json
@@ -164,21 +177,24 @@ jobs:
             echo "No products.json change to commit"
             exit 0
           fi
-          git commit -m "chore(products): ingest from issue #${{ steps.issue.outputs.issue_number }}"
+          git commit -m "chore(products): ingest from issue #${{ matrix.issue_number }}"
           git pull --rebase origin "${DEFAULT_BRANCH}"
           git push origin HEAD:"${DEFAULT_BRANCH}"
 
       - name: Comment and close issue
-        if: always() && steps.ingest.outputs.status != ''
+        if: success() && steps.ingest.outputs.status != ''
         uses: actions/github-script@v7
         env:
-          ISSUE_NUMBER: ${{ steps.issue.outputs.issue_number }}
+          REVISION: ${{ steps.ingest.outputs.revision }}
+          ISSUE_NUMBER: ${{ matrix.issue_number }}
           INGEST_STATUS: ${{ steps.ingest.outputs.status }}
           INGEST_MESSAGE: ${{ steps.ingest.outputs.message }}
           INGEST_PRODUCT_ID: ${{ steps.ingest.outputs.product_id }}
         with:
           script: |
             const issueNumber = Number(process.env.ISSUE_NUMBER || '0');
+            const {data: live} = await github.rest.issues.get({...context.repo, issue_number: issueNumber});
+            if (live.updated_at !== process.env.REVISION || live.state !== 'open') return;
             const status = process.env.INGEST_STATUS || 'error';
             const message = process.env.INGEST_MESSAGE || 'Falha ao processar issue.';
             const productId = process.env.INGEST_PRODUCT_ID || '';
@@ -202,7 +218,7 @@ jobs:
               body: comment,
             });
 
-            if (status !== 'skipped') {
+            if (['success', 'duplicate'].includes(status)) {
               await github.rest.issues.update({
                 owner: context.repo.owner,
                 repo: context.repo.repo,

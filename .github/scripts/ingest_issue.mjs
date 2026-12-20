@@ -1,6 +1,5 @@
-import { appendFile, readFile } from 'node:fs/promises';
+import { canApplyIssue } from './catalog_access.mjs';
 import { createHash } from 'node:crypto';
-import { pathToFileURL } from 'node:url';
 import { ZodError } from 'zod';
 import { readProducts, writeProducts } from '../../src/io/products.js';
 import {
@@ -491,26 +490,11 @@ export function mutateProducts(products, rawPayload, issueTitle = '') {
   return mutateSingleProductAction(products, payload, issueTitle);
 }
 
-async function writeOutput(key, value) {
-  const outputPath = process.env.GITHUB_OUTPUT;
-  if (!outputPath) return;
-
-  const safe = String(value ?? '');
-  await appendFile(outputPath, `${key}<<__EOF__\n${safe}\n__EOF__\n`);
-}
-
-async function finish(status, message, productId = '') {
-  await writeOutput('status', status);
-  await writeOutput('message', message);
-  await writeOutput('product_id', productId);
-}
-
 export async function ingestIssueEvent(eventPayload) {
-  const issue = eventPayload?.issue;
-  if (!issue) {
-    return { status: 'error', message: 'Missing issue payload in event', product_id: '' };
+  if (!canApplyIssue(eventPayload)) {
+    return { status: 'skipped', message: 'Alteração sem autorização do proprietário.', product_id: '' };
   }
-
+  const issue = eventPayload.issue;
   const parse = parseIssuePayload(issue.body || '');
   if (!parse.ok) {
     return { status: 'invalid', message: parse.error, product_id: '' };
@@ -533,30 +517,4 @@ export async function ingestIssueEvent(eventPayload) {
     message: mutation.message,
     product_id: mutation.product_id || '',
   };
-}
-
-async function main() {
-  try {
-    const eventPath = process.env.GITHUB_EVENT_PATH;
-    if (!eventPath) {
-      await finish('error', 'GITHUB_EVENT_PATH is not available');
-      return;
-    }
-
-    const raw = await readFile(eventPath, 'utf8');
-    const eventPayload = JSON.parse(raw);
-    const result = await ingestIssueEvent(eventPayload);
-    await finish(result.status, result.message, result.product_id || '');
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    await finish('error', message);
-  }
-}
-
-const isDirectRun = process.argv[1]
-  ? import.meta.url === pathToFileURL(process.argv[1]).href
-  : false;
-
-if (isDirectRun) {
-  main();
 }
