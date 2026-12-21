@@ -1,0 +1,1715 @@
+{
+  "run_id": "2026-12-21T18-55-18-088Z",
+  "run_date": "2026-12-21",
+  "generated_at": "2026-12-21T18:55:18.088Z",
+  "engine_summary": {
+    "lightpanda_search": {
+      "attempted": 0,
+      "success": 0,
+      "failed": 0,
+      "avg_time_ms": 0
+    },
+    "chromium_search": {
+      "attempted": 29,
+      "success": 13,
+      "failed": 16,
+      "avg_time_ms": 11383
+    }
+  },
+  "errors": [
+    {
+      "product_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
+      "intent_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
+      "name": "Fralda Babysec Galinha Pintadinha Ultrasec",
+      "characteristics": "GG",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-21T18:56:47.164Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 21236,
+          "error": "Search returned offers, but none matched the required filters",
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "stores_checked": 2,
+          "offers_checked": 105,
+          "rejected_offers": 105,
+          "store_errors": [],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 93,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 93,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3
+            },
+            {
+              "store_id": "kabum",
+              "store": "KaBuM",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 12,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 12,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Search returned offers, but none matched the required filters",
+      "error_code": "no_matching_offers",
+      "error_detail": "Search returned offers, but none matched the required filters",
+      "stores_checked": 2,
+      "offers_checked": 105,
+      "rejected_offers": 105,
+      "store_errors": [],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 93,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 93,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3
+        },
+        {
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 12,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 12,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3
+        }
+      ]
+    },
+    {
+      "product_id": "fralda-huggies-pants-supreme-care-ta-21842722",
+      "intent_id": "fralda-huggies-pants-supreme-care-ta-21842722",
+      "name": "Fralda Huggies Pants Supreme Care",
+      "characteristics": "Tamanho G",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-21T18:56:47.164Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 16023,
+          "error": "Anúncio indisponível",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "stores_checked": 1,
+          "offers_checked": null,
+          "rejected_offers": null,
+          "store_errors": [
+            {
+              "store_id": "amazon",
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível"
+            }
+          ],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 0,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 0,
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível",
+              "searches": 0,
+              "original_status": "captcha_or_block"
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Anúncio indisponível",
+      "error_code": "captcha_or_block",
+      "error_detail": "Anúncio indisponível",
+      "stores_checked": 1,
+      "offers_checked": null,
+      "rejected_offers": null,
+      "store_errors": [
+        {
+          "store_id": "amazon",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível"
+        }
+      ],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 0,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 0,
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "searches": 0,
+          "original_status": "captcha_or_block"
+        }
+      ]
+    },
+    {
+      "product_id": "fralda-infantil-tamanho-gg-2fff8dd9",
+      "intent_id": "fralda-infantil-tamanho-gg-2fff8dd9",
+      "name": "Fralda infantil",
+      "characteristics": "Tamanho GG",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-21T18:56:47.164Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 7921,
+          "error": "Anúncio indisponível",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "stores_checked": 1,
+          "offers_checked": null,
+          "rejected_offers": null,
+          "store_errors": [
+            {
+              "store_id": "amazon",
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível"
+            }
+          ],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 0,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 0,
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível",
+              "searches": 0
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Anúncio indisponível",
+      "error_code": "captcha_or_block",
+      "error_detail": "Anúncio indisponível",
+      "stores_checked": 1,
+      "offers_checked": null,
+      "rejected_offers": null,
+      "store_errors": [
+        {
+          "store_id": "amazon",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível"
+        }
+      ],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 0,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 0,
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "searches": 0
+        }
+      ]
+    },
+    {
+      "product_id": "fralda-pampers-confort-sec-g-5c5a56c0",
+      "intent_id": "fralda-pampers-confort-sec-g-5c5a56c0",
+      "name": "Fralda Pampers Confort Sec",
+      "characteristics": "G",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-21T18:56:47.164Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 14271,
+          "error": "Search returned offers, but none matched the required filters",
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "stores_checked": 2,
+          "offers_checked": 12,
+          "rejected_offers": 12,
+          "store_errors": [
+            {
+              "store_id": "amazon",
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível"
+            }
+          ],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 0,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 0,
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível",
+              "searches": 0
+            },
+            {
+              "store_id": "kabum",
+              "store": "KaBuM",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 12,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 12,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Search returned offers, but none matched the required filters",
+      "error_code": "no_matching_offers",
+      "error_detail": "Search returned offers, but none matched the required filters",
+      "stores_checked": 2,
+      "offers_checked": 12,
+      "rejected_offers": 12,
+      "store_errors": [
+        {
+          "store_id": "amazon",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível"
+        }
+      ],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 0,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 0,
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "searches": 0
+        },
+        {
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 12,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 12,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3
+        }
+      ]
+    },
+    {
+      "product_id": "fralda-pampers-pants-ajuste-total-ta-da6a8f37",
+      "intent_id": "fralda-pampers-pants-ajuste-total-ta-da6a8f37",
+      "name": "Fralda Pampers Pants Ajuste Total",
+      "characteristics": "Tamanho G",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-21T18:56:47.164Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 0,
+          "error": "Anúncio indisponível",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "stores_checked": 1,
+          "offers_checked": null,
+          "rejected_offers": null,
+          "store_errors": [
+            {
+              "store_id": "amazon",
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível"
+            }
+          ],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 0,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 0,
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível",
+              "searches": 0
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Anúncio indisponível",
+      "error_code": "captcha_or_block",
+      "error_detail": "Anúncio indisponível",
+      "stores_checked": 1,
+      "offers_checked": null,
+      "rejected_offers": null,
+      "store_errors": [
+        {
+          "store_id": "amazon",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível"
+        }
+      ],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 0,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 0,
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "searches": 0
+        }
+      ]
+    },
+    {
+      "product_id": "fralda-pom-pom-protek-protecao-de-ma-a559a2e1",
+      "intent_id": "fralda-pom-pom-protek-protecao-de-ma-a559a2e1",
+      "name": "Fralda Pom Pom Protek Proteção de Mãe",
+      "characteristics": "GG",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-21T18:56:47.164Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 15499,
+          "error": "Search returned offers, but none matched the required filters",
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "stores_checked": 2,
+          "offers_checked": 12,
+          "rejected_offers": 12,
+          "store_errors": [
+            {
+              "store_id": "amazon",
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível"
+            }
+          ],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 0,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 0,
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível",
+              "searches": 0
+            },
+            {
+              "store_id": "kabum",
+              "store": "KaBuM",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 12,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 12,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Search returned offers, but none matched the required filters",
+      "error_code": "no_matching_offers",
+      "error_detail": "Search returned offers, but none matched the required filters",
+      "stores_checked": 2,
+      "offers_checked": 12,
+      "rejected_offers": 12,
+      "store_errors": [
+        {
+          "store_id": "amazon",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível"
+        }
+      ],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 0,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 0,
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "searches": 0
+        },
+        {
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 12,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 12,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3
+        }
+      ]
+    },
+    {
+      "product_id": "fralda-turma-da-monica-baby-gg-cb74838e",
+      "intent_id": "fralda-turma-da-monica-baby-gg-cb74838e",
+      "name": "Fralda Turma da Mônica Baby",
+      "characteristics": "GG",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-21T18:56:47.164Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 18877,
+          "error": "Search returned offers, but none matched the required filters",
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "stores_checked": 2,
+          "offers_checked": 12,
+          "rejected_offers": 12,
+          "store_errors": [
+            {
+              "store_id": "amazon",
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível"
+            }
+          ],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 0,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 0,
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível",
+              "searches": 0
+            },
+            {
+              "store_id": "kabum",
+              "store": "KaBuM",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 12,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 12,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 2
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Search returned offers, but none matched the required filters",
+      "error_code": "no_matching_offers",
+      "error_detail": "Search returned offers, but none matched the required filters",
+      "stores_checked": 2,
+      "offers_checked": 12,
+      "rejected_offers": 12,
+      "store_errors": [
+        {
+          "store_id": "amazon",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível"
+        }
+      ],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 0,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 0,
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "searches": 0
+        },
+        {
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 12,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 12,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 2
+        }
+      ]
+    },
+    {
+      "product_id": "headset-havit-fuxi-h5d-50mm-p3-multi-ea4643fc",
+      "intent_id": "headset-havit-fuxi-h5d-50mm-p3-multi-ea4643fc",
+      "name": "Headset Havit Fuxi H5D",
+      "characteristics": "50mm P3 multiplataforma preto",
+      "status": "failed",
+      "similar": [
+        {
+          "offer_id": "kabum:e21b118ef9",
+          "intent_id": "headset-havit-fuxi-h5d-50mm-p3-multi-ea4643fc",
+          "product_id": "headset-havit-fuxi-h5d-50mm-p3-multi-ea4643fc",
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "title": "Headset Gamer Aplus Atis, 7.1, Com Fio, RGB, Multiplataforma, Driver 50mm, Microfone Removivel, Preto",
+          "url": "https://www.kabum.com.br/produto/739236/headset-gamer-aplus-atis-7-1-com-fio-rgb-multiplataforma-driver-50mm-microfone-removivel-preto",
+          "price": 317.33,
+          "currency": "BRL",
+          "unit_price": null,
+          "unit_basis": null,
+          "normalized_quantity": null,
+          "attributes": {
+            "color": "preto",
+            "platform": "multiplataforma",
+            "is_accessory": false,
+            "driver_mm": 50
+          },
+          "match_score": 0.28,
+          "priority_score": 0,
+          "rank": 21,
+          "position": 1,
+          "source": "search-next-data",
+          "engine_used": "chromium_search",
+          "fetched_at": "2026-12-21T18:55:56.860Z",
+          "classification": "similar",
+          "rejected": true,
+          "rejected_reasons": [
+            "different_model",
+            "missing_required_terms",
+            "low_match_score"
+          ],
+          "differences": [
+            "Havit",
+            "Fuxi H5D",
+            "havit",
+            "fuxi",
+            "h5d",
+            "p3"
+          ]
+        },
+        {
+          "offer_id": "kabum:ed66a07c14",
+          "intent_id": "headset-havit-fuxi-h5d-50mm-p3-multi-ea4643fc",
+          "product_id": "headset-havit-fuxi-h5d-50mm-p3-multi-ea4643fc",
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "title": "Headset Gamer HyperX Cloud Stinger 3, Drivers 50mm, P2 - Compatível com PC, PlayStation e Xbox, Preto - BS1T5AA",
+          "url": "https://www.kabum.com.br/produto/1070746/headset-gamer-hyperx-cloud-stinger-3-drivers-50mm-p2-compativel-com-pc-playstation-e-xbox-preto-bs1t5aa",
+          "price": 599.99,
+          "currency": "BRL",
+          "unit_price": null,
+          "unit_basis": null,
+          "normalized_quantity": null,
+          "attributes": {
+            "color": "preto",
+            "platform": "multiplataforma",
+            "is_accessory": false,
+            "driver_mm": 50
+          },
+          "match_score": 0.24,
+          "priority_score": 0,
+          "rank": 41,
+          "position": 21,
+          "source": "search-next-data",
+          "engine_used": "chromium_search",
+          "fetched_at": "2026-12-21T18:55:56.860Z",
+          "classification": "similar",
+          "rejected": true,
+          "rejected_reasons": [
+            "different_model",
+            "missing_required_terms",
+            "low_match_score"
+          ],
+          "differences": [
+            "Havit",
+            "Fuxi H5D",
+            "havit",
+            "fuxi",
+            "h5d",
+            "p3"
+          ]
+        },
+        {
+          "offer_id": "kabum:b8b5bd68d2",
+          "intent_id": "headset-havit-fuxi-h5d-50mm-p3-multi-ea4643fc",
+          "product_id": "headset-havit-fuxi-h5d-50mm-p3-multi-ea4643fc",
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "title": "Headset Gamer Sem Fio Logitech G Pro X 2 Lightspeed, Driver 50mm, Bluetooth, USB e 3.5mm, para PC, Playstation e Switch, Preto - 981-001262",
+          "url": "https://www.kabum.com.br/produto/495541/headset-gamer-sem-fio-logitech-g-pro-x-2-lightspeed-driver-50mm-bluetooth-usb-e-3-5mm-para-pc-playstation-e-switch-preto-981-001262",
+          "price": 1799.99,
+          "currency": "BRL",
+          "unit_price": null,
+          "unit_basis": null,
+          "normalized_quantity": null,
+          "attributes": {
+            "color": "preto",
+            "platform": "multiplataforma",
+            "is_accessory": false,
+            "driver_mm": 50
+          },
+          "match_score": 0.24,
+          "priority_score": 0,
+          "rank": 36,
+          "position": 16,
+          "source": "search-next-data",
+          "engine_used": "chromium_search",
+          "fetched_at": "2026-12-21T18:55:56.860Z",
+          "classification": "similar",
+          "rejected": true,
+          "rejected_reasons": [
+            "different_model",
+            "missing_required_terms",
+            "low_match_score"
+          ],
+          "differences": [
+            "Havit",
+            "Fuxi H5D",
+            "havit",
+            "fuxi",
+            "h5d",
+            "p3"
+          ]
+        }
+      ],
+      "fetched_at": "2026-12-21T18:56:47.164Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 19436,
+          "error": "Search returned offers, but none matched the required filters",
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "stores_checked": 2,
+          "offers_checked": 59,
+          "rejected_offers": 59,
+          "store_errors": [
+            {
+              "store_id": "amazon",
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível"
+            }
+          ],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 0,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 0,
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível",
+              "searches": 0
+            },
+            {
+              "store_id": "kabum",
+              "store": "KaBuM",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 59,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 59,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3,
+              "original_status": "detail_unavailable"
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Search returned offers, but none matched the required filters",
+      "error_code": "no_matching_offers",
+      "error_detail": "Search returned offers, but none matched the required filters",
+      "stores_checked": 2,
+      "offers_checked": 59,
+      "rejected_offers": 59,
+      "store_errors": [
+        {
+          "store_id": "amazon",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível"
+        }
+      ],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 0,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 0,
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "searches": 0
+        },
+        {
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 59,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 59,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3,
+          "original_status": "detail_unavailable"
+        }
+      ]
+    },
+    {
+      "product_id": "headset-hyperx-cloud-stinger-2",
+      "intent_id": "headset-hyperx-cloud-stinger-2",
+      "name": "Headset HyperX Cloud Stinger 2",
+      "characteristics": "driver 50mm multiplataforma preto",
+      "status": "failed",
+      "similar": [
+        {
+          "offer_id": "kabum:e21b118ef9",
+          "intent_id": "headset-hyperx-cloud-stinger-2",
+          "product_id": "headset-hyperx-cloud-stinger-2",
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "title": "Headset Gamer Aplus Atis, 7.1, Com Fio, RGB, Multiplataforma, Driver 50mm, Microfone Removivel, Preto",
+          "url": "https://www.kabum.com.br/produto/739236/headset-gamer-aplus-atis-7-1-com-fio-rgb-multiplataforma-driver-50mm-microfone-removivel-preto",
+          "price": 317.33,
+          "currency": "BRL",
+          "unit_price": null,
+          "unit_basis": null,
+          "normalized_quantity": null,
+          "attributes": {
+            "color": "preto",
+            "platform": "multiplataforma",
+            "is_accessory": false,
+            "driver_mm": 50
+          },
+          "match_score": 0.16,
+          "priority_score": 1,
+          "rank": 23,
+          "position": 1,
+          "source": "search-next-data",
+          "engine_used": "chromium_search",
+          "fetched_at": "2026-12-21T18:56:02.416Z",
+          "classification": "similar",
+          "rejected": true,
+          "rejected_reasons": [
+            "different_model",
+            "missing_required_terms",
+            "low_match_score"
+          ],
+          "differences": [
+            "hyperx",
+            "cloud",
+            "stinger 2"
+          ]
+        },
+        {
+          "offer_id": "kabum:b8b5bd68d2",
+          "intent_id": "headset-hyperx-cloud-stinger-2",
+          "product_id": "headset-hyperx-cloud-stinger-2",
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "title": "Headset Gamer Sem Fio Logitech G Pro X 2 Lightspeed, Driver 50mm, Bluetooth, USB e 3.5mm, para PC, Playstation e Switch, Preto - 981-001262",
+          "url": "https://www.kabum.com.br/produto/495541/headset-gamer-sem-fio-logitech-g-pro-x-2-lightspeed-driver-50mm-bluetooth-usb-e-3-5mm-para-pc-playstation-e-switch-preto-981-001262",
+          "price": 1799.99,
+          "currency": "BRL",
+          "unit_price": null,
+          "unit_basis": null,
+          "normalized_quantity": null,
+          "attributes": {
+            "color": "preto",
+            "platform": "multiplataforma",
+            "is_accessory": false,
+            "driver_mm": 50
+          },
+          "match_score": 0.13,
+          "priority_score": 0.5,
+          "rank": 38,
+          "position": 16,
+          "source": "search-next-data",
+          "engine_used": "chromium_search",
+          "fetched_at": "2026-12-21T18:56:02.416Z",
+          "classification": "similar",
+          "rejected": true,
+          "rejected_reasons": [
+            "different_model",
+            "missing_required_terms",
+            "low_match_score"
+          ],
+          "differences": [
+            "hyperx",
+            "cloud",
+            "stinger 2"
+          ]
+        }
+      ],
+      "fetched_at": "2026-12-21T18:56:47.164Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 19998,
+          "error": "Search returned offers, but none matched the required filters",
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "stores_checked": 2,
+          "offers_checked": 61,
+          "rejected_offers": 61,
+          "store_errors": [
+            {
+              "store_id": "amazon",
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível"
+            }
+          ],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 0,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 0,
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível",
+              "searches": 0
+            },
+            {
+              "store_id": "kabum",
+              "store": "KaBuM",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 61,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 61,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Search returned offers, but none matched the required filters",
+      "error_code": "no_matching_offers",
+      "error_detail": "Search returned offers, but none matched the required filters",
+      "stores_checked": 2,
+      "offers_checked": 61,
+      "rejected_offers": 61,
+      "store_errors": [
+        {
+          "store_id": "amazon",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível"
+        }
+      ],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 0,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 0,
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "searches": 0
+        },
+        {
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 61,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 61,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3
+        }
+      ]
+    },
+    {
+      "product_id": "headset-hyperx-cloud-stinger-2-core--30f55431",
+      "intent_id": "headset-hyperx-cloud-stinger-2-core--30f55431",
+      "name": "Headset HyperX Cloud Stinger 2 Core",
+      "characteristics": "683L9AA preto",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-21T18:56:47.164Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 20181,
+          "error": "Search returned offers, but none matched the required filters",
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "stores_checked": 2,
+          "offers_checked": 46,
+          "rejected_offers": 46,
+          "store_errors": [
+            {
+              "store_id": "amazon",
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível"
+            }
+          ],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 0,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 0,
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível",
+              "searches": 0
+            },
+            {
+              "store_id": "kabum",
+              "store": "KaBuM",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 46,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 46,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3,
+              "original_status": "detail_unavailable"
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Search returned offers, but none matched the required filters",
+      "error_code": "no_matching_offers",
+      "error_detail": "Search returned offers, but none matched the required filters",
+      "stores_checked": 2,
+      "offers_checked": 46,
+      "rejected_offers": 46,
+      "store_errors": [
+        {
+          "store_id": "amazon",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível"
+        }
+      ],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 0,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 0,
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "searches": 0
+        },
+        {
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 46,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 46,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3,
+          "original_status": "detail_unavailable"
+        }
+      ]
+    },
+    {
+      "product_id": "lencos-umedecidos-huggies-hidratacao-fff2aedc",
+      "intent_id": "lencos-umedecidos-huggies-hidratacao-fff2aedc",
+      "name": "Lenços Umedecidos Huggies Hidratação e Nutrição",
+      "characteristics": "",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-21T18:56:47.164Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 0,
+          "error": "Anúncio indisponível",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "stores_checked": 1,
+          "offers_checked": null,
+          "rejected_offers": null,
+          "store_errors": [
+            {
+              "store_id": "amazon",
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível"
+            }
+          ],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 0,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 0,
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível",
+              "searches": 0
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Anúncio indisponível",
+      "error_code": "captcha_or_block",
+      "error_detail": "Anúncio indisponível",
+      "stores_checked": 1,
+      "offers_checked": null,
+      "rejected_offers": null,
+      "store_errors": [
+        {
+          "store_id": "amazon",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível"
+        }
+      ],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 0,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 0,
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "searches": 0
+        }
+      ]
+    },
+    {
+      "product_id": "lencos-umedecidos-huggies-higiene-di-a7649769",
+      "intent_id": "lencos-umedecidos-huggies-higiene-di-a7649769",
+      "name": "Lenços Umedecidos Huggies Higiene Diária",
+      "characteristics": "",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-21T18:56:47.164Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 0,
+          "error": "Anúncio indisponível",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "stores_checked": 1,
+          "offers_checked": null,
+          "rejected_offers": null,
+          "store_errors": [
+            {
+              "store_id": "amazon",
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível"
+            }
+          ],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 0,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 0,
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível",
+              "searches": 0
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Anúncio indisponível",
+      "error_code": "captcha_or_block",
+      "error_detail": "Anúncio indisponível",
+      "stores_checked": 1,
+      "offers_checked": null,
+      "rejected_offers": null,
+      "store_errors": [
+        {
+          "store_id": "amazon",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível"
+        }
+      ],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 0,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 0,
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "searches": 0
+        }
+      ]
+    },
+    {
+      "product_id": "lencos-umedecidos-huggies-rosto-e-co-253fd12e",
+      "intent_id": "lencos-umedecidos-huggies-rosto-e-co-253fd12e",
+      "name": "Lenços Umedecidos Huggies Rosto e Corpo",
+      "characteristics": "",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-21T18:56:47.164Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 20182,
+          "error": "Search returned offers, but none matched the required filters",
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "stores_checked": 2,
+          "offers_checked": 12,
+          "rejected_offers": 12,
+          "store_errors": [
+            {
+              "store_id": "amazon",
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível"
+            }
+          ],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 0,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 0,
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível",
+              "searches": 0
+            },
+            {
+              "store_id": "kabum",
+              "store": "KaBuM",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 12,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 12,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 2
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Search returned offers, but none matched the required filters",
+      "error_code": "no_matching_offers",
+      "error_detail": "Search returned offers, but none matched the required filters",
+      "stores_checked": 2,
+      "offers_checked": 12,
+      "rejected_offers": 12,
+      "store_errors": [
+        {
+          "store_id": "amazon",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível"
+        }
+      ],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 0,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 0,
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "searches": 0
+        },
+        {
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 12,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 12,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 2
+        }
+      ]
+    },
+    {
+      "product_id": "lencos-umedecidos-pampers-higiene-co-7419433b",
+      "intent_id": "lencos-umedecidos-pampers-higiene-co-7419433b",
+      "name": "Lenços Umedecidos Pampers Higiene Completa",
+      "characteristics": "",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-21T18:56:47.164Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 0,
+          "error": "Anúncio indisponível",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "stores_checked": 1,
+          "offers_checked": null,
+          "rejected_offers": null,
+          "store_errors": [
+            {
+              "store_id": "amazon",
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível"
+            }
+          ],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 0,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 0,
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível",
+              "searches": 0
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Anúncio indisponível",
+      "error_code": "captcha_or_block",
+      "error_detail": "Anúncio indisponível",
+      "stores_checked": 1,
+      "offers_checked": null,
+      "rejected_offers": null,
+      "store_errors": [
+        {
+          "store_id": "amazon",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível"
+        }
+      ],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 0,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 0,
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "searches": 0
+        }
+      ]
+    },
+    {
+      "product_id": "sandisk-flash-drive-usb-tipo-c-ultra-b3f5853c",
+      "intent_id": "sandisk-flash-drive-usb-tipo-c-ultra-b3f5853c",
+      "name": "SanDisk Flash Drive USB Tipo C Ultra Luxe",
+      "characteristics": "tipo c",
+      "status": "failed",
+      "similar": [
+        {
+          "offer_id": "kabum:21cc95aaae",
+          "intent_id": "sandisk-flash-drive-usb-tipo-c-ultra-b3f5853c",
+          "product_id": "sandisk-flash-drive-usb-tipo-c-ultra-b3f5853c",
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "title": "Pendrive Sandisk Sdddc6-256g-g46 Ultra Dual Drive Go 256gb Usb-c Usb 3.2 Otg Dual Preto",
+          "url": "https://www.kabum.com.br/produto/1099872/pendrive-sandisk-sdddc6-256g-g46-ultra-dual-drive-go-256gb-usb-c-usb-3-2-otg-dual-preto",
+          "price": 534.6,
+          "currency": "BRL",
+          "unit_price": 534.6,
+          "unit_basis": "unit",
+          "normalized_quantity": 1,
+          "attributes": {
+            "capacity_total_gb": 256,
+            "module_count": 1,
+            "module_gb": 256,
+            "color": "preto",
+            "is_accessory": false,
+            "weight_g": 256,
+            "weight_kg": 0.26,
+            "connector": "usbc",
+            "package_count": 1
+          },
+          "match_score": 0.95,
+          "priority_score": 0,
+          "rank": 24,
+          "position": 17,
+          "source": "search-next-data",
+          "engine_used": "chromium_search",
+          "fetched_at": "2026-12-21T18:56:32.704Z",
+          "classification": "similar",
+          "rejected": true,
+          "rejected_reasons": [
+            "different_model"
+          ],
+          "differences": [
+            "Modelo alternativo"
+          ]
+        },
+        {
+          "offer_id": "kabum:20096e4c35",
+          "intent_id": "sandisk-flash-drive-usb-tipo-c-ultra-b3f5853c",
+          "product_id": "sandisk-flash-drive-usb-tipo-c-ultra-b3f5853c",
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "title": "Pen Drive Sandisk 64gb Usb C 3.2 Ultra Luxe 300mbs Prata",
+          "url": "https://www.kabum.com.br/produto/909365/pen-drive-sandisk-64gb-usb-c-3-2-ultra-luxe-300mbs-prata",
+          "price": 185.22,
+          "currency": "BRL",
+          "unit_price": 185.22,
+          "unit_basis": "unit",
+          "normalized_quantity": 1,
+          "attributes": {
+            "capacity_total_gb": 64,
+            "module_count": 1,
+            "module_gb": 64,
+            "is_accessory": false,
+            "connector": "usbc",
+            "package_count": 1
+          },
+          "match_score": 0.25,
+          "priority_score": 0,
+          "rank": 5,
+          "position": 5,
+          "source": "search-next-data",
+          "engine_used": "chromium_search",
+          "fetched_at": "2026-12-21T18:56:31.117Z",
+          "classification": "similar",
+          "rejected": true,
+          "rejected_reasons": [
+            "missing_required_terms",
+            "low_match_score"
+          ],
+          "differences": [
+            "usb 3 2"
+          ]
+        },
+        {
+          "offer_id": "kabum:fea96d6b9d",
+          "intent_id": "sandisk-flash-drive-usb-tipo-c-ultra-b3f5853c",
+          "product_id": "sandisk-flash-drive-usb-tipo-c-ultra-b3f5853c",
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "title": "Pen Drive Sandisk Ultra Go 64GB, USB 3.1, Tipo A P, Tipo C",
+          "url": "https://www.kabum.com.br/produto/512755/pen-drive-sandisk-ultra-go-64gb-usb-3-1-tipo-a-p-tipo-c",
+          "price": 139.99,
+          "currency": "BRL",
+          "unit_price": 139.99,
+          "unit_basis": "unit",
+          "normalized_quantity": 1,
+          "attributes": {
+            "capacity_total_gb": 64,
+            "module_count": 1,
+            "module_gb": 64,
+            "is_accessory": false,
+            "connector": "usbc",
+            "package_count": 1
+          },
+          "match_score": 0.2,
+          "priority_score": 0,
+          "rank": 6,
+          "position": 6,
+          "source": "search-next-data",
+          "engine_used": "chromium_search",
+          "fetched_at": "2026-12-21T18:56:31.117Z",
+          "classification": "similar",
+          "rejected": true,
+          "rejected_reasons": [
+            "different_model",
+            "missing_required_terms",
+            "low_match_score"
+          ],
+          "differences": [
+            "usb 3 2"
+          ]
+        }
+      ],
+      "fetched_at": "2026-12-21T18:56:47.164Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 11810,
+          "error": "Search returned offers, but none matched the required filters",
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "stores_checked": 2,
+          "offers_checked": 64,
+          "rejected_offers": 64,
+          "store_errors": [
+            {
+              "store_id": "amazon",
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível"
+            }
+          ],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 0,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 0,
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível",
+              "searches": 0
+            },
+            {
+              "store_id": "kabum",
+              "store": "KaBuM",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 64,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 64,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Search returned offers, but none matched the required filters",
+      "error_code": "no_matching_offers",
+      "error_detail": "Search returned offers, but none matched the required filters",
+      "stores_checked": 2,
+      "offers_checked": 64,
+      "rejected_offers": 64,
+      "store_errors": [
+        {
+          "store_id": "amazon",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível"
+        }
+      ],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 0,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 0,
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "searches": 0
+        },
+        {
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 64,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 64,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3
+        }
+      ]
+    },
+    {
+      "product_id": "teclado-logitech-k835",
+      "intent_id": "teclado-logitech-k835",
+      "name": "Teclado Logitech K835 TKL",
+      "characteristics": "mecanico switch red ABNT2 branco",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-21T18:56:47.164Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 16017,
+          "error": "Search returned offers, but none matched the required filters",
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "stores_checked": 2,
+          "offers_checked": 86,
+          "rejected_offers": 86,
+          "store_errors": [
+            {
+              "store_id": "amazon",
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível"
+            }
+          ],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 0,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 0,
+              "error_code": "captcha_or_block",
+              "error_detail": "Anúncio indisponível",
+              "searches": 0
+            },
+            {
+              "store_id": "kabum",
+              "store": "KaBuM",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 86,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 86,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Search returned offers, but none matched the required filters",
+      "error_code": "no_matching_offers",
+      "error_detail": "Search returned offers, but none matched the required filters",
+      "stores_checked": 2,
+      "offers_checked": 86,
+      "rejected_offers": 86,
+      "store_errors": [
+        {
+          "store_id": "amazon",
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível"
+        }
+      ],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 0,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 0,
+          "error_code": "captcha_or_block",
+          "error_detail": "Anúncio indisponível",
+          "searches": 0
+        },
+        {
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 86,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 86,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3
+        }
+      ]
+    }
+  ]
+}
