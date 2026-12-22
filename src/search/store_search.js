@@ -1,4 +1,5 @@
 import { productLink } from '../../docs/product.js';
+import { getSearchStoreAdapter } from './store_adapters.js';
 import { readDetail } from './details.js';
 import { searchQueries } from './recommendations.js';
 import { decorateOfferForIntent, rankOffersForIntent } from './ranking.js';
@@ -21,7 +22,15 @@ function shouldPause(failure) {
   return [403, 429, 503].includes(failure?.http_status) || failure?.error_code === 'captcha_or_block';
 }
 
-export async function collectStore({ intent, storeId, search, context, env, pause, engineName }) {
+export async function collectStore({ intent, storeId, search, context, env, pause, engineName, catalogCache, sleepFn }) {
+  const adapter = getSearchStoreAdapter(storeId);
+  if (adapter.searchCatalog) {
+    const result = await adapter.searchCatalog({
+      intent, request: context.request, timeout: env.HTTP_TIMEOUT_MS, engineName, catalogCache, sleepFn,
+    });
+    if (shouldPause(result.failure)) pause(result.failure);
+    return result;
+  }
   const seen = new Map();
   let failure;
   let originalStatus;

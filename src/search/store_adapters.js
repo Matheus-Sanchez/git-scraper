@@ -2,6 +2,7 @@ import { load } from 'cheerio';
 import { createHash } from 'node:crypto';
 import { parseBRLValue } from '../utils/price_parse.js';
 import { getStoreSupportById } from '../config/support_matrix.js';
+import { pharmacyAdapters } from './pharmacy.js';
 import { slugifyQuery } from './text.js';
 
 function shortHash(value) {
@@ -554,7 +555,7 @@ const configs = [
   },
 ];
 
-export const searchStoreAdapters = Object.freeze(configs.map((config) => makeAdapter(config)));
+export const searchStoreAdapters = Object.freeze([...configs.map(makeAdapter), ...pharmacyAdapters]);
 
 export function getSearchStoreAdapter(storeId) {
   const adapter = searchStoreAdapters.find((item) => item.id === String(storeId || '').trim().toLowerCase());

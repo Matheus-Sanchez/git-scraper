@@ -1,5 +1,5 @@
-import { family, plain, productLink } from './product.js';
-import { buildOpportunities, median, positiveNumber } from './dashboard-model.js?v=20261220a';
+import { family, plain, productLink } from './product.js?v=20261222a';
+import { buildOpportunities, median, positiveNumber } from './dashboard-model.js?v=20261222a';
 
 const escape = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');

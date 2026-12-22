@@ -1,5 +1,16 @@
 // Shared by the static form and Node. Do not depend on DOM APIs here.
-export const storeNames = { amazon: 'Amazon', kabum: 'KaBuM', mercadolivre: 'Mercado Livre', magalu: 'Magalu' };
+export const pharmacyNames = Object.freeze({
+  drogariasaopaulo: 'Drogaria São Paulo',
+  drogariaspacheco: 'Drogarias Pacheco',
+  drogariavenancio: 'Drogaria Venancio',
+});
+export const storeNames = {
+  amazon: 'Amazon', kabum: 'KaBuM', mercadolivre: 'Mercado Livre', magalu: 'Magalu', ...pharmacyNames,
+};
+
+export function supportsPharmacySearch(name) {
+  return ['fralda', 'lenços umedecidos'].includes(family(name));
+}
 
 const routes = [
   ['amazon', /^(?:www\.)?amazon\.com\.br$/, /^\/(?:([^/]+)\/)?(?:dp|gp\/product)\/([a-z0-9]{10})(?:\/ref=[^/]*)?\/?$/i],
@@ -58,6 +69,27 @@ const families = [
 export function family(value) {
   const text = canonical(value);
   return families.find(([, , pattern]) => pattern.test(text))?.[0];
+}
+
+// Both the collector and the dashboard must recognize the same multipacks.
+export function packQuantity(text) {
+  // Count the contents of a pack before looking at labels such as "kit 2 fraldas".
+  const packs = text.match(/\b(\d+)\s+pacotes?\b/i)
+    || text.match(/\bkit\s+(?:com\s+|de\s+)?(\d+)\b(?!\s*[x×]\s*\d)/i);
+  const contents = packs ? text.slice(packs.index + packs[0].length) : text;
+  const count = contents.match(/(?:\b(\d+)\s*[x×]\s*)?(\d+)\s*(?:un|und|unds|unids?|unidades?|pe[cç]as?|pcs?|fraldas?|len[cç]os?|toalhas?)\b/i);
+  // "Leve 60, pague 57 unidades" delivers 60, even though 57 is closer to the unit.
+  const promo = plain(text).match(/\bleve (\d+)(?: (un\w*|fraldas?|lencos?|toalhas?))? (?:e )?pague (?:por )?(\d+)(?: (un\w*|fraldas?|lencos?|toalhas?))?\b/);
+  if (promo && !packs && (promo[2] || promo[4]) && Number(promo[1]) > Number(promo[3]) && Number(promo[3]) > 0) {
+    return Number(promo[1]);
+  } else if (count && !promo) {
+    const each = /\bcada\b/i.test(text) || (packs && /pacotes?$/i.test(packs[0]) && /^\s+(?:de|com)\s+\d+/i.test(contents));
+    const total = text.match(/\btotal\s*(?:de\s*)?[:=]?\s*(\d+)\s*(?:un\w*|fraldas?|len[cç]os?|toalhas?)\b/i);
+    if (total) return Number(total[1]);
+    if (count[1]) return Number(count[1]) * Number(count[2]);
+    if (packs && each) return Number(packs[1]) * Number(count[2]);
+    if (!packs || Number(packs[1]) === 1) return Number(count[2]);
+  }
 }
 
 export function specifications(value) {

@@ -473,3 +473,70 @@ test('Chromium preserva similares mesmo com sucesso exato sem misturar os preço
   assert.equal(attempt.result.similar[0].savings, 50);
   assert.ok(attempt.result.similar[0].rejected);
 });
+
+test('farmácias consultam uma vez por linha de busca e classificam cada produto separadamente', async () => {
+  const [pack] = JSON.parse(await readFixture('search-pharmacies.json'));
+  const wipes = 'Lenços Umedecidos Huggies Rosto e Corpo 48 unidades';
+  pack.productName = pack.items[0].name = wipes;
+  pack.linkText = 'lencos-48';
+  pack.link = 'https://www.drogariasaopaulo.com.br/lencos-48/p';
+  const store = 'drogariasaopaulo';
+  const products = ['Rosto e Corpo', 'Higiene Diária'].map((model, i) => ({
+    id: 'wipe-' + i, name: 'Lenços Umedecidos Huggies ' + model, model,
+    stores: [store], required_terms: ['lencos', 'huggies', model], unit_rule: { basis: 'unit' },
+  }));
+  let requests = 0;
+  let disposed = 0;
+  const request = {
+    async get(url, options) {
+      assert.equal(options.maxRedirects, 0);
+      assert.equal(url, 'https://www.drogariasaopaulo.com.br/api/catalog_system/pub/products/search/lencos%20umedecidos%20huggies?_from=0&_to=24');
+      requests++;
+      return { status: () => 206, text: async () => JSON.stringify([pack]), dispose: async () => { disposed++; } };
+    },
+  };
+  const options = {
+    env: { ...runtimeEnv, SEARCH_ENGINE: 'chromium', CONCURRENCY: 3 },
+    logger: noopLogger, sleepFn: async () => undefined,
+    browserFactories: { chromium: async () => ({
+      newContext: async () => ({ request, close: async () => {} }), close: async () => {},
+    }) },
+  };
+  const [disabled] = await runSearchEngine(products.slice(0, 1), options);
+  assert.deepEqual(disabled.store_outcomes, []);
+  const [first, second, hardware] = await runSearchEngine([...products, makeIntent({ stores: [store] })],
+    { ...options, allowedStoreIds: [store] });
+  assert.equal(requests, 1);
+  assert.equal(disposed, 1);
+  assert.equal(first.result.normalized_quantity, 48);
+  assert.equal(first.result.store_id, store);
+  assert.equal(second.ok, false);
+  assert.equal(second.store_outcomes[0].searches, 0);
+  assert.equal(second.similar[0].title, wipes);
+  assert.deepEqual(hardware.store_outcomes, []);
+  await runSearchEngine(products.slice(0, 1), { ...options, allowedStoreIds: [store] });
+  assert.equal(requests, 2);
+});
+
+test('limite do catálogo interrompe somente a fila da farmácia afetada', async () => {
+  const stores = ['drogariasaopaulo', 'drogariaspacheco'];
+  const requests = [];
+  const request = { async get(url) {
+    requests.push(url);
+    return { status: () => url.includes(stores[0]) ? 429 : 200, text: async () => '[]', dispose: async () => {} };
+  } };
+  const rows = await runSearchEngine(['G', 'GG'].map(size => ({
+    id: 'pack-' + size, name: 'Fralda Pampers', required_attributes: { size }, stores,
+  })), {
+    env: { ...runtimeEnv, SEARCH_ENGINE: 'chromium' }, logger: noopLogger,
+    sleepFn: async () => undefined, allowedStoreIds: stores,
+    browserFactories: { chromium: async () => ({
+      newContext: async () => ({ request, close: async () => {} }), close: async () => {},
+    }) },
+  });
+  assert.equal(requests.length, 3);
+  assert.equal(rows[0].store_outcomes[0].error_code, 'rate_limited');
+  assert.equal(rows[1].store_outcomes[0].paused, true);
+  assert.equal(rows[1].store_outcomes[1].error_code, 'no_search_results');
+  assert.equal(rows[1].store_outcomes[1].searches, 1);
+});

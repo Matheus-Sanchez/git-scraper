@@ -34,6 +34,8 @@ O formulário compartilhado em `docs/editor.js` interpreta frases e links com `d
 
 `src/search/store_search.js` testa a descrição completa, uma consulta abreviada e, quando aplicável, a família com atributos essenciais. Para na primeira consulta com oferta exata. Um bloqueio ou HTTP 403, 429 ou 503 interrompe a fila da loja até a próxima execução. Outras lojas continuam.
 
+Nas farmácias, `src/search/pharmacy.js` consulta a primeira página do catálogo público VTEX, com até 25 produtos por busca e sem seguir redirecionamentos. O coletor compartilha o resultado de consultas idênticas na mesma loja e execução. O ranking aplica as regras de cada cadastro separadamente. A loja precisa ser a vendedora padrão, com estoque confirmado e um único SKU cujo título coincida com o do produto. O endereço de compra deve pertencer à loja.
+
 `src/search/details.js` lê o anúncio original e até dois detalhes de candidatos por loja e produto. Valida cada redirecionamento, aceita somente a mesma loja e o mesmo identificador e extrai dados do HTML sem executar scripts nessas consultas. `src/search/recommendations.js` separa até três alternativas com atributos compatíveis. O campo `similar` fica nos resultados ou nas falhas e preserva a distinção entre alternativa e oferta exata.
 
 ### 2.4 Camada de extracao e normalizacao

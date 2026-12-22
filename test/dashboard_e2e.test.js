@@ -8,7 +8,7 @@ import { chromium } from 'playwright';
 import { selectRecentRunFiles } from '../docs/dashboard-model.js';
 
 const docsRoot = path.resolve('docs');
-const DASHBOARD_ASSET_VERSION = '20261220a';
+const DASHBOARD_ASSET_VERSION = '20261222a';
 const mimeTypes = {
   '.svg': 'image/svg+xml',
   '.css': 'text/css; charset=utf-8',
@@ -783,6 +783,11 @@ test('ofertas, grÃ¡fico por unidade, lote por frase e link e pausa via confirmaÃ
     await name.fill('https://example.com/produto/1');
     assert.equal(await name.evaluate(el => el.checkValidity()), false);
     await name.fill('Fralda Pampers G atÃ© R$ 1,20 por unidade');
+    await page.click('.editor-extra summary');
+    const pharmacy = page.locator('[data-store="drogariaspacheco"]').first();
+    assert.ok(await pharmacy.isVisible());
+    await pharmacy.uncheck();
+    await page.click('.editor-extra summary');
     await page.click('#ap-add-item');
     await page.locator('[data-field="name"]').last().fill('https://www.kabum.com.br/produto/123/teclado-logitech-k835?ref=test');
     await page.click('#add-modal [type="submit"]');
@@ -797,6 +802,11 @@ test('ofertas, grÃ¡fico por unidade, lote por frase e link e pausa via confirmaÃ
     assert.equal(diaper.target_price, 1.2);
     assert.equal(diaper.unit_rule.basis, 'unit');
     assert.equal(diaper.required_attributes.size, 'G');
+    assert.ok(diaper.stores.includes('drogariasaopaulo'));
+    assert.ok(diaper.stores.includes('drogariavenancio'));
+    assert.ok(!diaper.stores.includes('drogariaspacheco'));
+    assert.deepEqual(result.products.find(p => p.brand === 'logitech').stores,
+      ['amazon', 'kabum', 'mercadolivre', 'magalu']);
     assert.equal(result.products.find(p => p.brand === 'logitech').original_url,
       'https://www.kabum.com.br/produto/123/teclado-logitech-k835');
     await page.goto(baseUrl + 'manage.html');

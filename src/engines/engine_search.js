@@ -3,7 +3,7 @@ import { runWithPool, sleep } from '../utils/pool.js';
 import { classifyPlaywrightFailure, mergeFailureMetadata } from '../utils/failure.js';
 import { getSearchStoreAdapter } from '../search/store_adapters.js';
 import { collectStore, storeQueue } from '../search/store_search.js';
-import { productLink } from '../../docs/product.js';
+import { pharmacyNames, productLink, supportsPharmacySearch } from '../../docs/product.js';
 import { rankCollection } from '../search/collection.js';
 import {
   getStoreSupportById,
@@ -149,9 +149,10 @@ function enabledStoresForIntent(intent, allowedStoreIds) {
   const selected = [...(intent?.stores || [])];
   const original = productLink(intent.original_url);
   if (original) selected.push(original.store);
-  return [...new Set(selected.filter((storeId) => (
-    explicitAllowlist ? explicitAllowlist.has(storeId) : isSearchEnabledStoreId(storeId)
-  )))];
+  return [...new Set(selected.filter(storeId => {
+    if (Object.hasOwn(pharmacyNames, storeId) && !supportsPharmacySearch(intent.name)) return false;
+    return explicitAllowlist ? explicitAllowlist.has(storeId) : isSearchEnabledStoreId(storeId);
+  }))];
 }
 
 function unavailableStoreOutcomes(intent, allowedStoreIds, failure, engineName) {
@@ -387,6 +388,7 @@ async function runWithBrowser(intents, {
     }
 
     const queue = storeQueue();
+    const catalogCache = new Map();
     const collected = await runWithPool(intents, engineName === LIGHTPANDA_ENGINE ? 1 : env.CONCURRENCY, async (intent) => {
       const startedAt = Date.now();
       const storeErrors = [];
@@ -404,7 +406,7 @@ async function runWithBrowser(intents, {
           const context = sharedContext?.context || await browser.newContext(contextOptions({ env, engineName }));
           try {
             return await collectStore({
-              intent, storeId, env, pause, engineName, context,
+              intent, storeId, env, pause, engineName, context, catalogCache, sleepFn,
               search: query => fetchStoreOffers({ browser, query, storeId, env, engineName, sleepFn, sharedContext: context }),
             });
           } finally {

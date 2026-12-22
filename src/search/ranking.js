@@ -131,14 +131,21 @@ export function decorateOfferForIntent(intent, rawOffer, { rank = 0 } = {}) {
 
   if (!rawOffer?.title) rejectedReasons.push('missing_title');
   if (!rawOffer?.url) rejectedReasons.push('missing_url');
-  if (['pendrive', 'fralda', 'monitor', 'teclado', 'headset', 'microSD'].includes(kind) &&
+  if (['pendrive', 'fralda', 'lenços umedecidos', 'monitor', 'teclado', 'headset', 'microSD'].includes(kind) &&
       (family(title) !== kind || /^(?:capa|suporte|case|adaptador|almofadas?|cabo|pelicula)\b/.test(canonical(title)))) {
     rejectedReasons.push('wrong_type');
   }
   const childDiaper = kind === 'fralda' && !/\b(?:adult[ao]s?|geriatric[ao]s?|senior|pet|cachorro|piscina)\b/
     .test(canonical([intent.name, intent.characteristics].join(' ')));
-  if (childDiaper && /\b(?:adult[ao]s?|geriatric[ao]s?|senior|pet|cachorro|piscina|body|bodies|porta fraldas?|bolsa|trocador)\b/.test(canonical(title))) {
+  const text = canonical(title);
+  if (childDiaper && /\b(?:adult[ao]s?|geriatric[ao]s?|senior|pets?|dogs?|caes|cao|cachorr[oa]s?|gatos?|piscina|body|bodies|porta fralda|bolsa|trocador|pano|reutilizavel|ecologica)\b/.test(text)) {
     rejectedReasons.push('wrong_type');
+  }
+  // Never divide the price of a mixed bundle by the count of just one component.
+  if ((childDiaper || kind === 'lenços umedecidos') &&
+      (/\bfralda\b/.test(text) && /\b(?:lencos|toalhas)\b/.test(text) ||
+       /\+\s*(?:[0-9]+\s+)?(?:creme|pomada|sabonete|shampoo|[óo]leo|lo[cç][aã]o|brinde)\b/i.test(title))) {
+    rejectedReasons.push('mixed_bundle');
   }
   if (intent.unit_rule?.basis === 'unit' && (intent.required_attributes?.child || kind === 'lenços umedecidos') && unitPrice === null) {
     rejectedReasons.push('missing_package_count');

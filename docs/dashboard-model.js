@@ -1,4 +1,4 @@
-import { canonical, specifications } from './product.js';
+import { canonical, packQuantity, specifications } from './product.js?v=20261222a';
 const ALL = '__all__';
 
 export function positiveNumber(value) {
@@ -22,7 +22,7 @@ export function normalizeCategory(value) {
 
 export function storeLabel(value, url = '') {
   const explicit = String(value || '').trim();
-  if (explicit) return explicit.replace(/\b\w/g, (letter) => letter.toUpperCase());
+  if (explicit) return explicit.replace(/(?<!\p{L})\p{L}/gu, letter => letter.toUpperCase());
   try {
     const hostname = new URL(url).hostname.replace(/^www\./, '');
     const core = hostname.split('.')[0];
@@ -299,6 +299,11 @@ function includesNormalizedPhrase(haystack, needle) {
 function qualityReasons(record, product) {
   const reasons = [];
   if (!positiveNumber(record?.price)) reasons.push('preco_invalido');
+  if (product?.unit_rule?.basis === 'unit' && record?.normalized_quantity && record.title) {
+    // Old snapshots sometimes stored only one pack (48 for "4 x 48").
+    const count = packQuantity(record.title);
+    if (count && count !== record.normalized_quantity) reasons.push('quantidade_divergente_do_anuncio');
+  }
   if (record?.rejected) {
     const rejectedReasons = Array.isArray(record.rejected_reasons) ? record.rejected_reasons : [];
     reasons.push(...(rejectedReasons.length ? rejectedReasons : ['oferta_rejeitada']));
@@ -364,14 +369,15 @@ function markQuality(runs, productsById) {
       record.quality_reasons = qualityReasons(record, product);
       record.quality_unknown_reasons = unknownQualityReasons(record, product);
       record.unverified = record.quality_unknown_reasons.length > 0;
+      const price = comparisonMetric(record, product);
       if (
         record.quality_reasons.length === 0
         && !record.unverified
         && record.observation_status === 'fresh_success'
-        && record.price
+        && price
       ) {
         const prices = freshPricesByProduct.get(record.product_id) || [];
-        prices.push(record.price);
+        prices.push(price);
         freshPricesByProduct.set(record.product_id, prices);
       }
     }
@@ -398,9 +404,10 @@ function markQuality(runs, productsById) {
   for (const run of runs) {
     for (const record of run.results) {
       const baseline = robustBaselines.get(record.product_id);
-      if (baseline && record.price && record.quality_reasons.length === 0) {
-        const ratio = record.price / baseline.price;
-        const logDistance = Math.abs(Math.log(record.price) - baseline.logCenter);
+      const price = comparisonMetric(record, productsById.get(record.product_id));
+      if (baseline && price && record.quality_reasons.length === 0) {
+        const ratio = price / baseline.price;
+        const logDistance = Math.abs(Math.log(price) - baseline.logCenter);
         const robustLimit = Math.max(Math.log(4), baseline.logMad * 8);
         if (ratio < 0.25 || ratio > 4 || logDistance > robustLimit) {
           record.quality_reasons.push('salto_de_preco_atipico');

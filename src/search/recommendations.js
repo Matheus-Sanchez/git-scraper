@@ -23,13 +23,20 @@ const minimum = {
 export function canRecommend(intent, offer, best = null) {
   const kind = family(buildSearchQuery(intent));
   const checks = minimum[kind];
-  if (intent.allow_similar === false || !checks || family(offer.title) !== kind ||
+  const wipes = kind === 'lenços umedecidos';
+  if (intent.allow_similar === false || (!checks && !wipes) || family(offer.title) !== kind ||
       offer.attributes.is_accessory || (intent.unit_rule && !offer.unit_price)) return false;
+  if (wipes) {
+    const brand = identityOf(intent.name).brand;
+    if (!['huggies', 'pampers'].includes(brand) || brand !== identityOf(offer.title).brand ||
+        !offer.unit_price || !offer.normalized_quantity ||
+        /\b(?:adult[oa]s?|intim[oa]s?|pets?|antisseptic[oa]s?|demaquilantes?|chupetas?|seios?|desinfetantes?|limpa objetos)\b/.test(canonical(offer.title))) return false;
+  }
   const required = constraints(intent);
   if (kind === 'memória RAM' && !required.capacity_total_gb) {
     required.capacity_total_gb = intent.preferred_attributes?.capacity_total_gb;
   }
-  if (!checks.every(key => offer.attributes[key] && String(offer.attributes[key]).toLowerCase() === String(required[key]).toLowerCase())) return false;
+  if (checks && !checks.every(key => offer.attributes[key] && String(offer.attributes[key]).toLowerCase() === String(required[key]).toLowerCase())) return false;
   // A desktop DIMM and a notebook SO-DIMM cannot replace each other.
   if (kind === 'memória RAM' && (required.format || best?.attributes.format) !== offer.attributes.format) return false;
   if (kind === 'placa mãe' && /\b[abhxz]\d{3}m\b/.test(canonical(intent.name))

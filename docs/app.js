@@ -1,6 +1,6 @@
 import { coverageReport } from './coverage.js';
-import { createShelf, detailPanel } from './shop.js';
-import { mountEditor } from './editor.js';
+import { createShelf, detailPanel } from './shop.js?v=20261222a';
+import { mountEditor } from './editor.js?v=20261222a';
 import {
   ALL,
   buildCategoryCounts,
@@ -17,7 +17,7 @@ import {
   resolveOperationalState,
   selectLatestManifestRun,
   selectRecentRunFiles,
-} from './dashboard-model.js?v=20261220a';
+} from './dashboard-model.js?v=20261222a';
 
 const HISTORY_LIMIT = 30;
 const period = document.getElementById('period');

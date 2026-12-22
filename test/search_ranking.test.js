@@ -763,3 +763,41 @@ test('uma placa ATX ou sem Wi-Fi não substitui a B760M com Wi-Fi', () => {
   assert.equal(result.similar.length, 1);
   assert.equal(result.similar[0].url, 'https://www.kabum.com.br/produto/3');
 });
+
+test('lenços infantis preservam a linha exata, excluem kits mistos e sugerem apenas a mesma marca', () => {
+  const product = { name: 'Lenços Umedecidos Huggies Higiene Diária', model: 'Higiene Diária',
+    required_terms: ['lencos', 'umedecidos', 'huggies', 'higiene', 'diaria'], unit_rule: { basis: 'unit' } };
+  const offers = [
+    'Kit Lenço Umedecido Huggies Higiene Diária 4 pacotes com 48 unidades',
+    'Lenços Umedecidos Huggies Higiene Superior 88 Unidades',
+    'Lenço Umedecido Huggies Higiene Diária 48 unidades + Creme Preventivo de Assaduras',
+    'Fralda Huggies G + Lenços Umedecidos Huggies Higiene Diária 48 unidades',
+    'Lenços Umedecidos Huggies Limpa Chupetas 24 unidades',
+    'Lenços Umedecidos Huggies Íntimos 24 unidades',
+    'Lenços Umedecidos Huggies Rosto e Corpo sem quantidade',
+    'Lenços Umedecidos Pampers Higiene Completa 48 unidades',
+  ].map((t, i) => candidate(t, i + 1, 48));
+  const result = rankOffersForIntent(product, offers);
+  assert.equal(result.accepted.length, 1);
+  assert.equal(result.best.normalized_quantity, 192);
+  assert.equal(result.best.unit_price, 0.25);
+  assert.deepEqual(result.similar.map(o => o.title), [offers[1].title]);
+  const missing = rankOffersForIntent(product, offers.slice(1));
+  assert.equal(missing.best, null);
+  assert.equal(missing.similar[0].classification, 'similar');
+  assert.equal(missing.similar[0].savings, undefined);
+  assert.deepEqual(rankOffersForIntent({ ...product, allow_similar: false }, offers).similar, []);
+});
+
+test('fralda infantil não admite itens pet, kits com lenços ou tamanho XG como GG', () => {
+  const product = { name: 'Fralda', required_terms: ['fralda'], required_attributes: { size: 'GG' }, unit_rule: { basis: 'unit' } };
+  const offers = [
+    'Fralda Higiênica Descartável Dogs Care GG 12 UN para cães machos',
+    'Kit Fralda Huggies GG 24 unidades + Lenços Umedecidos 48 un',
+    'Fralda Pampers XG 38 unidades',
+    'Fralda G 60 unidades',
+  ].map((t, i) => candidate(t, i + 1));
+  const result = rankOffersForIntent(product, offers);
+  assert.equal(result.best, null);
+  assert.deepEqual(result.similar, []);
+});

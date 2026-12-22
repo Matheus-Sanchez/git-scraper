@@ -705,3 +705,28 @@ test('a fila pausada conta cada produto uma vez e separa a consulta que provocou
     { store: 'Amazon', fresh_success: 0, carried_forward: 1, hard_failure: 2, total: 3, paused: 2 },
   ]);
 });
+
+test('a detecção de saltos de preço compara pacotes pela unidade do catálogo', () => {
+  const item = { id: 'lencos', name: 'Lenços Umedecidos', unit_rule: { basis: 'unit' } };
+  const runs = [[48, 12], [48, 12], [48, 12], [480, 120], [480, 12]].map(([count, price], index) =>
+    run('2026-12-0' + (index + 1), { results: [{
+      product_id: item.id, title: 'Lenços Umedecidos ' + count + ' Unidades', status: 'ok',
+      store: 'Drogaria São Paulo', price, unit_price: price / count, normalized_quantity: count,
+    }] }));
+  const model = buildHistoryModel({ products: [item], runs });
+  assert.equal(model.runs[3].results[0].store_label, 'Drogaria São Paulo');
+  assert.equal(model.runs[3].results[0].suspicious, false);
+  assert.ok(model.runs[4].results[0].quality_reasons.includes('salto_de_preco_atipico'));
+});
+
+test('multipacks antigos com quantidade errada ficam fora da referência por unidade', () => {
+  const item = { id: 'lencos', name: 'Lenços Umedecidos', unit_rule: { basis: 'unit' } };
+  const runs = [48, 48, 48, 48, 192].map((count, index) => run('2026-12-0' + (index + 1), { results: [{
+    product_id: item.id, title: 'Huggies Rosto e Corpo Limpeza 4 x 48 Un', status: 'ok', price: 27.26,
+    unit_price: count === 48 ? 0.57 : 0.14, normalized_quantity: count,
+  }] }));
+  const model = buildHistoryModel({ products: [item], runs });
+  assert.ok(model.runs[0].results[0].quality_reasons.includes('quantidade_divergente_do_anuncio'));
+  assert.equal(model.runs[4].results[0].suspicious, false);
+  assert.equal(runs[0].results[0].normalized_quantity, 48);
+});

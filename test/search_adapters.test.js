@@ -389,3 +389,46 @@ test('o título do Magalu separa a quantidade da nota e das parcelas', () => {
   assert.equal(offer.title, title);
   assert.equal(offer.price, 18.9);
 });
+
+test('farmácias aceitam somente o próprio catálogo e o preço de venda à vista do SKU', async () => {
+  const products = JSON.parse(await readFixture('search-pharmacies.json'));
+  for (const [i, id] of ['drogariasaopaulo', 'drogariaspacheco', 'drogariavenancio'].entries()) {
+    const adapter = getSearchStoreAdapter(id);
+    assert.equal(adapter.buildSearchUrl('Fralda Pampers G'),
+      'https://www.' + id + '.com.br/api/catalog_system/pub/products/search/fralda%20pampers%20g?_from=0&_to=24');
+    const offers = adapter.extractSearchResults([...products, ...products]);
+    assert.equal(offers.length, 1);
+    assert.equal(offers[0].store_id, id);
+    assert.equal(offers[0].url, products[i].link);
+    assert.equal(offers[0].price, [84.9, 80.09, 80.09][i]);
+    assert.equal(offers[0].offer_id, id + ':' + products[i].items[0].itemId);
+  }
+});
+
+test('farmácias descartam estoque incerto, terceiros, mistura de variantes e destinos externos', async () => {
+  const fixture = await readFixture('search-pharmacies.json');
+  const adapter = getSearchStoreAdapter('drogariasaopaulo');
+  for (const mutate of [
+    p => p.items.push(p.items[0]),
+    p => { p.items[0].name = 'Fralda Pampers Confort Sec GG 44 unidades'; },
+    p => { p.items[0].unitMultiplier = 2; },
+    p => { p.productName = p.items[0].name = 'Kit 3 Fraldas Pampers G 48 unidades'; },
+    p => { p.link = 'https://example.org/' + p.linkText + '/p'; },
+    p => { p.linkText = '../account'; p.link = 'https://www.drogariasaopaulo.com.br/../account/p'; },
+    (_, s) => { s.sellerId = 'terceiro'; },
+    (_, s) => { s.sellerDefault = false; },
+    (_, s) => { s.commertialOffer.AvailableQuantity = 0; },
+    (_, s) => { s.commertialOffer.IsAvailable = false; },
+    (_, s) => { s.commertialOffer.Price = 0; },
+    (_, s) => { s.commertialOffer.Price = '1.00'; },
+  ]) {
+    const [copy] = JSON.parse(fixture);
+    mutate(copy, copy.items[0].sellers[0]);
+    assert.deepEqual(adapter.extractSearchResults([copy]), []);
+  }
+  assert.deepEqual(adapter.extractSearchResults([null, {}, { items: [null] }]), []);
+  assert.equal(adapter.classifySearchFailure([], 200).error_code, 'no_search_results');
+  assert.equal(adapter.classifySearchFailure('<html>captcha</html>', 200).error_code, 'captcha_or_block');
+  assert.equal(adapter.classifySearchFailure('invalid', 200).error_code, 'extraction_failed');
+  assert.equal(adapter.classifySearchFailure('', 302).error_code, 'store_http_error');
+});
