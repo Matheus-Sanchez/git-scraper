@@ -9,7 +9,7 @@ export function storeQueue() {
   const stopped = new Map();
   return async (id, task) => {
     const run = (tails.get(id) || Promise.resolve()).then(async () => {
-      if (stopped.has(id)) return { offers: [], failure: stopped.get(id) };
+      if (stopped.has(id)) return { offers: [], failure: stopped.get(id), paused: true };
       return task(failure => stopped.set(id, failure));
     });
     tails.set(id, run.then(() => undefined, () => undefined));
@@ -33,8 +33,13 @@ export async function collectStore({ intent, storeId, search, context, env, paus
     const key = link ? link.store + ':' + link.id : offer.url;
     const previous = seen.get(key);
     if (previous?.original) {
-      previous.price ??= offer.price;
-    } else if (!previous?.price) seen.set(key, offer);
+      if (!previous.price && offer.price) {
+        seen.set(key, { ...offer, original: true });
+      }
+    } else if (!previous?.price) {
+      const fromOriginal = original && link?.store === original.store && link.id === original.id;
+      seen.set(key, fromOriginal ? { ...offer, original: true } : offer);
+    }
   };
   async function detail(link) {
     try {
@@ -48,19 +53,35 @@ export async function collectStore({ intent, storeId, search, context, env, paus
     } catch { return { error: 'detail_unavailable' }; }
   }
 
-  if (original?.store === storeId) {
+  async function checkOriginal() {
+    const key = original.store + ':' + original.id;
+    const listing = seen.get(key);
+    if (listing && !decorateOfferForIntent(intent, listing).rejected) {
+      seen.set(key, { ...listing, original: true });
+      originalStatus = 'found';
+      return;
+    }
     const { product, error } = await detail(original);
     originalStatus = error || (product.price ? 'found' : 'missing_price');
-    if (product) add({ ...product, original: true, engine_used: engineName, fetched_at: new Date().toISOString() });
+    if (product) {
+      seen.set(key, { ...product, original: true, engine_used: engineName, fetched_at: new Date().toISOString() });
+    }
   }
+
+  // An accepted Amazon result for the exact ASIN avoids a redundant request.
+  // Keep KaBuM's direct page price ahead of its search listing.
+  const searchFirst = original?.store === 'amazon' && storeId === 'amazon';
+  if (original?.store === storeId && !searchFirst) await checkOriginal();
 
   for (const query of searchQueries(intent)) {
     if (shouldPause(failure)) break;
     const result = await search(query);
     searches++;
     failure = result.failure;
-    if (failure && failure.error_code !== 'no_search_results') break;
+    if (shouldPause(failure)) break;
     for (const offer of result.offers) add(offer);
+    if (searchFirst && searches === 1) await checkOriginal();
+    if (failure && failure.error_code !== 'no_search_results') break;
     const candidates = [...seen.values()];
     const ranked = rankOffersForIntent(intent, candidates);
     if (ranked.best) break;

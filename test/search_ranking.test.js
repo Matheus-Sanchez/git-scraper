@@ -5,6 +5,7 @@ import {
   extractOfferAttributes,
   quantityForUnitRule,
 } from '../src/search/unit.js';
+import { rankCollection } from '../src/search/collection.js';
 import { rankOffersForIntent } from '../src/search/ranking.js';
 
 test('extractOfferAttributes reads RAM capacity, kit size, speed and memory type', () => {
@@ -576,4 +577,189 @@ test('fralda de vestir G mantém o estilo e o tamanho nas alternativas', () => {
   ]);
   assert.equal(packs.best.normalized_quantity, 240);
   assert.equal(packs.best.unit_price, 1.69);
+});
+
+test('promoções contam a quantidade entregue em vez da quantidade paga', () => {
+  for (const [title, price, count, unit] of [
+    ['Fralda Infantil Personal G Mega 9x34pads Leve 34 pague 32 Unidades', 29.02, 34, 0.85],
+    ['Personal Fralda Baby Protect&Sec G, Leve 60 Pague 57 Unidades', 53.93, 60, 0.90],
+    ['Lenços Umedecidos Leve 80 un. e pague por 75', 12, 80, 0.15],
+  ]) {
+    const attrs = extractOfferAttributes(title);
+    assert.equal(attrs.package_count, count);
+    assert.equal(computeUnitPrice(price, attrs, { basis: 'unit' }), unit);
+  }
+  assert.equal(extractOfferAttributes('Kit 2 fraldas leve 60 pague 57 unidades').package_count, undefined);
+  assert.equal(extractOfferAttributes('Leve 3 pague 2').package_count, undefined);
+});
+
+test('Wi-Fi, switch e conector exigidos não podem desaparecer nas sugestões', () => {
+  const cases = [
+    ['Placa Mãe ASUS TUF WiFi B760 DDR5', 'Placa Mãe MSI B760 DDR5', 'Placa Mãe MSI Wi-Fi B760 DDR5'],
+    ['Teclado Husky TKL mecânico ABNT2 Gateron Red', 'Teclado mecânico ABNT2 TKL switch azul', 'Teclado mecânico ABNT2 TKL switch vermelho'],
+    ['Headset Havit 50mm P3 multiplataforma', 'Headset 50mm P2 multiplataforma', 'Headset P3 3.5mm Drivers de 50mm multiplataforma'],
+  ];
+  for (const [query, incompatible, compatible] of cases) {
+    const intent = { ...parseRequest(query), required_terms: [query] };
+    const ranked = rankOffersForIntent(intent, [candidate(incompatible), candidate(compatible, 2)]);
+    assert.deepEqual(ranked.similar.map(o => o.title), [compatible], query);
+  }
+  assert.equal(parseRequest('Headset 3.5mm').required_attributes.driver_mm, undefined);
+  assert.equal(extractOfferAttributes('Teclado TKL switch Gateron Red').platform, undefined);
+  assert.equal(parseRequest('Notebook Acer 8GB DDR5 SSD 512GB').required_attributes.ram_gb, 8);
+});
+
+test('o pedido genérico de fralda G não aceita peças de roupa nem produtos geriátricos', () => {
+  const ranked = rankOffersForIntent({ name: 'Fralda', characteristics: 'Tamanho G',
+    required_terms: ['fralda'], unit_rule: { basis: 'unit' } }, [
+    candidate('Fralda geriátrica G 40 unidades'),
+    candidate('Body bebê fraldas G 3 unidades', 2),
+    candidate('Fralda Pom Pom G 60 Unidades', 3),
+  ]);
+  assert.equal(ranked.accepted.length, 1);
+  assert.equal(ranked.best.normalized_quantity, 60);
+  assert.deepEqual(ranked.similar, []);
+});
+
+test('USB-C mantém a geração pedida e só compara economia na mesma capacidade', () => {
+  const p = { name: 'Pendrive SanDisk Ultra Luxe USB-C', required_terms: ['usb 3 2'], unit_rule: { basis: 'unit' } };
+  const result = rankOffersForIntent(p, [
+    candidate('Pendrive SanDisk Ultra Luxe USB-C USB 3.2 128GB', 1, 150),
+    candidate('Pendrive Kingston USB-C USB 3.1 128GB', 2, 50),
+    candidate('Pendrive Kingston USB-C USB 3.2 64GB', 3, 60),
+    candidate('Pendrive Kingston USB-C USB 3.2 128GB', 4, 90),
+    { ...candidate('Pendrive Kingston USB-C USB 3.2 128GB preto', 4, 90), url: 'https://www.kabum.com.br/produto/4/outro-slug' },
+  ]);
+  assert.equal(result.similar.length, 2);
+  assert.equal(result.similar.find(o => o.attributes.capacity_total_gb === 64).savings, undefined);
+  assert.equal(result.similar.find(o => o.attributes.capacity_total_gb === 128).savings, 60);
+});
+
+test('a página precisa representar o anúncio solicitado e prioriza o título do produto', async () => {
+  const request = { get: async () => ({ status: () => 200, dispose() {}, text: async () =>
+    '<h1>Economize em entregas recorrentes</h1><span id="productTitle">Fralda G 60 un</span>' }) };
+  const amazon = await readDetail(request, productLink('https://www.amazon.com.br/dp/B012345678'), 100);
+  assert.equal(amazon.product.title, 'Fralda G 60 un');
+  request.get = async () => ({ status: () => 200, dispose() {}, text: async () =>
+    '<script type="application/ld+json">{"@type":"Product","sku":"999","name":"Outro produto","offers":{"price":50}}</script>' });
+  assert.equal((await readDetail(request, productLink('https://www.kabum.com.br/produto/1'), 100)).error, 'detail_unavailable');
+});
+
+test('a página da KaBuM prevalece em toda a rodada sem transformar o similar em oferta exata', () => {
+  const title = 'Headset Gamer Havit Fuxi H5D 50mm P3 Multiplataforma';
+  const search = candidate(title, 938476, 299.99);
+  const page = { ...candidate(title, 938476, 96.99), source: 'product-page', original: true };
+  const havit = { intent: { name: title, required_terms: ['havit'] }, enabledStores: ['kabum'], rawOffers: [page] };
+  const hyperx = { intent: { name: 'Headset HyperX 50mm Multiplataforma', required_terms: ['hyperx'] },
+    enabledStores: ['kabum'], rawOffers: [search, candidate('Headset HyperX 50mm Multiplataforma', 2, 210)] };
+  for (const input of [[havit, hyperx], [hyperx, havit]]) {
+    const ranked = rankCollection(input);
+    const { best, similar } = ranked.find(b => b.intent === hyperx.intent).ranking;
+    assert.equal(best.price, 210);
+    assert.equal(similar.length, 1);
+    assert.equal(similar[0].price, 96.99);
+    assert.equal(similar[0].savings, 113.01);
+    assert.ok(!similar[0].original);
+    assert.ok(ranked.find(b => b.intent === havit.intent).ranking.best.original);
+  }
+  assert.equal(search.price, 299.99);
+  assert.equal(rankCollection([hyperx])[0].ranking.similar[0].price, 299.99);
+});
+
+test('uma oferta da mesma rodada pode suprir uma sugestão respeitando as lojas e o switch', () => {
+  const title = 'Teclado Mecânico Husky Sled TKL Branco ABNT2 Switch Gateron G Pro Red';
+  const source = { intent: { name: title, required_terms: ['husky', 'sled'] },
+    enabledStores: ['kabum'], rawOffers: [candidate(title)] };
+  const missing = { intent: { name: 'Teclado Logitech K835 TKL', characteristics: 'mecânico ABNT2 switch red',
+    required_terms: ['logitech', 'k835'] }, enabledStores: ['kabum'], rawOffers: [] };
+  const [hit, alt, disabled, otherStore, otherSwitch] = rankCollection([
+    source, missing, { ...missing, intent: { ...missing.intent, allow_similar: false } },
+    { ...missing, enabledStores: ['amazon'] },
+    { ...missing, intent: { ...missing.intent, required_attributes: { switch: 'blue' } } },
+  ]).map(x => x.ranking);
+  assert.equal(alt.best, null);
+  assert.equal(alt.checked_count, 0);
+  assert.equal(alt.similar[0].url, hit.best.url);
+  assert.equal(alt.similar[0].classification, 'similar');
+  assert.equal(alt.similar[0].savings, undefined);
+  for (const result of [disabled, otherStore, otherSwitch]) assert.deepEqual(result.similar, []);
+});
+
+test('a grafia Wi-Fi é equivalente e a falta de LGA no título original não encarece a placa', () => {
+  const intent = { name: 'Placa Mãe ASUS TUF Gaming B760M-Plus WiFi II', characteristics: 'LGA 1700 DDR5',
+    required_terms: ['asus', 'tuf', 'wifi', 'ii'], model: 'B760M-Plus' };
+  const result = rankOffersForIntent(intent, [
+    { ...candidate('Placa Mãe ASUS TUF Gaming B760M-Plus WiFi II DDR5', 1, 1399.99), source: 'product-page', original: true },
+    candidate('Placa Mãe ASUS TUF Gaming B760M-Plus Wi-Fi II LGA 1700 DDR5', 2, 1779.9),
+    candidate('Placa Mãe ASUS TUF Gaming B760M-Plus II LGA 1700 DDR5', 3, 1100),
+  ]);
+  assert.equal(result.best.price, 1399.99);
+  assert.equal(result.accepted.length, 2);
+  assert.deepEqual(result.similar, []);
+});
+
+test('a busca da Amazon aceita o ASIN correto e respeita o bloqueio antes de consultar o anúncio', async () => {
+  let reads = 0;
+  const request = { get: async () => {
+    reads++;
+    return { status: () => 200, dispose() {}, text: async () =>
+      '<span id="productTitle">Fralda Infantil G 80 unidades</span><meta itemprop="price" content="86.00">' };
+  } };
+  const intent = { name: 'Fralda Infantil G', required_terms: ['fralda'], original_url: 'https://www.amazon.com.br/dp/B012345678',
+    unit_rule: { basis: 'unit' } };
+  const listing = { title: 'Fralda Infantil G 80 unidades', price: 86, store: 'Amazon', store_id: 'amazon',
+    url: 'https://www.amazon.com.br/fralda/dp/B012345678/ref=abc?tag=teste' };
+  const params = { intent, context: { request }, storeId: 'amazon', env: { HTTP_TIMEOUT_MS: 1000 } };
+  const found = await collectStore({ ...params, search: async () => ({ offers: [listing] }) });
+  assert.equal(found.originalStatus, 'found');
+  assert.ok(found.offers[0].original);
+  assert.equal(reads, 0);
+  let paused;
+  await collectStore({ ...params, search: async () => ({ offers: [], failure: { http_status: 403 } }),
+    pause: failure => { paused = failure; } });
+  assert.equal(paused.http_status, 403);
+  assert.equal(reads, 0);
+  const other = await collectStore({ ...params, search: async () => ({
+    offers: [{ ...listing, url: 'https://www.amazon.com.br/dp/B012345679' }],
+  }) });
+  assert.equal(reads, 1);
+  assert.equal(other.offers.find(o => o.original).url, intent.original_url);
+});
+
+test('memórias de notebook e de desktop não são comparáveis', () => {
+  const p = { name: 'Memória RAM DDR4 16GB', required_terms: ['kingston'] };
+  const result = rankOffersForIntent(p, [
+    candidate('Memória RAM Kingston DDR4 16GB SO-DIMM notebook'),
+    candidate('Memória RAM DDR4 16GB DIMM desktop', 2),
+    candidate('Memória RAM DDR4 16GB', 3),
+    candidate('Memória RAM Corsair DDR4 16GB SODIMM', 4),
+  ]);
+  assert.equal(result.similar.length, 1);
+  assert.equal(result.similar[0].attributes.format, 'sodimm');
+});
+
+test('o K835 branco aceita um TKL branco Red e não confunde a cor do LED com a do teclado', () => {
+  const intent = { name: 'Teclado Logitech K835 TKL', characteristics: 'mecânico switch red ABNT2 branco',
+    required_terms: ['logitech', 'k835'] };
+  const result = rankOffersForIntent(intent, [
+    candidate('Teclado mecânico Fortrek TKL ABNT2 switch Outemu Red preto', 1),
+    candidate('Teclado mecânico TKL ABNT2 switch Red iluminação branca', 2),
+    candidate('Teclado mecânico TKL ABNT2 switch Gateron Silver branco', 3),
+    candidate('Teclado mecânico Husky Sled TKL branco ABNT2 Switch Gateron G Pro Red', 4),
+  ]);
+  assert.equal(result.best, null);
+  assert.equal(result.similar.length, 1);
+  assert.equal(result.similar[0].attributes.color, 'branco');
+  assert.equal(result.similar[0].attributes.switch, 'red');
+});
+
+test('uma placa ATX ou sem Wi-Fi não substitui a B760M com Wi-Fi', () => {
+  const intent = { name: 'Placa Mãe ASUS TUF B760M WiFi DDR5', required_terms: ['tuf'] };
+  const result = rankOffersForIntent(intent, [
+    candidate('Placa Mãe B760 Wi-Fi DDR5 ATX', 1),
+    candidate('Placa Mãe B760M DDR5 sem Wi-Fi', 2),
+    candidate('Placa Mãe B760 DDR5 Wi-Fi Micro ATX', 3),
+  ]);
+  assert.equal(result.similar.length, 1);
+  assert.equal(result.similar[0].url, 'https://www.kabum.com.br/produto/3');
 });

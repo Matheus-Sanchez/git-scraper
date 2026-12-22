@@ -690,3 +690,18 @@ test('histórico distingue configurações de um mesmo modelo sem renomear o cad
   assert.equal(histories.get('c').name, 'Monitor');
   assert.equal(productsById.get('b').name, products[1].name);
 });
+
+test('a fila pausada conta cada produto uma vez e separa a consulta que provocou o bloqueio', () => {
+  const stopped = { store_id: 'amazon', status: 'hard_failure', searches: 0, error_code: 'captcha_or_block' };
+  const latest = run('2026-12-21', {
+    results: [{ product_id: 'anterior', status: 'carried_forward', price: 50, store_id: 'amazon', store_outcomes: [stopped] }],
+    failures: [
+      { product_id: 'primeiro', store_outcomes: [{ ...stopped, original_status: 'captcha_or_block' }] },
+      { product_id: 'anterior', store_outcomes: [stopped] },
+      { product_id: 'seguinte', store_outcomes: [{ ...stopped, paused: true }] },
+    ],
+  });
+  assert.deepEqual(buildStoreHealth(latest), [
+    { store: 'Amazon', fresh_success: 0, carried_forward: 1, hard_failure: 2, total: 3, paused: 2 },
+  ]);
+});

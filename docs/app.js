@@ -504,7 +504,9 @@ function renderDiagnosticCharts() {
   const theme = chartTheme();
   const stores = buildStoreHealth(state.latest, state.products);
   if (els.storeHealthList) {
-    els.storeHealthList.innerHTML = stores.map((row) => `<article class="store-health-row"><div class="store-health-topline"><strong>${escapeHtml(row.store)}</strong><span>${row.total} intenção(ões)</span></div><div class="store-health-meta"><span>${row.fresh_success} nova(s)</span><span>${row.carried_forward} reaproveitada(s)</span><span>${row.hard_failure} falha(s)</span></div></article>`).join('') || '<div class="empty-state">Sem dados por loja.</div>';
+    els.storeHealthList.innerHTML = stores.map((row) => `<article class="store-health-row"><div class="store-health-topline"><strong>${escapeHtml(row.store)}</strong><span>${row.total} intenção(ões)</span></div><div class="store-health-meta"><span>${row.fresh_success} nova(s)</span><span>${row.carried_forward} reaproveitada(s)</span><span>${row.hard_failure} falha(s)</span></div>
+      ${row.paused ? `<small>Fila pausada após bloqueio ou limite da loja. ${row.paused} produtos ficaram sem consulta.</small>` : ''}
+      </article>`).join('') || '<div class="empty-state">Sem dados por loja.</div>';
   }
   createChart('store', els.storeHealthCanvas, {
     type: 'bar',

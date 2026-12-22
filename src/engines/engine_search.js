@@ -4,7 +4,7 @@ import { classifyPlaywrightFailure, mergeFailureMetadata } from '../utils/failur
 import { getSearchStoreAdapter } from '../search/store_adapters.js';
 import { collectStore, storeQueue } from '../search/store_search.js';
 import { productLink } from '../../docs/product.js';
-import { rankOffersForIntent } from '../search/ranking.js';
+import { rankCollection } from '../search/collection.js';
 import {
   getStoreSupportById,
   isKnownStoreId,
@@ -387,7 +387,7 @@ async function runWithBrowser(intents, {
     }
 
     const queue = storeQueue();
-    const results = await runWithPool(intents, engineName === LIGHTPANDA_ENGINE ? 1 : env.CONCURRENCY, async (intent) => {
+    const collected = await runWithPool(intents, engineName === LIGHTPANDA_ENGINE ? 1 : env.CONCURRENCY, async (intent) => {
       const startedAt = Date.now();
       const storeErrors = [];
       const rawOffers = [];
@@ -413,14 +413,22 @@ async function runWithBrowser(intents, {
         }).catch(error => ({ offers: [], failure: {
           ...toFailure('browser_context_failed', String(error.message || error)), store_id: storeId,
         } }));
-        stats.set(storeId, { searches: storeOutcome.searches || 0, original_status: storeOutcome.originalStatus });
+        stats.set(storeId, {
+          searches: storeOutcome.searches || 0,
+          original_status: storeOutcome.originalStatus,
+          ...(storeOutcome.paused && { paused: true }),
+        });
         rawOffers.push(...storeOutcome.offers);
         if (storeOutcome.failure) storeErrors.push(storeOutcome.failure);
       }
 
-      const ranking = rankOffersForIntent(intent, rawOffers, {
-        topPerStore: env.SEARCH_TOP_N_PER_STORE,
-      });
+      return { intent, rawOffers, enabledStores, storeErrors, stats, elapsedMs: Date.now() - startedAt };
+    });
+
+    const batches = rankCollection(collected, { topPerStore: env.SEARCH_TOP_N_PER_STORE });
+    return batches.map(batch => {
+      if (batch.unhandled) return batch;
+      const { intent, rawOffers, enabledStores, storeErrors, stats, elapsedMs, ranking } = batch;
       const storeOutcomes = buildStoreOutcomes({
         enabledStores,
         rawOffers,
@@ -429,8 +437,6 @@ async function runWithBrowser(intents, {
         engineName,
       });
       for (const outcome of storeOutcomes) Object.assign(outcome, stats.get(outcome.store_id));
-      const elapsedMs = Date.now() - startedAt;
-
       if (!ranking.best) {
         return {
           product: intent,
@@ -475,7 +481,6 @@ async function runWithBrowser(intents, {
         offers: ranking.offers,
       };
     });
-    return results;
   } finally {
     if (sharedContext?.ownsContext && sharedContext.context) {
       await sharedContext.context.close().catch(() => undefined);

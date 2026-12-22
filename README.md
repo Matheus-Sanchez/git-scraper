@@ -9,15 +9,15 @@ Monitor pessoal de preços no GitHub Pages. O catálogo, as metas e o histórico
 3. Selecione **Confirmar no GitHub**, revise o pedido e publique a Issue com a conta proprietária. O formulário prepara os dados automaticamente. A primeira pesquisa ocorre na próxima coleta diária.
 4. Em **Gestão**, use **Pausar** para suspender a coleta sem perder o cadastro ou o histórico. Editar, reativar e remover também exigem confirmação no GitHub.
 
-O formulário interpreta texto no navegador. Aceita URLs de produtos da Amazon Brasil, KaBuM, Mercado Livre e Magalu. Remove parâmetros e fragmentos. O anúncio original é verificado quando a loja está habilitada. O coletor também pesquisa nas demais lojas selecionadas.
+O formulário interpreta texto no navegador. Aceita URLs de produtos da Amazon Brasil, KaBuM, Mercado Livre e Magalu. Remove parâmetros e fragmentos. O anúncio original é verificado quando a loja está habilitada. Na Amazon, um resultado aceito com o mesmo ASIN já identifica o anúncio. Na KaBuM, quando a página do produto fornece um preço, ele vale para todas as ocorrências daquele código na mesma coleta. O coletor também pesquisa nas demais lojas selecionadas.
 
 ## Ler os resultados
 
 - **Ofertas** destaca metas atingidas e quedas. O percentual compara o preço atual com a mediana dos 30 dias anteriores, exigindo três ou mais observações válidas. Comparações por unidade usam a mesma base da meta.
 - **Ver detalhes** mostra mínimo, mediana, máximo, meta, gráfico e links das lojas com ofertas verificadas. O histórico oferece períodos de 7, 30 e 90 dias e a série completa. As visões gerais usam índice base 100 para comparar variações.
-- **Similares** exibe até três alternativas quando há evidência de compatibilidade. Elas informam diferenças e, havendo uma cotação exata comparável, a economia. Ficam fora da série de preços, das metas e da contagem de sucessos exatos.
-- **Meus produtos** mostra as origens e o estado dos valores. O último preço reaproveitado após uma falha continua identificado como histórico.
-- **Diagnósticos** reúne falhas, resultados por loja e as metas de 80% de cobertura exata e 90% incluindo similares. A medição considera as últimas 14 coletas diárias da versão 2, uma por data. Execuções manuais, dados antigos e preços reaproveitados não geram acertos.
+- **Similares** exibe até três alternativas quando há evidência de compatibilidade. Elas informam diferenças e, havendo uma cotação exata comparável, a economia. Se uma busca falhar, o coletor também verifica a compatibilidade das ofertas encontradas para outros produtos nas lojas selecionadas durante a mesma execução. Os similares ficam fora da série de preços, das metas e da contagem de sucessos exatos.
+- **Meus produtos** mostra as origens e o estado dos valores. O último preço reaproveitado após uma falha continua identificado como histórico. Em promoções como “leve 60, pague 57”, a comparação por unidade usa as 60 unidades entregues.
+- **Diagnósticos** reúne falhas, resultados por loja e as metas de 80% de cobertura exata e 90% incluindo similares. Se uma loja bloquear ou limitar o acesso, o painel indica quantos produtos ficaram sem consulta naquela fila. A medição considera as últimas 14 coletas diárias da versão 2, uma por data. Execuções manuais, dados antigos e preços reaproveitados não geram acertos.
 
 ## Executar localmente
 

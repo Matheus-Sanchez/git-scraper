@@ -6,7 +6,7 @@ const split = text => text.split(/[,\n]/).map(t => t.trim()).filter(Boolean);
 const units = { '': 'Preço total', unit: 'Por unidade', gb: 'Por GB', kg: 'Por kg', g: 'Por g', l: 'Por litro', ml: 'Por ml' };
 const labels = {
   screen_inches: 'Polegadas', refresh_hz: 'Frequência (Hz)', panel: 'Painel', resolution: 'Resolução',
-  hdmi: 'HDMI', displayport: 'DisplayPort', card_type: 'Tipo de cartão',
+  wifi: 'Wi-Fi', hdmi: 'HDMI', displayport: 'DisplayPort', card_type: 'Tipo de cartão',
   child: 'Infantil', diaper_style: 'Tipo de fralda', size: 'Tamanho', platform: 'Plataforma', connector: 'Conector', format: 'Formato', memory_type: 'Memória',
   capacity_total_gb: 'Capacidade (GB)', layout: 'Layout', keyboard_format: 'Formato', mechanical: 'Mecânico',
   switch: 'Switch', driver_mm: 'Driver (mm)', chipset: 'Chipset', color: 'Cor', ram_gb: 'RAM (GB)',

@@ -434,6 +434,8 @@ test('Chromium padrão preserva consultas anteriores e interrompe a loja após 4
   assert.equal(chrome.calls.visitedUrls.length, 1);
   assert.deepEqual(attempts.map(a => a.error_code), ['rate_limited', 'rate_limited']);
   assert.equal(attempts[1].store_outcomes[0].searches, 0);
+  assert.equal(attempts[1].store_outcomes[0].paused, true);
+  assert.equal(attempts[0].store_outcomes[0].paused, undefined);
 });
 
 test('consulta curta encontra a oferta sem repetir a pesquisa bem-sucedida', async () => {

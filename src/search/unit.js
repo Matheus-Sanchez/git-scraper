@@ -87,13 +87,14 @@ function extractVariantAttributes(text) {
     out.chipset = chipset[1].toLowerCase().replace(/^([abhxz]\d{3})[mi]$/, '$1');
   }
 
-  if (/\b(?:preto|preta|black)\b/i.test(normalized)) out.color = 'preto';
-  if (/\b(?:branco|branca|white)\b/i.test(normalized)) out.color = 'branco';
+  const finish = normalized.replace(/\b(?:iluminacao|led|backlight|luz)\s+(?:pret[ao]|branc[ao]|white|black)\b/g, '');
+  if (/\b(?:preto|preta|black)\b/i.test(finish)) out.color = 'preto';
+  if (/\b(?:branco|branca|white)\b/i.test(finish)) out.color = 'branco';
   const platformFamilies = [
     /\b(?:pc|windows)\b/i.test(normalized) ? 'pc' : null,
     /\b(?:playstation|ps[345])\b/i.test(normalized) ? 'playstation' : null,
     /\bxbox\b/i.test(normalized) ? 'xbox' : null,
-    /\b(?:nintendo|switch)\b/i.test(normalized) ? 'nintendo' : null,
+    /\b(?:nintendo|switch)\b/i.test(normalized) && !/\bteclado\b/i.test(normalized) ? 'nintendo' : null,
   ].filter(Boolean);
   const explicitlyMultiplatform = /\b(?:multiplataforma|multi plataforma|multi-platform|pc\s*\/\s*ps|pc\s+ps)\b/i.test(normalized);
 
@@ -127,7 +128,11 @@ function extractPackageAttributes(text) {
     ? firstMatch(text, /\b(rn|xxgg|xxg|xg|gg|g|m|p)\b/i)
     : null);
 
-  if (count) {
+  // "Leve 60, pague 57 unidades" delivers 60, even though 57 is closer to the unit.
+  const promo = firstMatch(plain(text), /\bleve (\d+)(?: (un\w*|fraldas?|lencos?|toalhas?))? (?:e )?pague (?:por )?(\d+)(?: (un\w*|fraldas?|lencos?|toalhas?))?\b/);
+  if (promo && !packs && (promo[2] || promo[4]) && Number(promo[1]) > Number(promo[3]) && Number(promo[3]) > 0) {
+    out.package_count = Number(promo[1]);
+  } else if (count && !promo) {
     const each = /\bcada\b/i.test(text) || (packs && /pacotes?$/i.test(packs[0]) && /^\s+de\s+\d+/i.test(contents));
     const total = firstMatch(text, /\btotal\s*(?:de\s*)?[:=]?\s*(\d+)\s*(?:un\w*|fraldas?|len[cç]os?|toalhas?)\b/i);
     if (total) out.package_count = Number(total[1]);

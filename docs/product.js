@@ -35,7 +35,7 @@ export function plain(value) {
 }
 
 export function canonical(value) {
-  return plain(value).replace(/\bfraldas\b/g, 'fralda').replace(/\b(?:pendrive|pen drive|flash drive)\b/g, 'pendrive')
+  return plain(value).replace(/\bwi fi\b/g, 'wifi').replace(/\bfraldas\b/g, 'fralda').replace(/\b(?:pendrive|pen drive|flash drive)\b/g, 'pendrive')
     .replace(/\blenco\b/g, 'lencos').replace(/\bumedecido\b/g, 'umedecidos')
     .replace(/\b(?:usb )?(?:tipo|type) c\b|\busb c\b/g, 'usbc')
     .replace(/\b(?:usb )?(?:tipo|type) a\b|\busb a\b/g, 'usba')
@@ -85,9 +85,12 @@ export function specifications(value) {
     attributes.cpu_tier = get(/\b(i[3579])\b/);
     const disk = text.match(/\b(?:ssd|nvme) (\d+)(gb|tb)\b/) || text.match(/\b(\d+)(gb|tb) (?:ssd|nvme)\b/);
     if (disk) attributes.storage_gb = Number(disk[1]) * (disk[2] === 'tb' ? 1024 : 1);
-    attributes.ram_gb = Number(get(/\b(\d+)gb (?:de )?ram\b/)) || undefined;
+    attributes.ram_gb = Number(get(/\b(\d+)gb (?:de )?(?:ram|ddr[345])\b/)) || undefined;
   }
-  if (kind === 'placa mãe') attributes.chipset = get(/\b([abhxz]\d{3}[a-z]?)\b/)?.replace(/^([abhxz]\d{3})[mi]$/, '$1');
+  if (kind === 'placa mãe') {
+    if (/\bwifi\b/.test(text)) attributes.wifi = !/\bsem wifi\b/.test(text);
+    attributes.chipset = get(/\b([abhxz]\d{3}[a-z]?)\b/)?.replace(/^([abhxz]\d{3})[mi]$/, '$1');
+  }
   if (kind === 'monitor') {
     const size = value.match(/\b(\d{2}(?:[.,]\d)?)\s*(?:"|''|”|pol(?:egadas?)?\b)/i);
     if (size) attributes.screen_inches = Number(size[1].replace(',', '.'));
@@ -102,13 +105,19 @@ export function specifications(value) {
   }
   if (kind === 'pendrive') attributes.connector = get(/\b(usbc)\b/) || get(/\b(usba)\b/);
   if (kind === 'teclado') {
+    const finish = text.replace(/\b(?:iluminacao|led|backlight|luz) (?:preto|branco)\b/g, '');
+    attributes.color = finish.match(/\b(branco|preto)\b/)?.[1];
     attributes.layout = get(/\b(abnt2|ansi|abnt)\b/);
     attributes.keyboard_format = get(/\b(tkl|compacto)\b/);
-    attributes.switch = get(/\bswitch (red|blue|brown)\b/);
+    const switchType = get(/\b(?:switch(?:es)?|gateron|outemu|cherry|kailh)(?: (?:gateron|outemu|cherry|kailh|mx|g|pro|gl))* (red|vermelho|blue|azul|brown|marrom|silver|prata)\b/);
+    attributes.switch = ({ vermelho: 'red', azul: 'blue', marrom: 'brown', prata: 'silver' })[switchType] || switchType;
     attributes.mechanical = /\bmecanic[oa]\b/.test(text) || undefined;
   }
   if (kind === 'headset') {
-    attributes.driver_mm = Number(get(/\b(\d+)mm\b/)) || undefined;
+    // A 3.5 mm plug is not a 5 mm driver.
+    const driver = get(/\bdrivers? (?:de )?(\d{2,3})mm\b/) || get(/\b(\d{2,3})mm\b/);
+    attributes.driver_mm = Number(driver) || undefined;
+    attributes.connector = get(/\b(p3)\b/) || get(/\b(p2)\b/);
     if (/\bmultiplataforma\b/.test(text)) attributes.platform = 'multiplataforma';
   }
   return Object.fromEntries(Object.entries(attributes).filter(([, v]) => v !== undefined));
