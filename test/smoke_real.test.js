@@ -54,6 +54,9 @@ test('support matrix exposes only Amazon and KaBuM as validated search/smoke sto
     'shopee',
     'pichau',
     'petz',
+    'drogariasaopaulo',
+    'drogariaspacheco',
+    'drogariavenancio',
   ]);
   assert.equal(backlog.every((entry) => entry.smoke_real === false), true);
 });
@@ -67,6 +70,12 @@ test('smoke registry has a store-appropriate fixed case for every adapter', () =
     'shopee-hyperx-cloud-stinger-2-preto',
     'pichau-asus-tuf-b760-ddr5',
     'petz-pampers-confort-sec-g',
+    'drogariasaopaulo-pampers-confort-sec-g',
+    'drogariasaopaulo-huggies-rosto-corpo',
+    'drogariaspacheco-pampers-confort-sec-g',
+    'drogariaspacheco-huggies-rosto-corpo',
+    'drogariavenancio-pampers-confort-sec-g',
+    'drogariavenancio-huggies-rosto-corpo',
   ]);
   assert.deepEqual(listRegisteredSmokeCases({ enabledOnly: true }).map((entry) => entry.store_id), [
     'amazon',
@@ -253,5 +262,33 @@ test('só três execuções distintas e corretas liberam cada loja candidata', a
   assert.deepEqual(validatedCandidates(reports.slice(1)), []);
   assert.deepEqual(validatedCandidates([reports[0], ...reports.slice(0,2)]), []);
   reports[1].store_results[0].identity_failure_count = 1;
+  assert.deepEqual(validatedCandidates(reports), []);
+});
+
+test('a farmácia precisa confirmar os dois produtos em cada uma das três validações', async () => {
+  const { validatedCandidates } = await import('../src/smoke/cases.js');
+  const { listSearchEnabledStoreIds } = await import('../src/config/support_matrix.js');
+  const candidates = ['drogariasaopaulo', 'drogariaspacheco', 'drogariavenancio'];
+  const cases = listRegisteredSmokeCases().filter(c => candidates.includes(c.store_id));
+  const reports = [1, 2, 3].map(run_id => ({
+    run: { run_id },
+    selected_products: cases.map(c => ({ case_id: c.id, original_id: c.product_id })),
+    store_results: supportMatrix.filter(s => candidates.includes(s.adapter)).map(s => ({
+      store: s.store, status: 'pass', direct_success_count: 2, accepted_offer_count: 2, identity_failure_count: 0,
+    })),
+  }));
+  assert.deepEqual(validatedCandidates(reports), candidates);
+  reports[0].selected_products.shift();
+  reports[1].store_results[1].direct_success_count = 1;
+  assert.deepEqual(validatedCandidates(reports), ['drogariavenancio']);
+  const previous = process.env.VALIDATED_STORES;
+  try {
+    process.env.VALIDATED_STORES = 'drogariavenancio,petz';
+    assert.deepEqual(listSearchEnabledStoreIds(), ['amazon', 'kabum', 'drogariavenancio']);
+  } finally {
+    if (previous === undefined) delete process.env.VALIDATED_STORES;
+    else process.env.VALIDATED_STORES = previous;
+  }
+  reports[2].store_results[2].accepted_offer_count = 1;
   assert.deepEqual(validatedCandidates(reports), []);
 });

@@ -1,4 +1,5 @@
-import { getStoreSupportById } from '../config/support_matrix.js';
+import { pharmacyNames } from '../../docs/product.js';
+import { candidateStoreIds, getStoreSupportById } from '../config/support_matrix.js';
 
 function freezeCase(entry) {
   return Object.freeze({
@@ -64,6 +65,22 @@ export const smokeCases = Object.freeze([
     required_terms: ['fralda', 'pampers', 'confort', 'sec'],
     required_attributes: { size: 'G' },
   }),
+  ...Object.keys(pharmacyNames).flatMap(store_id => [
+    freezeCase({
+      id: store_id + '-pampers-confort-sec-g',
+      store_id,
+      product_id: 'fralda-pampers-confort-sec-g-5c5a56c0',
+      required_terms: ['fralda', 'pampers', 'confort', 'sec'],
+      required_attributes: { child: true, size: 'G' },
+    }),
+    freezeCase({
+      id: store_id + '-huggies-rosto-corpo',
+      store_id,
+      product_id: 'lencos-umedecidos-huggies-rosto-e-co-253fd12e',
+      required_terms: ['lenco', 'umedecido', 'huggies', 'rosto', 'corpo'],
+      excluded_terms: ['fralda', 'demaquilante'],
+    }),
+  ]),
 ]);
 
 export function listRegisteredSmokeCases({ enabledOnly = false } = {}) {
@@ -74,11 +91,14 @@ export function listRegisteredSmokeCases({ enabledOnly = false } = {}) {
 export function validatedCandidates(reports) {
   if (reports.length !== 3 || new Set(reports.map(r => r.run?.run_id)).size !== 3 ||
       reports.some(r => !r.run?.run_id)) return [];
-  return ['mercadolivre', 'magalu'].filter(id => reports.every(report => {
+  return candidateStoreIds.filter(id => {
     const name = getStoreSupportById(id).store;
-    const expected = smokeCases.find(c => c.store_id === id);
-    return report.selected_products.some(item => item.case_id === expected.id && item.original_id === expected.product_id)
-      && report.store_results.some(result => result.store === name && result.status === 'pass'
-        && result.direct_success_count === 1 && result.accepted_offer_count === 1 && !result.identity_failure_count);
-  }));
+    const expected = smokeCases.filter(c => c.store_id === id);
+    return expected.length > 0 && reports.every(report =>
+      expected.every(c => report.selected_products?.some(item =>
+        item.case_id === c.id && item.original_id === c.product_id)) &&
+      report.store_results?.some(result => result.store === name && result.status === 'pass'
+        && result.direct_success_count === expected.length && result.accepted_offer_count === expected.length
+        && result.identity_failure_count === 0));
+  });
 }

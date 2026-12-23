@@ -1,4 +1,4 @@
-import { canonical, parseRequest, plain, productLink, storeNames } from './product.js';
+import { canonical, parseRequest, plain, pharmacyNames, productLink, storeNames, supportsPharmacySearch } from './product.js?v=20261222a';
 
 const escape = text => String(text ?? '').replaceAll('&', '&amp;').replaceAll('"', '&quot;')
   .replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -6,7 +6,7 @@ const split = text => text.split(/[,\n]/).map(t => t.trim()).filter(Boolean);
 const units = { '': 'Preço total', unit: 'Por unidade', gb: 'Por GB', kg: 'Por kg', g: 'Por g', l: 'Por litro', ml: 'Por ml' };
 const labels = {
   screen_inches: 'Polegadas', refresh_hz: 'Frequência (Hz)', panel: 'Painel', resolution: 'Resolução',
-  hdmi: 'HDMI', displayport: 'DisplayPort', card_type: 'Tipo de cartão',
+  wifi: 'Wi-Fi', hdmi: 'HDMI', displayport: 'DisplayPort', card_type: 'Tipo de cartão',
   child: 'Infantil', diaper_style: 'Tipo de fralda', size: 'Tamanho', platform: 'Plataforma', connector: 'Conector', format: 'Formato', memory_type: 'Memória',
   capacity_total_gb: 'Capacidade (GB)', layout: 'Layout', keyboard_format: 'Formato', mechanical: 'Mecânico',
   switch: 'Switch', driver_mm: 'Driver (mm)', chipset: 'Chipset', color: 'Cor', ram_gb: 'RAM (GB)',
@@ -45,7 +45,7 @@ function draft(product, products, remove) {
       <div class="editor-grid">${field('brand', 'Marca')}${field('model', 'Modelo')}</div>
       <fieldset><legend>Lojas de interesse</legend>
       ${Object.entries(storeNames).map(([id, name]) => `<label class="editor-check"><input type="checkbox" data-store="${id}">${name}</label>`).join('')}
-      <small>Mercado Livre e Magalu dependem da validação diária.</small></fieldset>
+      <small>Mercado Livre, Magalu e as farmácias dependem da validação diária. As farmácias pesquisam fraldas e lenços umedecidos.</small></fieldset>
       ${field('required_terms', 'Termos obrigatórios, separados por vírgula')}
       ${field('preferred_terms', 'Preferências, separadas por vírgula')}
       ${field('excluded_terms', 'Evitar estes termos')}
@@ -72,6 +72,12 @@ function draft(product, products, remove) {
   attributes(product?.required_attributes);
   function describe() {
     const link = productLink(value('original_url'));
+    const showPharmacies = supportsPharmacySearch(value('name'));
+    for (const el of stores) {
+      if (!Object.hasOwn(pharmacyNames, el.dataset.store)) continue;
+      el.disabled = !showPharmacies;
+      el.parentElement.hidden = !showPharmacies;
+    }
     const parts = [link && `Anúncio da ${storeNames[link.store]}`, value('brand'), value('model'),
       ...[...box.querySelectorAll('[data-attr]')].filter(el => el.value).map(el =>
         (labels[el.dataset.attr] || el.dataset.attr) + ' ' + el.value)];
@@ -131,7 +137,7 @@ function draft(product, products, remove) {
       if (!(op.target_price > 0 && Number.isFinite(op.target_price))) throw Error('Informe uma meta válida, como 89,90.');
     }
     if (value('unit')) op.unit_rule = product?.unit_rule?.basis === value('unit') ? product.unit_rule : { basis: value('unit') };
-    op.stores = stores.filter(el => el.checked).map(el => el.dataset.store);
+    op.stores = stores.filter(el => !el.disabled && el.checked).map(el => el.dataset.store);
     if (!op.stores.length) throw Error('Selecione pelo menos uma loja.');
     if (link && !op.stores.includes(link.store)) throw Error('Selecione também a loja do anúncio original.');
     op.stores.push(...(product?.stores || []).filter(id => !Object.hasOwn(storeNames, id)));

@@ -162,7 +162,7 @@ Regra de aceite para `dedicated_validated`:
 - o smoke real precisa obter pelo menos um sucesso direto na execucao atual
 - `carried_forward` nao conta como loja saudavel no smoke real
 
-Amazon e KaBuM são as lojas padrão. Mercado Livre e Magalu dependem de três testes agendados consecutivos e válidos por loja. Os demais adaptadores ficam disponíveis para testes manuais.
+Amazon e KaBuM são as lojas padrão. Mercado Livre, Magalu e as três farmácias dependem de três testes agendados consecutivos e válidos por loja. Os demais adaptadores ficam disponíveis para testes manuais.
 
 ## 5. Flakiness e retries
 
@@ -221,7 +221,13 @@ Passos obrigatorios:
 - `npm run test:fixtures`
 - `npm run smoke:real`
 
-O agendamento cobre Amazon, KaBuM, Mercado Livre e Magalu. O parâmetro `store_ids` permite selecionar casos manualmente. O critério de ativação usa somente relatórios agendados.
+O agendamento cobre Amazon, KaBuM, Mercado Livre, Magalu e três farmácias. Para testar localmente os dois casos por farmácia, execute o comando abaixo.
+
+```bash
+SMOKE_MAX_PRODUCTS_PER_STORE=2 SMOKE_STORE_IDS=drogariasaopaulo,drogariaspacheco,drogariavenancio npm run smoke:real
+```
+
+Os testes das farmácias verificam a venda direta, o estoque, a quantidade e a variante. A ativação de cada farmácia exige os dois casos corretos em todas as três execuções. O parâmetro `store_ids` permite selecionar casos manualmente. O critério de ativação usa somente relatórios agendados.
 
 Resultado esperado:
 

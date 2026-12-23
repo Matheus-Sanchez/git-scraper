@@ -131,16 +131,27 @@ export function decorateOfferForIntent(intent, rawOffer, { rank = 0 } = {}) {
 
   if (!rawOffer?.title) rejectedReasons.push('missing_title');
   if (!rawOffer?.url) rejectedReasons.push('missing_url');
-  if (['pendrive', 'fralda', 'monitor', 'teclado', 'headset', 'microSD'].includes(kind) &&
+  if (['pendrive', 'fralda', 'lenços umedecidos', 'monitor', 'teclado', 'headset', 'microSD'].includes(kind) &&
       (family(title) !== kind || /^(?:capa|suporte|case|adaptador|almofadas?|cabo|pelicula)\b/.test(canonical(title)))) {
     rejectedReasons.push('wrong_type');
   }
-  const childDiaper = kind === 'fralda' && intent.required_attributes?.child;
-  if (childDiaper && /\b(?:adult[ao]s?|geriatric[ao]s?|senior|pet|cachorro|piscina|body|bodies|porta fraldas?|bolsa|trocador)\b/.test(canonical(title))) {
+  const childDiaper = kind === 'fralda' && !/\b(?:adult[ao]s?|geriatric[ao]s?|senior|pet|cachorro|piscina)\b/
+    .test(canonical([intent.name, intent.characteristics].join(' ')));
+  const text = canonical(title);
+  if (childDiaper && /\b(?:adult[ao]s?|geriatric[ao]s?|senior|pets?|dogs?|caes|cao|cachorr[oa]s?|gatos?|piscina|body|bodies|porta fralda|bolsa|trocador|pano|reutilizavel|ecologica)\b/.test(text)) {
     rejectedReasons.push('wrong_type');
   }
-  if (intent.unit_rule?.basis === 'unit' && (childDiaper || kind === 'lenços umedecidos') && unitPrice === null) {
+  // Never divide the price of a mixed bundle by the count of just one component.
+  if ((childDiaper || kind === 'lenços umedecidos') &&
+      (/\bfralda\b/.test(text) && /\b(?:lencos|toalhas)\b/.test(text) ||
+       /\+\s*(?:[0-9]+\s+)?(?:creme|pomada|sabonete|shampoo|[óo]leo|lo[cç][aã]o|brinde)\b/i.test(title))) {
+    rejectedReasons.push('mixed_bundle');
+  }
+  if (intent.unit_rule?.basis === 'unit' && (intent.required_attributes?.child || kind === 'lenços umedecidos') && unitPrice === null) {
     rejectedReasons.push('missing_package_count');
+  }
+  if (kind === 'pendrive' && required.some(term => /^usb [23] \d$/.test(canonical(term)) && !hasAllRequiredTerms(title, [term]))) {
+    rejectedReasons.push('usb_version_mismatch');
   }
   const identity = identityOf(intent.name);
   const brand = intent.brand || identity.brand;
@@ -189,6 +200,10 @@ export function decorateOfferForIntent(intent, rawOffer, { rank = 0 } = {}) {
 
 function compareOffers(intent) {
   const hygiene = intent.unit_rule?.basis === 'unit' && ['fralda', 'lenços umedecidos'].includes(family(intent.name));
+  // A validated original listing is already identified, even if its title
+  // omits descriptive words found on another listing of the same model.
+  const identityScore = offer => offer.original && !offer.rejected
+    ? 1 : offer.match_score;
   const unitCost = offer => offer.normalized_quantity ? offer.price / offer.normalized_quantity : Infinity;
   return (left, right) => {
     if (left.rejected !== right.rejected) return left.rejected ? 1 : -1;
@@ -201,7 +216,7 @@ function compareOffers(intent) {
     if (hygiene && !left.rejected && unitCost(left) !== unitCost(right)) {
       return unitCost(left) - unitCost(right);
     }
-    if (right.match_score !== left.match_score) return right.match_score - left.match_score;
+    if (identityScore(right) !== identityScore(left)) return identityScore(right) - identityScore(left);
 
     const useUnitPrice = Boolean(intent?.unit_rule);
     if (useUnitPrice) {

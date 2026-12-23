@@ -1,5 +1,5 @@
-import { storeNames } from './product.js';
-import { mountEditor, issueUrl } from './editor.js';
+import { storeNames } from './product.js?v=20261222a';
+import { mountEditor, issueUrl } from './editor.js?v=20261222a';
 const ALL = '__all__';
 let resolvedDataRoot = null;
 
