@@ -1,0 +1,698 @@
+{
+  "run_id": "2026-12-25T16-34-09-909Z",
+  "run_date": "2026-12-25",
+  "generated_at": "2026-12-25T16:34:09.909Z",
+  "engine_summary": {
+    "lightpanda_search": {
+      "attempted": 0,
+      "success": 0,
+      "failed": 0,
+      "avg_time_ms": 0
+    },
+    "chromium_search": {
+      "attempted": 29,
+      "success": 22,
+      "failed": 7,
+      "avg_time_ms": 19426
+    }
+  },
+  "errors": [
+    {
+      "product_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
+      "intent_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
+      "name": "Fralda Babysec Galinha Pintadinha Ultrasec",
+      "characteristics": "GG",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-25T16:36:42.607Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 21919,
+          "error": "Search returned offers, but none matched the required filters",
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "stores_checked": 2,
+          "offers_checked": 108,
+          "rejected_offers": 108,
+          "store_errors": [],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 96,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 96,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3
+            },
+            {
+              "store_id": "kabum",
+              "store": "KaBuM",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 12,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 12,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Search returned offers, but none matched the required filters",
+      "error_code": "no_matching_offers",
+      "error_detail": "Search returned offers, but none matched the required filters",
+      "stores_checked": 2,
+      "offers_checked": 108,
+      "rejected_offers": 108,
+      "store_errors": [],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 96,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 96,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3
+        },
+        {
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 12,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 12,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3
+        }
+      ]
+    },
+    {
+      "product_id": "fralda-infantil-tamanho-gg-2fff8dd9",
+      "intent_id": "fralda-infantil-tamanho-gg-2fff8dd9",
+      "name": "Fralda infantil",
+      "characteristics": "Tamanho GG",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-25T16:36:42.607Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 22887,
+          "error": "Search returned offers, but none matched the required filters",
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "stores_checked": 1,
+          "offers_checked": 74,
+          "rejected_offers": 74,
+          "store_errors": [],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 74,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 74,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Search returned offers, but none matched the required filters",
+      "error_code": "no_matching_offers",
+      "error_detail": "Search returned offers, but none matched the required filters",
+      "stores_checked": 1,
+      "offers_checked": 74,
+      "rejected_offers": 74,
+      "store_errors": [],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 74,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 74,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3
+        }
+      ]
+    },
+    {
+      "product_id": "fralda-pom-pom-protek-protecao-de-ma-a559a2e1",
+      "intent_id": "fralda-pom-pom-protek-protecao-de-ma-a559a2e1",
+      "name": "Fralda Pom Pom Protek Proteção de Mãe",
+      "characteristics": "GG",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-25T16:36:42.607Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 31136,
+          "error": "Search returned offers, but none matched the required filters",
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "stores_checked": 2,
+          "offers_checked": 102,
+          "rejected_offers": 102,
+          "store_errors": [],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 90,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 90,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3
+            },
+            {
+              "store_id": "kabum",
+              "store": "KaBuM",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 12,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 12,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Search returned offers, but none matched the required filters",
+      "error_code": "no_matching_offers",
+      "error_detail": "Search returned offers, but none matched the required filters",
+      "stores_checked": 2,
+      "offers_checked": 102,
+      "rejected_offers": 102,
+      "store_errors": [],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 90,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 90,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3
+        },
+        {
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 12,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 12,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3
+        }
+      ]
+    },
+    {
+      "product_id": "fralda-turma-da-monica-baby-gg-cb74838e",
+      "intent_id": "fralda-turma-da-monica-baby-gg-cb74838e",
+      "name": "Fralda Turma da Mônica Baby",
+      "characteristics": "GG",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-25T16:36:42.607Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 29719,
+          "error": "Search returned offers, but none matched the required filters",
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "stores_checked": 2,
+          "offers_checked": 68,
+          "rejected_offers": 68,
+          "store_errors": [],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 64,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 64,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 2
+            },
+            {
+              "store_id": "kabum",
+              "store": "KaBuM",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 4,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 4,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 2
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Search returned offers, but none matched the required filters",
+      "error_code": "no_matching_offers",
+      "error_detail": "Search returned offers, but none matched the required filters",
+      "stores_checked": 2,
+      "offers_checked": 68,
+      "rejected_offers": 68,
+      "store_errors": [],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 64,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 64,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 2
+        },
+        {
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 4,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 4,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 2
+        }
+      ]
+    },
+    {
+      "product_id": "headset-hyperx-cloud-stinger-2",
+      "intent_id": "headset-hyperx-cloud-stinger-2",
+      "name": "Headset HyperX Cloud Stinger 2",
+      "characteristics": "driver 50mm multiplataforma preto",
+      "status": "failed",
+      "similar": [
+        {
+          "offer_id": "kabum:420e2464fe",
+          "intent_id": "headset-hyperx-cloud-stinger-2",
+          "product_id": "headset-hyperx-cloud-stinger-2",
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "title": "Headset Gamer Havit Fuxi H5D RGB, Drivers 50mm, Conexão P3, Multiplataforma, Preto e Vermelho - Fuxi-H5D Black/Red",
+          "url": "https://www.kabum.com.br/produto/938476/headset-gamer-havit-fuxi-h5d-rgb-drivers-50mm-conexao-p3-multiplataforma-preto-e-vermelho-fuxi-h5d-black-red",
+          "price": 299.99,
+          "currency": "BRL",
+          "unit_price": null,
+          "unit_basis": null,
+          "normalized_quantity": null,
+          "attributes": {
+            "color": "preto",
+            "platform": "multiplataforma",
+            "is_accessory": false,
+            "driver_mm": 50
+          },
+          "match_score": 0.16,
+          "priority_score": 1,
+          "rank": 98,
+          "position": 1,
+          "source": "search-next-data",
+          "engine_used": "chromium_search",
+          "fetched_at": "2026-12-25T16:35:26.155Z",
+          "classification": "similar",
+          "rejected": true,
+          "rejected_reasons": [
+            "different_model",
+            "missing_required_terms",
+            "low_match_score"
+          ],
+          "differences": [
+            "hyperx",
+            "cloud",
+            "stinger 2"
+          ]
+        },
+        {
+          "offer_id": "kabum:8ada4a4759",
+          "intent_id": "headset-hyperx-cloud-stinger-2",
+          "product_id": "headset-hyperx-cloud-stinger-2",
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "title": "Headset Gamer Havit Fuxi H5D, RGB, Drivers de 50mm, P3, Multiplataforma, Preto - Fuxi-H5D Black",
+          "url": "https://www.kabum.com.br/produto/938475/headset-gamer-havit-fuxi-h5d-rgb-drivers-de-50mm-p3-multiplataforma-preto-fuxi-h5d-black",
+          "price": 299.99,
+          "currency": "BRL",
+          "unit_price": null,
+          "unit_basis": null,
+          "normalized_quantity": null,
+          "attributes": {
+            "color": "preto",
+            "platform": "multiplataforma",
+            "is_accessory": false,
+            "driver_mm": 50
+          },
+          "match_score": 0.16,
+          "priority_score": 1,
+          "rank": 99,
+          "position": 2,
+          "source": "search-next-data",
+          "engine_used": "chromium_search",
+          "fetched_at": "2026-12-25T16:35:26.155Z",
+          "classification": "similar",
+          "rejected": true,
+          "rejected_reasons": [
+            "different_model",
+            "missing_required_terms",
+            "low_match_score"
+          ],
+          "differences": [
+            "hyperx",
+            "cloud",
+            "stinger 2"
+          ]
+        },
+        {
+          "offer_id": "kabum:e21b118ef9",
+          "intent_id": "headset-hyperx-cloud-stinger-2",
+          "product_id": "headset-hyperx-cloud-stinger-2",
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "title": "Headset Gamer Aplus Atis, 7.1, Com Fio, RGB, Multiplataforma, Driver 50mm, Microfone Removivel, Preto",
+          "url": "https://www.kabum.com.br/produto/739236/headset-gamer-aplus-atis-7-1-com-fio-rgb-multiplataforma-driver-50mm-microfone-removivel-preto",
+          "price": 317.33,
+          "currency": "BRL",
+          "unit_price": null,
+          "unit_basis": null,
+          "normalized_quantity": null,
+          "attributes": {
+            "color": "preto",
+            "platform": "multiplataforma",
+            "is_accessory": false,
+            "driver_mm": 50
+          },
+          "match_score": 0.16,
+          "priority_score": 1,
+          "rank": 100,
+          "position": 3,
+          "source": "search-next-data",
+          "engine_used": "chromium_search",
+          "fetched_at": "2026-12-25T16:35:26.155Z",
+          "classification": "similar",
+          "rejected": true,
+          "rejected_reasons": [
+            "different_model",
+            "missing_required_terms",
+            "low_match_score"
+          ],
+          "differences": [
+            "hyperx",
+            "cloud",
+            "stinger 2"
+          ]
+        }
+      ],
+      "fetched_at": "2026-12-25T16:36:42.607Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 36400,
+          "error": "Search returned offers, but none matched the required filters",
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "stores_checked": 2,
+          "offers_checked": 136,
+          "rejected_offers": 136,
+          "store_errors": [],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 75,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 75,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3
+            },
+            {
+              "store_id": "kabum",
+              "store": "KaBuM",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 61,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 61,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Search returned offers, but none matched the required filters",
+      "error_code": "no_matching_offers",
+      "error_detail": "Search returned offers, but none matched the required filters",
+      "stores_checked": 2,
+      "offers_checked": 136,
+      "rejected_offers": 136,
+      "store_errors": [],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 75,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 75,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3
+        },
+        {
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 61,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 61,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3
+        }
+      ]
+    },
+    {
+      "product_id": "headset-hyperx-cloud-stinger-2-core--30f55431",
+      "intent_id": "headset-hyperx-cloud-stinger-2-core--30f55431",
+      "name": "Headset HyperX Cloud Stinger 2 Core",
+      "characteristics": "683L9AA preto",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-25T16:36:42.607Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 29289,
+          "error": "Search returned offers, but none matched the required filters",
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "stores_checked": 2,
+          "offers_checked": 122,
+          "rejected_offers": 122,
+          "store_errors": [],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 76,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 76,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3
+            },
+            {
+              "store_id": "kabum",
+              "store": "KaBuM",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 46,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 46,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3,
+              "original_status": "detail_unavailable"
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Search returned offers, but none matched the required filters",
+      "error_code": "no_matching_offers",
+      "error_detail": "Search returned offers, but none matched the required filters",
+      "stores_checked": 2,
+      "offers_checked": 122,
+      "rejected_offers": 122,
+      "store_errors": [],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 76,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 76,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3
+        },
+        {
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 46,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 46,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3,
+          "original_status": "detail_unavailable"
+        }
+      ]
+    },
+    {
+      "product_id": "teclado-logitech-k835",
+      "intent_id": "teclado-logitech-k835",
+      "name": "Teclado Logitech K835 TKL",
+      "characteristics": "mecanico switch red ABNT2 branco",
+      "status": "failed",
+      "similar": [],
+      "fetched_at": "2026-12-25T16:36:42.607Z",
+      "attempts": [
+        {
+          "engine": "chromium_search",
+          "ok": false,
+          "elapsed_ms": 20998,
+          "error": "Search returned offers, but none matched the required filters",
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "stores_checked": 2,
+          "offers_checked": 178,
+          "rejected_offers": 178,
+          "store_errors": [],
+          "store_outcomes": [
+            {
+              "store_id": "amazon",
+              "store": "Amazon",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 91,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 91,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3
+            },
+            {
+              "store_id": "kabum",
+              "store": "KaBuM",
+              "status": "hard_failure",
+              "engine_used": "chromium_search",
+              "offers_checked": 87,
+              "accepted_offer_count": 0,
+              "rejected_offer_count": 87,
+              "error_code": "no_matching_offers",
+              "error_detail": "Search returned offers, but none matched the required filters",
+              "searches": 3
+            }
+          ]
+        }
+      ],
+      "engine": "chromium_search",
+      "last_error": "Search returned offers, but none matched the required filters",
+      "error_code": "no_matching_offers",
+      "error_detail": "Search returned offers, but none matched the required filters",
+      "stores_checked": 2,
+      "offers_checked": 178,
+      "rejected_offers": 178,
+      "store_errors": [],
+      "store_outcomes": [
+        {
+          "store_id": "amazon",
+          "store": "Amazon",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 91,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 91,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3
+        },
+        {
+          "store_id": "kabum",
+          "store": "KaBuM",
+          "status": "hard_failure",
+          "engine_used": "chromium_search",
+          "offers_checked": 87,
+          "accepted_offer_count": 0,
+          "rejected_offer_count": 87,
+          "error_code": "no_matching_offers",
+          "error_detail": "Search returned offers, but none matched the required filters",
+          "searches": 3
+        }
+      ]
+    }
+  ]
+}
