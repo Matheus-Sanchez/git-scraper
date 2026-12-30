@@ -1,6 +1,6 @@
 {
-  "run_id": "2026-12-29T17-14-52-744Z",
-  "generated_at": "2026-12-29T17:14:52.744Z",
+  "run_id": "2026-12-30T19-09-28-448Z",
+  "generated_at": "2026-12-30T19:09:28.448Z",
   "currency": "BRL",
   "summary": {
     "total_products": 29,
@@ -8,7 +8,7 @@
     "failure_count": 15,
     "collection_version": 2,
     "scheduled": true,
-    "run_duration_ms": 121776,
+    "run_duration_ms": 90820,
     "engines": {
       "lightpanda_search": {
         "attempted": 0,
@@ -20,7 +20,7 @@
         "attempted": 29,
         "success": 14,
         "failed": 15,
-        "avg_time_ms": 15455
+        "avg_time_ms": 11194
       }
     }
   },
@@ -37,7 +37,7 @@
       "store_id": "amazon",
       "store": "Amazon",
       "title": "Echo Pop (Geração mais recente) | Smart speaker compacto com som envolvente e Alexa | Cor Branca, com Acesso Antecipado à Alexa+",
-      "url": "https://www.amazon.com.br/Echo-Pop-Cor-Branca/dp/B09ZXN77L2/ref=sr_1_1?dib=eyJ2IjoiMSJ9.2p9Vy9il5L4QIUHCy7vNt3_GaUxg-d5BbEBB7PiQZLb_qHpFDoOoe6qTneEE_cF7MlCYjAx9iIfkj1596j_ZMkVfpbhHplDnmeIBt_DZg1-CTkAW_RskOdOlY4wmo5F3WOgV8KX_02DZWBGDwlxp3UCE7AflJnCJpB7o4Nr6pincORYfxV89b_Mi6AipV1MWVhXbQ0rRsJ9owZobF2wS26AgiyLDQC8bn7uykJoJkvLre4gpdu6294ykZFPnS5wJ2Pas1nAsTelhfHv1UFKWECA9I86Sahk6IT3aduSuF-0.a4Zg-_5AVIFfz5FuEXbHDCyg6r_skGFQxwvKJKx_rOI&dib_tag=se&keywords=Echo+Pop+alto-falante+inteligente+com+Alexa&qid=1798564493&sr=8-1&ufe=app_do%3Aamzn1.fos.5e49d35c-ea42-48bc-ada8-50731a0357a6",
+      "url": "https://www.amazon.com.br/Echo-Pop-Cor-Branca/dp/B09ZXN77L2/ref=sr_1_1?dib=eyJ2IjoiMSJ9.2p9Vy9il5L4QIUHCy7vNt3_GaUxg-d5BbEBB7PiQZLYBSJHnX_IkljOgImLZk8xEMJQeaqLcK_lUwyNigVtnHfNZbsJJ59spH3wKEfW7QYKKc3HaJ-uev4vHAow2sv1ksQO3YP1C13FoMDhxUaUty2sNPUa8aYg8VtwEu4FxpHTKO-b9nlB3051A_dchPfIMVhXbQ0rRsJ9owZobF2wS26AgiyLDQC8bn7uykJoJkvJPu73pVTG4xhoN4cbgc74qvYd5sONoDVr9hZupp8MWh35uZF2QSj1snEojerZ-ZxM.4IOdVzB5eYYM4PCzzGjZ-T_y7rQPQSd1t2P911EdH2I&dib_tag=se&keywords=Echo+Pop+alto-falante+inteligente+com+Alexa&qid=1798657771&sr=8-1&ufe=app_do%3Aamzn1.fos.5e49d35c-ea42-48bc-ada8-50731a0357a6",
       "currency": "BRL",
       "unit_basis": null,
       "normalized_quantity": null,
@@ -48,7 +48,7 @@
       "match_score": 0.88,
       "priority_score": 1,
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:52.971Z",
+      "fetched_at": "2026-12-30T19:09:31.191Z",
       "source": "search-card",
       "confidence": 0.88,
       "store_outcomes": [
@@ -87,7 +87,7 @@
       "store_id": "amazon",
       "store": "Amazon",
       "title": "Fralda Turma da Monica Baby Giga G 68 Unidades",
-      "url": "https://www.amazon.com.br/Fralda-Turma-Monica-Baby-Unidades/dp/B0GT28PSSN/ref=sr_1_25?dib=eyJ2IjoiMSJ9.XHJnZOXyC1_N7C31Eiq3Ubmz6Tg5mjgpK-eiuC9LG7WlbfncEOkLqaJZBbABV9ozCftDmbzKlM2UAv-WPvFQyrfBf-h7_A_Q1RipKjFgAkDSqDrIRYtF42c9U0KbuXu2uItnrse1vddiTSyEGD5vVN3Nripo4V6geUrhfsTNbZX8QRkiHUbDY2pccxVBulnlmaqLhrpLOGxRf6ZIpTsCE-tlH-7nu9PjM7ugplJztf3tkvg3BkstvTepXNYdSfZnblgr6l43TP7iqQHWc34Kd12P0Eqsvdli1CFLd_g0mL0.VvA5PNM-3sszwbTms7w7UZhEPWf08eevGc94uSJssys&dib_tag=se&keywords=Fralda+tamanho+G&qid=1798564495&sr=8-25&ufe=app_do%3Aamzn1.fos.6d798eae-cadf-45de-946a-f477d47705b9",
+      "url": "https://www.amazon.com.br/Fralda-Turma-Monica-Baby-Unidades/dp/B0GT28PSSN/ref=sr_1_13?dib=eyJ2IjoiMSJ9.M6h5ImVCAag_iZsXRcHDX-_T0Zk0qp2IYVLADaRPxOaiXtHZ162MAuzDIdqKmmYBvLCYPEnfo3McrisnE4Djumxi_PRY90l-3I-e6CPn4xzkAIGue7StSSF3VvRmOfxH5DOQGiaaU-CjZ5aIHCWShSQhPo6pU6HZwpnsoWuz-6YthfXTjM26XLIQ_pmkPQMmmIPM1-YWidP0axnVn0wvHlzs2cc4VgCXD6o838MiT5FC4zj7wNjuvToh7GQLdc1_IZ3Sc_g4WJrAd-gxtrOlefx73seQ3d_IvTrM2C40wOM.SSoVj27Jr-y25G1kRkwHHaz7ARPIA6GZbDAERZKaEic&dib_tag=se&keywords=Fralda+tamanho+G&qid=1798657773&sr=8-13&ufe=app_do%3Aamzn1.fos.6d798eae-cadf-45de-946a-f477d47705b9",
       "currency": "BRL",
       "unit_basis": "unit",
       "normalized_quantity": 68,
@@ -100,7 +100,7 @@
       "match_score": 0.88,
       "priority_score": 0,
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:55.257Z",
+      "fetched_at": "2026-12-30T19:09:33.443Z",
       "source": "search-card",
       "confidence": 0.88,
       "store_outcomes": [
@@ -110,8 +110,8 @@
           "status": "fresh_success",
           "engine_used": "chromium_search",
           "offers_checked": 40,
-          "accepted_offer_count": 34,
-          "rejected_offer_count": 6,
+          "accepted_offer_count": 38,
+          "rejected_offer_count": 2,
           "searches": 1
         },
         {
@@ -119,9 +119,9 @@
           "store": "KaBuM",
           "status": "hard_failure",
           "engine_used": "chromium_search",
-          "offers_checked": 15,
+          "offers_checked": 16,
           "accepted_offer_count": 0,
-          "rejected_offer_count": 15,
+          "rejected_offer_count": 16,
           "error_code": "no_matching_offers",
           "error_detail": "Search returned offers, but none matched the required filters",
           "searches": 2
@@ -154,10 +154,10 @@
       "match_score": 1,
       "priority_score": 0,
       "engine_used": "carry_forward",
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "source": "search-card",
       "confidence": 1,
-      "carried_forward_reason": "captcha_or_block",
+      "carried_forward_reason": "detail_http_503",
       "carried_forward_from": {
         "run_id": "2026-12-28T19-59-47-500Z",
         "run_date": "2026-12-28",
@@ -175,10 +175,10 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0,
-          "original_status": "captcha_or_block"
+          "original_status": "detail_http_503"
         }
       ]
     },
@@ -206,7 +206,7 @@
       "match_score": 1,
       "priority_score": 0,
       "engine_used": "carry_forward",
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "source": "search-card",
       "confidence": 1,
       "carried_forward_reason": "no_matching_offers",
@@ -227,7 +227,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -236,9 +236,9 @@
           "store": "KaBuM",
           "status": "hard_failure",
           "engine_used": "chromium_search",
-          "offers_checked": 3,
+          "offers_checked": 12,
           "accepted_offer_count": 0,
-          "rejected_offer_count": 3,
+          "rejected_offer_count": 12,
           "error_code": "no_matching_offers",
           "error_detail": "Search returned offers, but none matched the required filters",
           "searches": 3
@@ -270,10 +270,10 @@
       "match_score": 1,
       "priority_score": 0,
       "engine_used": "carry_forward",
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "source": "search-card",
       "confidence": 1,
-      "carried_forward_reason": "captcha_or_block",
+      "carried_forward_reason": "detail_http_503",
       "carried_forward_from": {
         "run_id": "2026-12-28T19-59-47-500Z",
         "run_date": "2026-12-28",
@@ -291,7 +291,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         }
@@ -322,7 +322,7 @@
       "match_score": 1,
       "priority_score": 0,
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:39.863Z",
+      "fetched_at": "2026-12-30T19:10:06.602Z",
       "source": "search-next-data",
       "confidence": 1,
       "store_outcomes": [
@@ -334,7 +334,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -375,7 +375,7 @@
       "match_score": 1,
       "priority_score": 0,
       "engine_used": "carry_forward",
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "source": "product-page",
       "confidence": 1,
       "carried_forward_reason": "no_matching_offers",
@@ -396,7 +396,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -437,10 +437,10 @@
       "match_score": 1,
       "priority_score": 0,
       "engine_used": "carry_forward",
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "source": "search-card",
       "confidence": 1,
-      "carried_forward_reason": "captcha_or_block",
+      "carried_forward_reason": "detail_http_503",
       "carried_forward_from": {
         "run_id": "2026-12-28T19-59-47-500Z",
         "run_date": "2026-12-28",
@@ -458,7 +458,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         }
@@ -486,10 +486,10 @@
       "match_score": 1,
       "priority_score": 0,
       "engine_used": "carry_forward",
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "source": "search-card",
       "confidence": 1,
-      "carried_forward_reason": "captcha_or_block",
+      "carried_forward_reason": "detail_http_503",
       "carried_forward_from": {
         "run_id": "2026-12-28T19-59-47-500Z",
         "run_date": "2026-12-28",
@@ -507,7 +507,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         }
@@ -535,7 +535,7 @@
       "match_score": 1,
       "priority_score": 0,
       "engine_used": "carry_forward",
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "source": "search-card",
       "confidence": 1,
       "carried_forward_reason": "no_matching_offers",
@@ -556,7 +556,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -565,9 +565,9 @@
           "store": "KaBuM",
           "status": "hard_failure",
           "engine_used": "chromium_search",
-          "offers_checked": 3,
+          "offers_checked": 12,
           "accepted_offer_count": 0,
-          "rejected_offer_count": 3,
+          "rejected_offer_count": 12,
           "error_code": "no_matching_offers",
           "error_detail": "Search returned offers, but none matched the required filters",
           "searches": 2
@@ -596,10 +596,10 @@
       "match_score": 1,
       "priority_score": 0,
       "engine_used": "carry_forward",
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "source": "search-card",
       "confidence": 1,
-      "carried_forward_reason": "captcha_or_block",
+      "carried_forward_reason": "detail_http_503",
       "carried_forward_from": {
         "run_id": "2026-12-28T19-59-47-500Z",
         "run_date": "2026-12-28",
@@ -617,7 +617,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         }
@@ -651,7 +651,7 @@
       "match_score": 1,
       "priority_score": 1,
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:04.533Z",
+      "fetched_at": "2026-12-30T19:10:23.988Z",
       "source": "search-next-data",
       "confidence": 1,
       "store_outcomes": [
@@ -663,7 +663,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -710,7 +710,7 @@
       "match_score": 1,
       "priority_score": 0,
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:08.149Z",
+      "fetched_at": "2026-12-30T19:10:26.356Z",
       "source": "product-page",
       "confidence": 1,
       "store_outcomes": [
@@ -722,7 +722,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -747,7 +747,7 @@
           "store": "KaBuM",
           "title": "Memória Ddr4 Rise Mode Z, 16gb, 3200mhz, Preto, Rm-d4-16g-3200z",
           "url": "https://www.kabum.com.br/produto/460652/memoria-rise-mode-16gb-ddr4-3200mhz-black",
-          "price": 954.99,
+          "price": 884.99,
           "currency": "BRL",
           "unit_price": null,
           "unit_basis": null,
@@ -769,7 +769,7 @@
           "position": 2,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:08.149Z",
+          "fetched_at": "2026-12-30T19:10:26.357Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -779,17 +779,17 @@
           "differences": [
             "rm d4 16g 3200zw"
           ],
-          "savings": 626
+          "savings": 696
         },
         {
-          "offer_id": "kabum:e71d6c7c70",
+          "offer_id": "kabum:c726e0a86b",
           "intent_id": "memoria-ram-rise-mode-z-16gb-ddr4-32-05fbb640",
           "product_id": "memoria-ram-rise-mode-z-16gb-ddr4-32-05fbb640",
           "store_id": "kabum",
           "store": "KaBuM",
-          "title": "Memória Ddr4 Rise Mode Aura, 16gb, ARGB, 3200mhz, Cl19, Branca, Rm-d4aw-16g-3200aRGB",
-          "url": "https://www.kabum.com.br/produto/909073/memoria-rise-mode-aura-16gb-3200mhz-ddr4-argb-rm-d4aw-16g-3200argb",
-          "price": 1059.99,
+          "title": "Memória Ddr4 Rise Mode Venon, ARGB, 16gb, 3200mhz, Preto, Rm-d4-16g-3200-RGB",
+          "url": "https://www.kabum.com.br/produto/908999/memoria-rise-mode-venon-16gb-3200mhz-ddr4-rgb-rm-d4-16g-3200-rgb",
+          "price": 989.99,
           "currency": "BRL",
           "unit_price": null,
           "unit_basis": null,
@@ -800,18 +800,18 @@
             "module_gb": 16,
             "speed_mhz": 3200,
             "memory_type": "ddr4",
-            "color": "branco",
+            "color": "preto",
             "is_accessory": false,
             "weight_g": 16,
             "weight_kg": 0.02
           },
           "match_score": 0.7,
           "priority_score": 0,
-          "rank": 5,
-          "position": 5,
+          "rank": 7,
+          "position": 7,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:08.149Z",
+          "fetched_at": "2026-12-30T19:10:26.357Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -822,7 +822,7 @@
           "differences": [
             "rm d4 16g 3200zw"
           ],
-          "savings": 521
+          "savings": 591
         },
         {
           "offer_id": "kabum:6cb86749ce",
@@ -853,7 +853,7 @@
           "position": 6,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:08.149Z",
+          "fetched_at": "2026-12-30T19:10:26.357Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -896,7 +896,7 @@
       "match_score": 0.95,
       "priority_score": 1,
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:10.818Z",
+      "fetched_at": "2026-12-30T19:10:28.209Z",
       "source": "search-next-data",
       "confidence": 0.95,
       "store_outcomes": [
@@ -908,7 +908,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -953,7 +953,7 @@
       "match_score": 0.95,
       "priority_score": 0,
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:13.508Z",
+      "fetched_at": "2026-12-30T19:10:30.051Z",
       "source": "product-page",
       "confidence": 0.95,
       "store_outcomes": [
@@ -965,7 +965,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -1009,7 +1009,7 @@
           "position": 1,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:13.509Z",
+          "fetched_at": "2026-12-30T19:10:30.051Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -1052,7 +1052,7 @@
           "position": 3,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:13.509Z",
+          "fetched_at": "2026-12-30T19:10:30.051Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -1072,7 +1072,7 @@
     },
     {
       "product_id": "notebook-acer-aspire-go-15-core-i7-1-f0b494a8",
-      "price": 5999,
+      "price": 4499,
       "unit_price": null,
       "status": "ok",
       "intent_id": "notebook-acer-aspire-go-15-core-i7-1-f0b494a8",
@@ -1098,7 +1098,7 @@
       "match_score": 1,
       "priority_score": 0,
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:16.529Z",
+      "fetched_at": "2026-12-30T19:10:31.971Z",
       "source": "product-page",
       "confidence": 1,
       "store_outcomes": [
@@ -1110,7 +1110,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -1119,9 +1119,9 @@
           "store": "KaBuM",
           "status": "fresh_success",
           "engine_used": "chromium_search",
-          "offers_checked": 33,
+          "offers_checked": 34,
           "accepted_offer_count": 2,
-          "rejected_offer_count": 31,
+          "rejected_offer_count": 32,
           "searches": 1,
           "original_status": "found"
         }
@@ -1155,7 +1155,7 @@
           "position": 16,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:16.529Z",
+          "fetched_at": "2026-12-30T19:10:31.971Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -1167,7 +1167,7 @@
             "Aspire Go 15",
             "go"
           ],
-          "savings": -617.56
+          "savings": -2117.56
         },
         {
           "offer_id": "kabum:1e88776639",
@@ -1194,11 +1194,11 @@
           },
           "match_score": 0.5,
           "priority_score": 0,
-          "rank": 4,
-          "position": 4,
+          "rank": 3,
+          "position": 3,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:16.529Z",
+          "fetched_at": "2026-12-30T19:10:31.971Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -1211,7 +1211,7 @@
             "aspire",
             "go"
           ],
-          "savings": -4642.6
+          "savings": -6142.6
         },
         {
           "offer_id": "kabum:32649f8608",
@@ -1237,11 +1237,11 @@
           },
           "match_score": 0.48,
           "priority_score": 0,
-          "rank": 27,
-          "position": 27,
+          "rank": 28,
+          "position": 28,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:16.529Z",
+          "fetched_at": "2026-12-30T19:10:31.971Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -1256,7 +1256,7 @@
             "aspire",
             "go"
           ],
-          "savings": -900
+          "savings": -2400
         }
       ]
     },
@@ -1289,7 +1289,7 @@
       "match_score": 1,
       "priority_score": 1,
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:19.289Z",
+      "fetched_at": "2026-12-30T19:10:33.875Z",
       "source": "search-next-data",
       "confidence": 1,
       "store_outcomes": [
@@ -1301,7 +1301,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -1343,7 +1343,7 @@
       "match_score": 1,
       "priority_score": 0,
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:21.918Z",
+      "fetched_at": "2026-12-30T19:10:35.820Z",
       "source": "search-next-data",
       "confidence": 1,
       "store_outcomes": [
@@ -1355,7 +1355,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -1396,7 +1396,7 @@
           "position": 33,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:21.918Z",
+          "fetched_at": "2026-12-30T19:10:35.820Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -1429,11 +1429,11 @@
           },
           "match_score": 0.43,
           "priority_score": 0,
-          "rank": 38,
-          "position": 38,
+          "rank": 39,
+          "position": 39,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:21.918Z",
+          "fetched_at": "2026-12-30T19:10:35.820Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -1474,7 +1474,7 @@
       "match_score": 0.96,
       "priority_score": 0,
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:25.305Z",
+      "fetched_at": "2026-12-30T19:10:38.429Z",
       "source": "product-page",
       "confidence": 0.96,
       "store_outcomes": [
@@ -1486,7 +1486,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -1495,9 +1495,9 @@
           "store": "KaBuM",
           "status": "fresh_success",
           "engine_used": "chromium_search",
-          "offers_checked": 15,
+          "offers_checked": 14,
           "accepted_offer_count": 1,
-          "rejected_offer_count": 14,
+          "rejected_offer_count": 13,
           "searches": 1,
           "original_status": "found"
         }
@@ -1528,7 +1528,7 @@
           "position": 7,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:25.305Z",
+          "fetched_at": "2026-12-30T19:10:38.429Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -1547,7 +1547,7 @@
           "store": "KaBuM",
           "title": "Placa Mãe Asus Tuf Gaming B760m-plus Ii Matx LGA 1700 Ddr5 - 90mb1hd0-m0eay0",
           "url": "https://www.kabum.com.br/produto/595278/placa-mae-asus-tuf-gaming-b760m-plus-ii-ddr5-lga-1700-micro-atx",
-          "price": 1504.99,
+          "price": 1494.99,
           "currency": "BRL",
           "unit_price": null,
           "unit_basis": null,
@@ -1559,11 +1559,11 @@
           },
           "match_score": 0.85,
           "priority_score": 0,
-          "rank": 12,
-          "position": 12,
+          "rank": 11,
+          "position": 11,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:25.305Z",
+          "fetched_at": "2026-12-30T19:10:38.429Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -1572,7 +1572,7 @@
           "differences": [
             "wifi"
           ],
-          "savings": -105
+          "savings": -95
         },
         {
           "offer_id": "kabum:ae92e2e75b",
@@ -1598,7 +1598,7 @@
           "position": 8,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:25.305Z",
+          "fetched_at": "2026-12-30T19:10:38.429Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -1639,7 +1639,7 @@
       "match_score": 1,
       "priority_score": 0,
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:28.101Z",
+      "fetched_at": "2026-12-30T19:10:40.278Z",
       "source": "search-next-data",
       "confidence": 1,
       "store_outcomes": [
@@ -1651,7 +1651,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -1691,11 +1691,11 @@
           },
           "match_score": 0.81,
           "priority_score": 0,
-          "rank": 32,
-          "position": 32,
+          "rank": 35,
+          "position": 35,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:28.101Z",
+          "fetched_at": "2026-12-30T19:10:40.278Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -1730,11 +1730,11 @@
           },
           "match_score": 0.81,
           "priority_score": 0,
-          "rank": 13,
-          "position": 13,
+          "rank": 15,
+          "position": 15,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:28.101Z",
+          "fetched_at": "2026-12-30T19:10:40.278Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -1769,11 +1769,11 @@
           },
           "match_score": 0.81,
           "priority_score": 0,
-          "rank": 37,
-          "position": 37,
+          "rank": 40,
+          "position": 40,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:28.101Z",
+          "fetched_at": "2026-12-30T19:10:40.278Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -1814,7 +1814,7 @@
       "match_score": 1,
       "priority_score": 0,
       "engine_used": "carry_forward",
-      "fetched_at": "2026-12-29T17:16:53.951Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "source": "search-card",
       "confidence": 1,
       "carried_forward_reason": "no_matching_offers",
@@ -1835,7 +1835,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -1880,7 +1880,7 @@
       "match_score": 1,
       "priority_score": 0,
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:39.405Z",
+      "fetched_at": "2026-12-30T19:10:48.245Z",
       "source": "product-page",
       "confidence": 1,
       "store_outcomes": [
@@ -1892,7 +1892,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -1936,7 +1936,7 @@
           "position": 14,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:39.405Z",
+          "fetched_at": "2026-12-30T19:10:48.245Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -1981,7 +1981,7 @@
       "match_score": 1,
       "priority_score": 0,
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:42.141Z",
+      "fetched_at": "2026-12-30T19:10:50.331Z",
       "source": "search-next-data",
       "confidence": 1,
       "store_outcomes": [
@@ -1993,7 +1993,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -2034,11 +2034,11 @@
           },
           "match_score": 0.48,
           "priority_score": 0,
-          "rank": 18,
-          "position": 18,
+          "rank": 20,
+          "position": 20,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:42.141Z",
+          "fetched_at": "2026-12-30T19:10:50.331Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -2076,11 +2076,11 @@
           },
           "match_score": 0.44,
           "priority_score": 0,
-          "rank": 16,
-          "position": 16,
+          "rank": 17,
+          "position": 17,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:42.141Z",
+          "fetched_at": "2026-12-30T19:10:50.331Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -2120,11 +2120,11 @@
           },
           "match_score": 0.44,
           "priority_score": 0,
-          "rank": 15,
-          "position": 15,
+          "rank": 22,
+          "position": 22,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:42.141Z",
+          "fetched_at": "2026-12-30T19:10:50.331Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -2152,18 +2152,18 @@
       "characteristics": "GG",
       "status": "failed",
       "similar": [],
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "attempts": [
         {
           "engine": "chromium_search",
           "ok": false,
-          "elapsed_ms": 26507,
+          "elapsed_ms": 20544,
           "error": "Search returned offers, but none matched the required filters",
           "error_code": "no_matching_offers",
           "error_detail": "Search returned offers, but none matched the required filters",
           "stores_checked": 2,
-          "offers_checked": 99,
-          "rejected_offers": 99,
+          "offers_checked": 105,
+          "rejected_offers": 105,
           "store_errors": [],
           "store_outcomes": [
             {
@@ -2171,9 +2171,9 @@
               "store": "Amazon",
               "status": "hard_failure",
               "engine_used": "chromium_search",
-              "offers_checked": 96,
+              "offers_checked": 93,
               "accepted_offer_count": 0,
-              "rejected_offer_count": 96,
+              "rejected_offer_count": 93,
               "error_code": "no_matching_offers",
               "error_detail": "Search returned offers, but none matched the required filters",
               "searches": 3
@@ -2183,9 +2183,9 @@
               "store": "KaBuM",
               "status": "hard_failure",
               "engine_used": "chromium_search",
-              "offers_checked": 3,
+              "offers_checked": 12,
               "accepted_offer_count": 0,
-              "rejected_offer_count": 3,
+              "rejected_offer_count": 12,
               "error_code": "no_matching_offers",
               "error_detail": "Search returned offers, but none matched the required filters",
               "searches": 3
@@ -2198,8 +2198,8 @@
       "error_code": "no_matching_offers",
       "error_detail": "Search returned offers, but none matched the required filters",
       "stores_checked": 2,
-      "offers_checked": 99,
-      "rejected_offers": 99,
+      "offers_checked": 105,
+      "rejected_offers": 105,
       "store_errors": [],
       "store_outcomes": [
         {
@@ -2207,9 +2207,9 @@
           "store": "Amazon",
           "status": "hard_failure",
           "engine_used": "chromium_search",
-          "offers_checked": 96,
+          "offers_checked": 93,
           "accepted_offer_count": 0,
-          "rejected_offer_count": 96,
+          "rejected_offer_count": 93,
           "error_code": "no_matching_offers",
           "error_detail": "Search returned offers, but none matched the required filters",
           "searches": 3
@@ -2219,9 +2219,9 @@
           "store": "KaBuM",
           "status": "hard_failure",
           "engine_used": "chromium_search",
-          "offers_checked": 3,
+          "offers_checked": 12,
           "accepted_offer_count": 0,
-          "rejected_offer_count": 3,
+          "rejected_offer_count": 12,
           "error_code": "no_matching_offers",
           "error_detail": "Search returned offers, but none matched the required filters",
           "searches": 3
@@ -2235,14 +2235,14 @@
       "characteristics": "Tamanho G",
       "status": "failed",
       "similar": [],
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "attempts": [
         {
           "engine": "chromium_search",
           "ok": false,
-          "elapsed_ms": 18846,
+          "elapsed_ms": 14990,
           "error": "Anúncio indisponível",
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "stores_checked": 1,
           "offers_checked": null,
@@ -2250,7 +2250,8 @@
           "store_errors": [
             {
               "store_id": "amazon",
-              "error_code": "captcha_or_block",
+              "http_status": 503,
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível"
             }
           ],
@@ -2263,17 +2264,17 @@
               "offers_checked": 0,
               "accepted_offer_count": 0,
               "rejected_offer_count": 0,
-              "error_code": "captcha_or_block",
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível",
               "searches": 0,
-              "original_status": "captcha_or_block"
+              "original_status": "detail_http_503"
             }
           ]
         }
       ],
       "engine": "chromium_search",
       "last_error": "Anúncio indisponível",
-      "error_code": "captcha_or_block",
+      "error_code": "detail_http_503",
       "error_detail": "Anúncio indisponível",
       "stores_checked": 1,
       "offers_checked": null,
@@ -2281,7 +2282,8 @@
       "store_errors": [
         {
           "store_id": "amazon",
-          "error_code": "captcha_or_block",
+          "http_status": 503,
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível"
         }
       ],
@@ -2294,10 +2296,10 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0,
-          "original_status": "captcha_or_block"
+          "original_status": "detail_http_503"
         }
       ]
     },
@@ -2308,14 +2310,14 @@
       "characteristics": "Tamanho GG",
       "status": "failed",
       "similar": [],
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "attempts": [
         {
           "engine": "chromium_search",
           "ok": false,
-          "elapsed_ms": 8247,
+          "elapsed_ms": 7651,
           "error": "Anúncio indisponível",
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "stores_checked": 1,
           "offers_checked": null,
@@ -2323,7 +2325,8 @@
           "store_errors": [
             {
               "store_id": "amazon",
-              "error_code": "captcha_or_block",
+              "http_status": 503,
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível"
             }
           ],
@@ -2336,7 +2339,7 @@
               "offers_checked": 0,
               "accepted_offer_count": 0,
               "rejected_offer_count": 0,
-              "error_code": "captcha_or_block",
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível",
               "searches": 0
             }
@@ -2345,7 +2348,7 @@
       ],
       "engine": "chromium_search",
       "last_error": "Anúncio indisponível",
-      "error_code": "captcha_or_block",
+      "error_code": "detail_http_503",
       "error_detail": "Anúncio indisponível",
       "stores_checked": 1,
       "offers_checked": null,
@@ -2353,7 +2356,8 @@
       "store_errors": [
         {
           "store_id": "amazon",
-          "error_code": "captcha_or_block",
+          "http_status": 503,
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível"
         }
       ],
@@ -2366,7 +2370,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         }
@@ -2379,22 +2383,23 @@
       "characteristics": "G",
       "status": "failed",
       "similar": [],
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "attempts": [
         {
           "engine": "chromium_search",
           "ok": false,
-          "elapsed_ms": 16705,
+          "elapsed_ms": 13342,
           "error": "Search returned offers, but none matched the required filters",
           "error_code": "no_matching_offers",
           "error_detail": "Search returned offers, but none matched the required filters",
           "stores_checked": 2,
-          "offers_checked": 3,
-          "rejected_offers": 3,
+          "offers_checked": 12,
+          "rejected_offers": 12,
           "store_errors": [
             {
               "store_id": "amazon",
-              "error_code": "captcha_or_block",
+              "http_status": 503,
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível"
             }
           ],
@@ -2407,7 +2412,7 @@
               "offers_checked": 0,
               "accepted_offer_count": 0,
               "rejected_offer_count": 0,
-              "error_code": "captcha_or_block",
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível",
               "searches": 0
             },
@@ -2416,9 +2421,9 @@
               "store": "KaBuM",
               "status": "hard_failure",
               "engine_used": "chromium_search",
-              "offers_checked": 3,
+              "offers_checked": 12,
               "accepted_offer_count": 0,
-              "rejected_offer_count": 3,
+              "rejected_offer_count": 12,
               "error_code": "no_matching_offers",
               "error_detail": "Search returned offers, but none matched the required filters",
               "searches": 3
@@ -2431,12 +2436,13 @@
       "error_code": "no_matching_offers",
       "error_detail": "Search returned offers, but none matched the required filters",
       "stores_checked": 2,
-      "offers_checked": 3,
-      "rejected_offers": 3,
+      "offers_checked": 12,
+      "rejected_offers": 12,
       "store_errors": [
         {
           "store_id": "amazon",
-          "error_code": "captcha_or_block",
+          "http_status": 503,
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível"
         }
       ],
@@ -2449,7 +2455,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -2458,9 +2464,9 @@
           "store": "KaBuM",
           "status": "hard_failure",
           "engine_used": "chromium_search",
-          "offers_checked": 3,
+          "offers_checked": 12,
           "accepted_offer_count": 0,
-          "rejected_offer_count": 3,
+          "rejected_offer_count": 12,
           "error_code": "no_matching_offers",
           "error_detail": "Search returned offers, but none matched the required filters",
           "searches": 3
@@ -2474,14 +2480,14 @@
       "characteristics": "Tamanho G",
       "status": "failed",
       "similar": [],
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "attempts": [
         {
           "engine": "chromium_search",
           "ok": false,
           "elapsed_ms": 1,
           "error": "Anúncio indisponível",
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "stores_checked": 1,
           "offers_checked": null,
@@ -2489,7 +2495,8 @@
           "store_errors": [
             {
               "store_id": "amazon",
-              "error_code": "captcha_or_block",
+              "http_status": 503,
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível"
             }
           ],
@@ -2502,7 +2509,7 @@
               "offers_checked": 0,
               "accepted_offer_count": 0,
               "rejected_offer_count": 0,
-              "error_code": "captcha_or_block",
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível",
               "searches": 0
             }
@@ -2511,7 +2518,7 @@
       ],
       "engine": "chromium_search",
       "last_error": "Anúncio indisponível",
-      "error_code": "captcha_or_block",
+      "error_code": "detail_http_503",
       "error_detail": "Anúncio indisponível",
       "stores_checked": 1,
       "offers_checked": null,
@@ -2519,7 +2526,8 @@
       "store_errors": [
         {
           "store_id": "amazon",
-          "error_code": "captcha_or_block",
+          "http_status": 503,
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível"
         }
       ],
@@ -2532,7 +2540,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         }
@@ -2545,22 +2553,23 @@
       "characteristics": "GG",
       "status": "failed",
       "similar": [],
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "attempts": [
         {
           "engine": "chromium_search",
           "ok": false,
-          "elapsed_ms": 22824,
+          "elapsed_ms": 16458,
           "error": "Search returned offers, but none matched the required filters",
           "error_code": "no_matching_offers",
           "error_detail": "Search returned offers, but none matched the required filters",
           "stores_checked": 2,
-          "offers_checked": 3,
-          "rejected_offers": 3,
+          "offers_checked": 12,
+          "rejected_offers": 12,
           "store_errors": [
             {
               "store_id": "amazon",
-              "error_code": "captcha_or_block",
+              "http_status": 503,
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível"
             }
           ],
@@ -2573,7 +2582,7 @@
               "offers_checked": 0,
               "accepted_offer_count": 0,
               "rejected_offer_count": 0,
-              "error_code": "captcha_or_block",
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível",
               "searches": 0
             },
@@ -2582,9 +2591,9 @@
               "store": "KaBuM",
               "status": "hard_failure",
               "engine_used": "chromium_search",
-              "offers_checked": 3,
+              "offers_checked": 12,
               "accepted_offer_count": 0,
-              "rejected_offer_count": 3,
+              "rejected_offer_count": 12,
               "error_code": "no_matching_offers",
               "error_detail": "Search returned offers, but none matched the required filters",
               "searches": 3
@@ -2597,12 +2606,13 @@
       "error_code": "no_matching_offers",
       "error_detail": "Search returned offers, but none matched the required filters",
       "stores_checked": 2,
-      "offers_checked": 3,
-      "rejected_offers": 3,
+      "offers_checked": 12,
+      "rejected_offers": 12,
       "store_errors": [
         {
           "store_id": "amazon",
-          "error_code": "captcha_or_block",
+          "http_status": 503,
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível"
         }
       ],
@@ -2615,7 +2625,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -2624,9 +2634,9 @@
           "store": "KaBuM",
           "status": "hard_failure",
           "engine_used": "chromium_search",
-          "offers_checked": 3,
+          "offers_checked": 12,
           "accepted_offer_count": 0,
-          "rejected_offer_count": 3,
+          "rejected_offer_count": 12,
           "error_code": "no_matching_offers",
           "error_detail": "Search returned offers, but none matched the required filters",
           "searches": 3
@@ -2640,22 +2650,23 @@
       "characteristics": "GG",
       "status": "failed",
       "similar": [],
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "attempts": [
         {
           "engine": "chromium_search",
           "ok": false,
-          "elapsed_ms": 27808,
+          "elapsed_ms": 20232,
           "error": "Search returned offers, but none matched the required filters",
           "error_code": "no_matching_offers",
           "error_detail": "Search returned offers, but none matched the required filters",
           "stores_checked": 2,
-          "offers_checked": 3,
-          "rejected_offers": 3,
+          "offers_checked": 12,
+          "rejected_offers": 12,
           "store_errors": [
             {
               "store_id": "amazon",
-              "error_code": "captcha_or_block",
+              "http_status": 503,
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível"
             }
           ],
@@ -2668,7 +2679,7 @@
               "offers_checked": 0,
               "accepted_offer_count": 0,
               "rejected_offer_count": 0,
-              "error_code": "captcha_or_block",
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível",
               "searches": 0
             },
@@ -2677,9 +2688,9 @@
               "store": "KaBuM",
               "status": "hard_failure",
               "engine_used": "chromium_search",
-              "offers_checked": 3,
+              "offers_checked": 12,
               "accepted_offer_count": 0,
-              "rejected_offer_count": 3,
+              "rejected_offer_count": 12,
               "error_code": "no_matching_offers",
               "error_detail": "Search returned offers, but none matched the required filters",
               "searches": 2
@@ -2692,12 +2703,13 @@
       "error_code": "no_matching_offers",
       "error_detail": "Search returned offers, but none matched the required filters",
       "stores_checked": 2,
-      "offers_checked": 3,
-      "rejected_offers": 3,
+      "offers_checked": 12,
+      "rejected_offers": 12,
       "store_errors": [
         {
           "store_id": "amazon",
-          "error_code": "captcha_or_block",
+          "http_status": 503,
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível"
         }
       ],
@@ -2710,7 +2722,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -2719,9 +2731,9 @@
           "store": "KaBuM",
           "status": "hard_failure",
           "engine_used": "chromium_search",
-          "offers_checked": 3,
+          "offers_checked": 12,
           "accepted_offer_count": 0,
-          "rejected_offer_count": 3,
+          "rejected_offer_count": 12,
           "error_code": "no_matching_offers",
           "error_detail": "Search returned offers, but none matched the required filters",
           "searches": 2
@@ -2760,7 +2772,7 @@
           "position": 1,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:15:48.131Z",
+          "fetched_at": "2026-12-30T19:10:12.383Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -2799,7 +2811,7 @@
           "position": 2,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:15:48.131Z",
+          "fetched_at": "2026-12-30T19:10:12.383Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -2834,11 +2846,11 @@
           },
           "match_score": 0.13,
           "priority_score": 0.5,
-          "rank": 43,
-          "position": 19,
+          "rank": 42,
+          "position": 18,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:15:48.131Z",
+          "fetched_at": "2026-12-30T19:10:12.383Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -2853,12 +2865,12 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "attempts": [
         {
           "engine": "chromium_search",
           "ok": false,
-          "elapsed_ms": 24173,
+          "elapsed_ms": 17474,
           "error": "Search returned offers, but none matched the required filters",
           "error_code": "no_matching_offers",
           "error_detail": "Search returned offers, but none matched the required filters",
@@ -2868,7 +2880,8 @@
           "store_errors": [
             {
               "store_id": "amazon",
-              "error_code": "captcha_or_block",
+              "http_status": 503,
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível"
             }
           ],
@@ -2881,7 +2894,7 @@
               "offers_checked": 0,
               "accepted_offer_count": 0,
               "rejected_offer_count": 0,
-              "error_code": "captcha_or_block",
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível",
               "searches": 0
             },
@@ -2910,7 +2923,8 @@
       "store_errors": [
         {
           "store_id": "amazon",
-          "error_code": "captcha_or_block",
+          "http_status": 503,
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível"
         }
       ],
@@ -2923,7 +2937,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -2948,12 +2962,12 @@
       "characteristics": "683L9AA preto",
       "status": "failed",
       "similar": [],
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "attempts": [
         {
           "engine": "chromium_search",
           "ok": false,
-          "elapsed_ms": 24963,
+          "elapsed_ms": 17735,
           "error": "Search returned offers, but none matched the required filters",
           "error_code": "no_matching_offers",
           "error_detail": "Search returned offers, but none matched the required filters",
@@ -2963,7 +2977,8 @@
           "store_errors": [
             {
               "store_id": "amazon",
-              "error_code": "captcha_or_block",
+              "http_status": 503,
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível"
             }
           ],
@@ -2976,7 +2991,7 @@
               "offers_checked": 0,
               "accepted_offer_count": 0,
               "rejected_offer_count": 0,
-              "error_code": "captcha_or_block",
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível",
               "searches": 0
             },
@@ -3006,7 +3021,8 @@
       "store_errors": [
         {
           "store_id": "amazon",
-          "error_code": "captcha_or_block",
+          "http_status": 503,
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível"
         }
       ],
@@ -3019,7 +3035,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -3045,14 +3061,14 @@
       "characteristics": "",
       "status": "failed",
       "similar": [],
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "attempts": [
         {
           "engine": "chromium_search",
           "ok": false,
           "elapsed_ms": 1,
           "error": "Anúncio indisponível",
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "stores_checked": 1,
           "offers_checked": null,
@@ -3060,7 +3076,8 @@
           "store_errors": [
             {
               "store_id": "amazon",
-              "error_code": "captcha_or_block",
+              "http_status": 503,
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível"
             }
           ],
@@ -3073,7 +3090,7 @@
               "offers_checked": 0,
               "accepted_offer_count": 0,
               "rejected_offer_count": 0,
-              "error_code": "captcha_or_block",
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível",
               "searches": 0
             }
@@ -3082,7 +3099,7 @@
       ],
       "engine": "chromium_search",
       "last_error": "Anúncio indisponível",
-      "error_code": "captcha_or_block",
+      "error_code": "detail_http_503",
       "error_detail": "Anúncio indisponível",
       "stores_checked": 1,
       "offers_checked": null,
@@ -3090,7 +3107,8 @@
       "store_errors": [
         {
           "store_id": "amazon",
-          "error_code": "captcha_or_block",
+          "http_status": 503,
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível"
         }
       ],
@@ -3103,7 +3121,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         }
@@ -3116,14 +3134,14 @@
       "characteristics": "",
       "status": "failed",
       "similar": [],
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "attempts": [
         {
           "engine": "chromium_search",
           "ok": false,
           "elapsed_ms": 0,
           "error": "Anúncio indisponível",
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "stores_checked": 1,
           "offers_checked": null,
@@ -3131,7 +3149,8 @@
           "store_errors": [
             {
               "store_id": "amazon",
-              "error_code": "captcha_or_block",
+              "http_status": 503,
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível"
             }
           ],
@@ -3144,7 +3163,7 @@
               "offers_checked": 0,
               "accepted_offer_count": 0,
               "rejected_offer_count": 0,
-              "error_code": "captcha_or_block",
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível",
               "searches": 0
             }
@@ -3153,7 +3172,7 @@
       ],
       "engine": "chromium_search",
       "last_error": "Anúncio indisponível",
-      "error_code": "captcha_or_block",
+      "error_code": "detail_http_503",
       "error_detail": "Anúncio indisponível",
       "stores_checked": 1,
       "offers_checked": null,
@@ -3161,7 +3180,8 @@
       "store_errors": [
         {
           "store_id": "amazon",
-          "error_code": "captcha_or_block",
+          "http_status": 503,
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível"
         }
       ],
@@ -3174,7 +3194,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         }
@@ -3187,22 +3207,23 @@
       "characteristics": "",
       "status": "failed",
       "similar": [],
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "attempts": [
         {
           "engine": "chromium_search",
           "ok": false,
-          "elapsed_ms": 24918,
+          "elapsed_ms": 17563,
           "error": "Search returned offers, but none matched the required filters",
           "error_code": "no_matching_offers",
           "error_detail": "Search returned offers, but none matched the required filters",
           "stores_checked": 2,
-          "offers_checked": 3,
-          "rejected_offers": 3,
+          "offers_checked": 12,
+          "rejected_offers": 12,
           "store_errors": [
             {
               "store_id": "amazon",
-              "error_code": "captcha_or_block",
+              "http_status": 503,
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível"
             }
           ],
@@ -3215,7 +3236,7 @@
               "offers_checked": 0,
               "accepted_offer_count": 0,
               "rejected_offer_count": 0,
-              "error_code": "captcha_or_block",
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível",
               "searches": 0
             },
@@ -3224,9 +3245,9 @@
               "store": "KaBuM",
               "status": "hard_failure",
               "engine_used": "chromium_search",
-              "offers_checked": 3,
+              "offers_checked": 12,
               "accepted_offer_count": 0,
-              "rejected_offer_count": 3,
+              "rejected_offer_count": 12,
               "error_code": "no_matching_offers",
               "error_detail": "Search returned offers, but none matched the required filters",
               "searches": 2
@@ -3239,12 +3260,13 @@
       "error_code": "no_matching_offers",
       "error_detail": "Search returned offers, but none matched the required filters",
       "stores_checked": 2,
-      "offers_checked": 3,
-      "rejected_offers": 3,
+      "offers_checked": 12,
+      "rejected_offers": 12,
       "store_errors": [
         {
           "store_id": "amazon",
-          "error_code": "captcha_or_block",
+          "http_status": 503,
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível"
         }
       ],
@@ -3257,7 +3279,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -3266,9 +3288,9 @@
           "store": "KaBuM",
           "status": "hard_failure",
           "engine_used": "chromium_search",
-          "offers_checked": 3,
+          "offers_checked": 12,
           "accepted_offer_count": 0,
-          "rejected_offer_count": 3,
+          "rejected_offer_count": 12,
           "error_code": "no_matching_offers",
           "error_detail": "Search returned offers, but none matched the required filters",
           "searches": 2
@@ -3282,14 +3304,14 @@
       "characteristics": "",
       "status": "failed",
       "similar": [],
-      "fetched_at": "2026-12-29T17:16:53.950Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "attempts": [
         {
           "engine": "chromium_search",
           "ok": false,
-          "elapsed_ms": 1,
+          "elapsed_ms": 0,
           "error": "Anúncio indisponível",
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "stores_checked": 1,
           "offers_checked": null,
@@ -3297,7 +3319,8 @@
           "store_errors": [
             {
               "store_id": "amazon",
-              "error_code": "captcha_or_block",
+              "http_status": 503,
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível"
             }
           ],
@@ -3310,7 +3333,7 @@
               "offers_checked": 0,
               "accepted_offer_count": 0,
               "rejected_offer_count": 0,
-              "error_code": "captcha_or_block",
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível",
               "searches": 0
             }
@@ -3319,7 +3342,7 @@
       ],
       "engine": "chromium_search",
       "last_error": "Anúncio indisponível",
-      "error_code": "captcha_or_block",
+      "error_code": "detail_http_503",
       "error_detail": "Anúncio indisponível",
       "stores_checked": 1,
       "offers_checked": null,
@@ -3327,7 +3350,8 @@
       "store_errors": [
         {
           "store_id": "amazon",
-          "error_code": "captcha_or_block",
+          "http_status": 503,
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível"
         }
       ],
@@ -3340,7 +3364,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         }
@@ -3376,11 +3400,11 @@
           },
           "match_score": 0.85,
           "priority_score": 0,
-          "rank": 54,
-          "position": 39,
+          "rank": 53,
+          "position": 38,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:36.356Z",
+          "fetched_at": "2026-12-30T19:10:46.130Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -3413,11 +3437,11 @@
           },
           "match_score": 0.25,
           "priority_score": 0,
-          "rank": 5,
-          "position": 5,
+          "rank": 4,
+          "position": 4,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:31.009Z",
+          "fetched_at": "2026-12-30T19:10:42.180Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -3436,9 +3460,9 @@
           "store": "KaBuM",
           "title": "Pen Drive Sandisk Ultra Go 64GB, USB 3.1, Tipo A P, Tipo C",
           "url": "https://www.kabum.com.br/produto/512755/pen-drive-sandisk-ultra-go-64gb-usb-3-1-tipo-a-p-tipo-c",
-          "price": 154.99,
+          "price": 149.99,
           "currency": "BRL",
-          "unit_price": 154.99,
+          "unit_price": 149.99,
           "unit_basis": "unit",
           "normalized_quantity": 1,
           "attributes": {
@@ -3455,7 +3479,7 @@
           "position": 6,
           "source": "search-next-data",
           "engine_used": "chromium_search",
-          "fetched_at": "2026-12-29T17:16:31.009Z",
+          "fetched_at": "2026-12-30T19:10:42.180Z",
           "classification": "similar",
           "rejected": true,
           "rejected_reasons": [
@@ -3468,12 +3492,12 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-29T17:16:53.951Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "attempts": [
         {
           "engine": "chromium_search",
           "ok": false,
-          "elapsed_ms": 17284,
+          "elapsed_ms": 12228,
           "error": "Search returned offers, but none matched the required filters",
           "error_code": "no_matching_offers",
           "error_detail": "Search returned offers, but none matched the required filters",
@@ -3483,7 +3507,8 @@
           "store_errors": [
             {
               "store_id": "amazon",
-              "error_code": "captcha_or_block",
+              "http_status": 503,
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível"
             }
           ],
@@ -3496,7 +3521,7 @@
               "offers_checked": 0,
               "accepted_offer_count": 0,
               "rejected_offer_count": 0,
-              "error_code": "captcha_or_block",
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível",
               "searches": 0
             },
@@ -3525,7 +3550,8 @@
       "store_errors": [
         {
           "store_id": "amazon",
-          "error_code": "captcha_or_block",
+          "http_status": 503,
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível"
         }
       ],
@@ -3538,7 +3564,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -3563,12 +3589,12 @@
       "characteristics": "mecanico switch red ABNT2 branco",
       "status": "failed",
       "similar": [],
-      "fetched_at": "2026-12-29T17:16:53.951Z",
+      "fetched_at": "2026-12-30T19:10:58.890Z",
       "attempts": [
         {
           "engine": "chromium_search",
           "ok": false,
-          "elapsed_ms": 22909,
+          "elapsed_ms": 16688,
           "error": "Search returned offers, but none matched the required filters",
           "error_code": "no_matching_offers",
           "error_detail": "Search returned offers, but none matched the required filters",
@@ -3578,7 +3604,8 @@
           "store_errors": [
             {
               "store_id": "amazon",
-              "error_code": "captcha_or_block",
+              "http_status": 503,
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível"
             }
           ],
@@ -3591,7 +3618,7 @@
               "offers_checked": 0,
               "accepted_offer_count": 0,
               "rejected_offer_count": 0,
-              "error_code": "captcha_or_block",
+              "error_code": "detail_http_503",
               "error_detail": "Anúncio indisponível",
               "searches": 0
             },
@@ -3620,7 +3647,8 @@
       "store_errors": [
         {
           "store_id": "amazon",
-          "error_code": "captcha_or_block",
+          "http_status": 503,
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível"
         }
       ],
@@ -3633,7 +3661,7 @@
           "offers_checked": 0,
           "accepted_offer_count": 0,
           "rejected_offer_count": 0,
-          "error_code": "captcha_or_block",
+          "error_code": "detail_http_503",
           "error_detail": "Anúncio indisponível",
           "searches": 0
         },
@@ -3654,13 +3682,13 @@
   ],
   "offers": [
     {
-      "offer_id": "amazon:25b4b9cf67",
+      "offer_id": "amazon:e1b6318c01",
       "intent_id": "echo-pop-5f33e662",
       "product_id": "echo-pop-5f33e662",
       "store_id": "amazon",
       "store": "Amazon",
       "title": "Echo Pop (Geração mais recente) | Smart speaker compacto com som envolvente e Alexa | Cor Branca, com Acesso Antecipado à Alexa+",
-      "url": "https://www.amazon.com.br/Echo-Pop-Cor-Branca/dp/B09ZXN77L2/ref=sr_1_1?dib=eyJ2IjoiMSJ9.2p9Vy9il5L4QIUHCy7vNt3_GaUxg-d5BbEBB7PiQZLb_qHpFDoOoe6qTneEE_cF7MlCYjAx9iIfkj1596j_ZMkVfpbhHplDnmeIBt_DZg1-CTkAW_RskOdOlY4wmo5F3WOgV8KX_02DZWBGDwlxp3UCE7AflJnCJpB7o4Nr6pincORYfxV89b_Mi6AipV1MWVhXbQ0rRsJ9owZobF2wS26AgiyLDQC8bn7uykJoJkvLre4gpdu6294ykZFPnS5wJ2Pas1nAsTelhfHv1UFKWECA9I86Sahk6IT3aduSuF-0.a4Zg-_5AVIFfz5FuEXbHDCyg6r_skGFQxwvKJKx_rOI&dib_tag=se&keywords=Echo+Pop+alto-falante+inteligente+com+Alexa&qid=1798564493&sr=8-1&ufe=app_do%3Aamzn1.fos.5e49d35c-ea42-48bc-ada8-50731a0357a6",
+      "url": "https://www.amazon.com.br/Echo-Pop-Cor-Branca/dp/B09ZXN77L2/ref=sr_1_1?dib=eyJ2IjoiMSJ9.2p9Vy9il5L4QIUHCy7vNt3_GaUxg-d5BbEBB7PiQZLYBSJHnX_IkljOgImLZk8xEMJQeaqLcK_lUwyNigVtnHfNZbsJJ59spH3wKEfW7QYKKc3HaJ-uev4vHAow2sv1ksQO3YP1C13FoMDhxUaUty2sNPUa8aYg8VtwEu4FxpHTKO-b9nlB3051A_dchPfIMVhXbQ0rRsJ9owZobF2wS26AgiyLDQC8bn7uykJoJkvJPu73pVTG4xhoN4cbgc74qvYd5sONoDVr9hZupp8MWh35uZF2QSj1snEojerZ-ZxM.4IOdVzB5eYYM4PCzzGjZ-T_y7rQPQSd1t2P911EdH2I&dib_tag=se&keywords=Echo+Pop+alto-falante+inteligente+com+Alexa&qid=1798657771&sr=8-1&ufe=app_do%3Aamzn1.fos.5e49d35c-ea42-48bc-ada8-50731a0357a6",
       "price": 399,
       "currency": "BRL",
       "unit_price": null,
@@ -3676,34 +3704,35 @@
       "position": 1,
       "source": "search-card",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:52.971Z",
+      "fetched_at": "2026-12-30T19:09:31.191Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
     },
     {
-      "offer_id": "amazon:52cb73a2ed",
+      "offer_id": "amazon:dd13343ac1",
       "intent_id": "echo-pop-5f33e662",
       "product_id": "echo-pop-5f33e662",
       "store_id": "amazon",
       "store": "Amazon",
-      "title": "Sculpy Suporte de Tomada Parede para Alexa Echo Pop Amazon Caixa de Som",
-      "url": "https://www.amazon.com.br/Suporte-Tomada-Alexa-Amazon-Parede/dp/B0CVYQ1V2L/ref=sr_1_12?dib=eyJ2IjoiMSJ9.2p9Vy9il5L4QIUHCy7vNt3_GaUxg-d5BbEBB7PiQZLb_qHpFDoOoe6qTneEE_cF7MlCYjAx9iIfkj1596j_ZMkVfpbhHplDnmeIBt_DZg1-CTkAW_RskOdOlY4wmo5F3WOgV8KX_02DZWBGDwlxp3UCE7AflJnCJpB7o4Nr6pincORYfxV89b_Mi6AipV1MWVhXbQ0rRsJ9owZobF2wS26AgiyLDQC8bn7uykJoJkvLre4gpdu6294ykZFPnS5wJ2Pas1nAsTelhfHv1UFKWECA9I86Sahk6IT3aduSuF-0.a4Zg-_5AVIFfz5FuEXbHDCyg6r_skGFQxwvKJKx_rOI&dib_tag=se&keywords=Echo+Pop+alto-falante+inteligente+com+Alexa&qid=1798564493&sr=8-12",
-      "price": 34.94,
+      "title": "Suporte de Embutir no Teto para Alexa Echo Pop (Branco)",
+      "url": "https://www.amazon.com.br/Suporte-Embutir-Teto-Alexa-Branco/dp/B0H12H136R/ref=sr_1_11?dib=eyJ2IjoiMSJ9.2p9Vy9il5L4QIUHCy7vNt3_GaUxg-d5BbEBB7PiQZLYBSJHnX_IkljOgImLZk8xEMJQeaqLcK_lUwyNigVtnHfNZbsJJ59spH3wKEfW7QYKKc3HaJ-uev4vHAow2sv1ksQO3YP1C13FoMDhxUaUty2sNPUa8aYg8VtwEu4FxpHTKO-b9nlB3051A_dchPfIMVhXbQ0rRsJ9owZobF2wS26AgiyLDQC8bn7uykJoJkvJPu73pVTG4xhoN4cbgc74qvYd5sONoDVr9hZupp8MWh35uZF2QSj1snEojerZ-ZxM.4IOdVzB5eYYM4PCzzGjZ-T_y7rQPQSd1t2P911EdH2I&dib_tag=se&keywords=Echo+Pop+alto-falante+inteligente+com+Alexa&qid=1798657771&sr=8-11",
+      "price": 35.9,
       "currency": "BRL",
       "unit_price": null,
       "unit_basis": null,
       "normalized_quantity": null,
       "attributes": {
+        "color": "branco",
         "is_accessory": true
       },
       "match_score": 0.88,
       "priority_score": 1,
-      "rank": 12,
-      "position": 12,
+      "rank": 11,
+      "position": 11,
       "source": "search-card",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:52.971Z",
+      "fetched_at": "2026-12-30T19:09:31.191Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -3713,44 +3742,13 @@
       ]
     },
     {
-      "offer_id": "amazon:2930da3af0",
-      "intent_id": "echo-pop-5f33e662",
-      "product_id": "echo-pop-5f33e662",
-      "store_id": "amazon",
-      "store": "Amazon",
-      "title": "Sculpy Suporte de Tomada para Alexa Echo Pop Caixa de Som Amazon Parede",
-      "url": "https://www.amazon.com.br/Suporte-Tomada-Alexa-Amazon-Parede/dp/B0CVYK69G5/ref=sr_1_17?dib=eyJ2IjoiMSJ9.2p9Vy9il5L4QIUHCy7vNt3_GaUxg-d5BbEBB7PiQZLb_qHpFDoOoe6qTneEE_cF7MlCYjAx9iIfkj1596j_ZMkVfpbhHplDnmeIBt_DZg1-CTkAW_RskOdOlY4wmo5F3WOgV8KX_02DZWBGDwlxp3UCE7AflJnCJpB7o4Nr6pincORYfxV89b_Mi6AipV1MWVhXbQ0rRsJ9owZobF2wS26AgiyLDQC8bn7uykJoJkvLre4gpdu6294ykZFPnS5wJ2Pas1nAsTelhfHv1UFKWECA9I86Sahk6IT3aduSuF-0.a4Zg-_5AVIFfz5FuEXbHDCyg6r_skGFQxwvKJKx_rOI&dib_tag=se&keywords=Echo+Pop+alto-falante+inteligente+com+Alexa&qid=1798564493&sr=8-17",
-      "price": 36.02,
-      "currency": "BRL",
-      "unit_price": null,
-      "unit_basis": null,
-      "normalized_quantity": null,
-      "attributes": {
-        "is_accessory": true
-      },
-      "match_score": 0.88,
-      "priority_score": 1,
-      "rank": 17,
-      "position": 17,
-      "source": "search-card",
-      "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:52.971Z",
-      "classification": "rejected",
-      "rejected": true,
-      "rejected_reasons": [
-        "missing_required_attributes:is_accessory",
-        "excluded_term",
-        "product_type_mismatch:accessory"
-      ]
-    },
-    {
-      "offer_id": "amazon:47135391ce",
+      "offer_id": "amazon:381c9b5200",
       "intent_id": "echo-pop-5f33e662",
       "product_id": "echo-pop-5f33e662",
       "store_id": "amazon",
       "store": "Amazon",
       "title": "ARTBOX3D Suporte de Teto Embutido Compatível com Alexa Echo Pop, Tipo Spot com Molas, Furo 13 cm, Forro de Gesso e Drywall, Branco",
-      "url": "https://www.amazon.com.br/Suporte-Embutir-Teto-Compat%C3%ADvel-Alexa/dp/B0C83L6TSH/ref=sr_1_20?dib=eyJ2IjoiMSJ9.2p9Vy9il5L4QIUHCy7vNt3_GaUxg-d5BbEBB7PiQZLb_qHpFDoOoe6qTneEE_cF7MlCYjAx9iIfkj1596j_ZMkVfpbhHplDnmeIBt_DZg1-CTkAW_RskOdOlY4wmo5F3WOgV8KX_02DZWBGDwlxp3UCE7AflJnCJpB7o4Nr6pincORYfxV89b_Mi6AipV1MWVhXbQ0rRsJ9owZobF2wS26AgiyLDQC8bn7uykJoJkvLre4gpdu6294ykZFPnS5wJ2Pas1nAsTelhfHv1UFKWECA9I86Sahk6IT3aduSuF-0.a4Zg-_5AVIFfz5FuEXbHDCyg6r_skGFQxwvKJKx_rOI&dib_tag=se&keywords=Echo+Pop+alto-falante+inteligente+com+Alexa&qid=1798564493&sr=8-20",
+      "url": "https://www.amazon.com.br/Suporte-Embutir-Teto-Compat%C3%ADvel-Alexa/dp/B0C83L6TSH/ref=sr_1_19?dib=eyJ2IjoiMSJ9.2p9Vy9il5L4QIUHCy7vNt3_GaUxg-d5BbEBB7PiQZLYBSJHnX_IkljOgImLZk8xEMJQeaqLcK_lUwyNigVtnHfNZbsJJ59spH3wKEfW7QYKKc3HaJ-uev4vHAow2sv1ksQO3YP1C13FoMDhxUaUty2sNPUa8aYg8VtwEu4FxpHTKO-b9nlB3051A_dchPfIMVhXbQ0rRsJ9owZobF2wS26AgiyLDQC8bn7uykJoJkvJPu73pVTG4xhoN4cbgc74qvYd5sONoDVr9hZupp8MWh35uZF2QSj1snEojerZ-ZxM.4IOdVzB5eYYM4PCzzGjZ-T_y7rQPQSd1t2P911EdH2I&dib_tag=se&keywords=Echo+Pop+alto-falante+inteligente+com+Alexa&qid=1798657771&sr=8-19",
       "price": 25.78,
       "currency": "BRL",
       "unit_price": null,
@@ -3762,11 +3760,11 @@
       },
       "match_score": 0.88,
       "priority_score": 1,
-      "rank": 20,
-      "position": 20,
+      "rank": 19,
+      "position": 19,
       "source": "search-card",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:52.971Z",
+      "fetched_at": "2026-12-30T19:09:31.191Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -3776,13 +3774,13 @@
       ]
     },
     {
-      "offer_id": "amazon:7d353e6f2b",
+      "offer_id": "amazon:e7126fc702",
       "intent_id": "echo-pop-5f33e662",
       "product_id": "echo-pop-5f33e662",
       "store_id": "amazon",
       "store": "Amazon",
       "title": "Suporte de Parede para Echo Pop, Encaixe Sob Medida, Melhor Projeção de Som, Organizador para Alexa",
-      "url": "https://www.amazon.com.br/Suporte-Parede-Encaixe-Proje%C3%A7%C3%A3o-Organizador/dp/B0GJG8GSNZ/ref=sr_1_32?dib=eyJ2IjoiMSJ9.2p9Vy9il5L4QIUHCy7vNt3_GaUxg-d5BbEBB7PiQZLb_qHpFDoOoe6qTneEE_cF7MlCYjAx9iIfkj1596j_ZMkVfpbhHplDnmeIBt_DZg1-CTkAW_RskOdOlY4wmo5F3WOgV8KX_02DZWBGDwlxp3UCE7AflJnCJpB7o4Nr6pincORYfxV89b_Mi6AipV1MWVhXbQ0rRsJ9owZobF2wS26AgiyLDQC8bn7uykJoJkvLre4gpdu6294ykZFPnS5wJ2Pas1nAsTelhfHv1UFKWECA9I86Sahk6IT3aduSuF-0.a4Zg-_5AVIFfz5FuEXbHDCyg6r_skGFQxwvKJKx_rOI&dib_tag=se&keywords=Echo+Pop+alto-falante+inteligente+com+Alexa&qid=1798564493&sr=8-32",
+      "url": "https://www.amazon.com.br/Suporte-Parede-Encaixe-Proje%C3%A7%C3%A3o-Organizador/dp/B0GJG8GSNZ/ref=sr_1_28?dib=eyJ2IjoiMSJ9.2p9Vy9il5L4QIUHCy7vNt3_GaUxg-d5BbEBB7PiQZLYBSJHnX_IkljOgImLZk8xEMJQeaqLcK_lUwyNigVtnHfNZbsJJ59spH3wKEfW7QYKKc3HaJ-uev4vHAow2sv1ksQO3YP1C13FoMDhxUaUty2sNPUa8aYg8VtwEu4FxpHTKO-b9nlB3051A_dchPfIMVhXbQ0rRsJ9owZobF2wS26AgiyLDQC8bn7uykJoJkvJPu73pVTG4xhoN4cbgc74qvYd5sONoDVr9hZupp8MWh35uZF2QSj1snEojerZ-ZxM.4IOdVzB5eYYM4PCzzGjZ-T_y7rQPQSd1t2P911EdH2I&dib_tag=se&keywords=Echo+Pop+alto-falante+inteligente+com+Alexa&qid=1798657771&sr=8-28",
       "price": 19.9,
       "currency": "BRL",
       "unit_price": null,
@@ -3793,11 +3791,43 @@
       },
       "match_score": 0.88,
       "priority_score": 1,
+      "rank": 28,
+      "position": 28,
+      "source": "search-card",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:09:31.191Z",
+      "classification": "rejected",
+      "rejected": true,
+      "rejected_reasons": [
+        "missing_required_attributes:is_accessory",
+        "excluded_term",
+        "product_type_mismatch:accessory"
+      ]
+    },
+    {
+      "offer_id": "amazon:4066f98817",
+      "intent_id": "echo-pop-5f33e662",
+      "product_id": "echo-pop-5f33e662",
+      "store_id": "amazon",
+      "store": "Amazon",
+      "title": "Splin Suporte All In One Tomada Para Smart Speaker Alexa Echo Pop - Amazon - Modelo Compacto (branco)",
+      "url": "https://www.amazon.com.br/Suporte-Splin-Tomada-Smart-Speaker/dp/B0C9G35R31/ref=sr_1_32?dib=eyJ2IjoiMSJ9.2p9Vy9il5L4QIUHCy7vNt3_GaUxg-d5BbEBB7PiQZLYBSJHnX_IkljOgImLZk8xEMJQeaqLcK_lUwyNigVtnHfNZbsJJ59spH3wKEfW7QYKKc3HaJ-uev4vHAow2sv1ksQO3YP1C13FoMDhxUaUty2sNPUa8aYg8VtwEu4FxpHTKO-b9nlB3051A_dchPfIMVhXbQ0rRsJ9owZobF2wS26AgiyLDQC8bn7uykJoJkvJPu73pVTG4xhoN4cbgc74qvYd5sONoDVr9hZupp8MWh35uZF2QSj1snEojerZ-ZxM.4IOdVzB5eYYM4PCzzGjZ-T_y7rQPQSd1t2P911EdH2I&dib_tag=se&keywords=Echo+Pop+alto-falante+inteligente+com+Alexa&qid=1798657771&sr=8-32",
+      "price": 39.9,
+      "currency": "BRL",
+      "unit_price": null,
+      "unit_basis": null,
+      "normalized_quantity": null,
+      "attributes": {
+        "color": "branco",
+        "is_accessory": true
+      },
+      "match_score": 0.88,
+      "priority_score": 1,
       "rank": 32,
       "position": 32,
       "source": "search-card",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:52.971Z",
+      "fetched_at": "2026-12-30T19:09:31.191Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -3829,7 +3859,7 @@
       "position": 1,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:58.810Z",
+      "fetched_at": "2026-12-30T19:09:35.648Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -3857,7 +3887,7 @@
       "position": 2,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:58.810Z",
+      "fetched_at": "2026-12-30T19:09:35.648Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -3884,7 +3914,7 @@
       "position": 5,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:58.810Z",
+      "fetched_at": "2026-12-30T19:09:35.648Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -3912,7 +3942,7 @@
       "position": 6,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:58.810Z",
+      "fetched_at": "2026-12-30T19:09:35.648Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -3940,19 +3970,19 @@
       "position": 14,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:58.810Z",
+      "fetched_at": "2026-12-30T19:09:35.648Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
     },
     {
-      "offer_id": "amazon:d0e3eb5a25",
+      "offer_id": "amazon:f3009cee9a",
       "intent_id": "exemplo-fralda-tamanho-g",
       "product_id": "exemplo-fralda-tamanho-g",
       "store_id": "amazon",
       "store": "Amazon",
       "title": "Fralda Turma da Mônica Baby Mega G 44 Unidades",
-      "url": "https://www.amazon.com.br/Fralda-Turma-Baby-Unidades-M%C3%B4nica/dp/B099KWB62Y/ref=sr_1_6?dib=eyJ2IjoiMSJ9.XHJnZOXyC1_N7C31Eiq3Ubmz6Tg5mjgpK-eiuC9LG7WlbfncEOkLqaJZBbABV9ozCftDmbzKlM2UAv-WPvFQyrfBf-h7_A_Q1RipKjFgAkDSqDrIRYtF42c9U0KbuXu2uItnrse1vddiTSyEGD5vVN3Nripo4V6geUrhfsTNbZX8QRkiHUbDY2pccxVBulnlmaqLhrpLOGxRf6ZIpTsCE-tlH-7nu9PjM7ugplJztf3tkvg3BkstvTepXNYdSfZnblgr6l43TP7iqQHWc34Kd12P0Eqsvdli1CFLd_g0mL0.VvA5PNM-3sszwbTms7w7UZhEPWf08eevGc94uSJssys&dib_tag=se&keywords=Fralda+tamanho+G&qid=1798564495&sr=8-6",
+      "url": "https://www.amazon.com.br/Fralda-Turma-Baby-Unidades-M%C3%B4nica/dp/B099KWB62Y/ref=sr_1_1?dib=eyJ2IjoiMSJ9.M6h5ImVCAag_iZsXRcHDX-_T0Zk0qp2IYVLADaRPxOaiXtHZ162MAuzDIdqKmmYBvLCYPEnfo3McrisnE4Djumxi_PRY90l-3I-e6CPn4xzkAIGue7StSSF3VvRmOfxH5DOQGiaaU-CjZ5aIHCWShSQhPo6pU6HZwpnsoWuz-6YthfXTjM26XLIQ_pmkPQMmmIPM1-YWidP0axnVn0wvHlzs2cc4VgCXD6o838MiT5FC4zj7wNjuvToh7GQLdc1_IZ3Sc_g4WJrAd-gxtrOlefx73seQ3d_IvTrM2C40wOM.SSoVj27Jr-y25G1kRkwHHaz7ARPIA6GZbDAERZKaEic&dib_tag=se&keywords=Fralda+tamanho+G&qid=1798657773&sr=8-1",
       "price": 37.69,
       "currency": "BRL",
       "unit_price": 0.86,
@@ -3966,23 +3996,23 @@
       },
       "match_score": 0.88,
       "priority_score": 0,
-      "rank": 6,
-      "position": 6,
+      "rank": 1,
+      "position": 1,
       "source": "search-card",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:55.257Z",
+      "fetched_at": "2026-12-30T19:09:33.443Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
     },
     {
-      "offer_id": "amazon:718df245a1",
+      "offer_id": "amazon:dbd4faf3e8",
       "intent_id": "exemplo-fralda-tamanho-g",
       "product_id": "exemplo-fralda-tamanho-g",
       "store_id": "amazon",
       "store": "Amazon",
       "title": "Personal Fralda Baby Protect&Sec G, Leve 60 Pague 57 Unidades",
-      "url": "https://www.amazon.com.br/Fralda-Personal-Protect-4x60pads-Unidades/dp/B0BCHWGG5P/ref=sr_1_8?dib=eyJ2IjoiMSJ9.XHJnZOXyC1_N7C31Eiq3Ubmz6Tg5mjgpK-eiuC9LG7WlbfncEOkLqaJZBbABV9ozCftDmbzKlM2UAv-WPvFQyrfBf-h7_A_Q1RipKjFgAkDSqDrIRYtF42c9U0KbuXu2uItnrse1vddiTSyEGD5vVN3Nripo4V6geUrhfsTNbZX8QRkiHUbDY2pccxVBulnlmaqLhrpLOGxRf6ZIpTsCE-tlH-7nu9PjM7ugplJztf3tkvg3BkstvTepXNYdSfZnblgr6l43TP7iqQHWc34Kd12P0Eqsvdli1CFLd_g0mL0.VvA5PNM-3sszwbTms7w7UZhEPWf08eevGc94uSJssys&dib_tag=se&keywords=Fralda+tamanho+G&qid=1798564495&sr=8-8",
+      "url": "https://www.amazon.com.br/Fralda-Personal-Protect-4x60pads-Unidades/dp/B0BCHWGG5P/ref=sr_1_3?dib=eyJ2IjoiMSJ9.M6h5ImVCAag_iZsXRcHDX-_T0Zk0qp2IYVLADaRPxOaiXtHZ162MAuzDIdqKmmYBvLCYPEnfo3McrisnE4Djumxi_PRY90l-3I-e6CPn4xzkAIGue7StSSF3VvRmOfxH5DOQGiaaU-CjZ5aIHCWShSQhPo6pU6HZwpnsoWuz-6YthfXTjM26XLIQ_pmkPQMmmIPM1-YWidP0axnVn0wvHlzs2cc4VgCXD6o838MiT5FC4zj7wNjuvToh7GQLdc1_IZ3Sc_g4WJrAd-gxtrOlefx73seQ3d_IvTrM2C40wOM.SSoVj27Jr-y25G1kRkwHHaz7ARPIA6GZbDAERZKaEic&dib_tag=se&keywords=Fralda+tamanho+G&qid=1798657773&sr=8-3",
       "price": 52.99,
       "currency": "BRL",
       "unit_price": 0.93,
@@ -3996,23 +4026,23 @@
       },
       "match_score": 0.88,
       "priority_score": 0,
-      "rank": 8,
-      "position": 8,
+      "rank": 3,
+      "position": 3,
       "source": "search-card",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:55.257Z",
+      "fetched_at": "2026-12-30T19:09:33.443Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
     },
     {
-      "offer_id": "amazon:fa0e2f5eef",
+      "offer_id": "amazon:40112ad152",
       "intent_id": "exemplo-fralda-tamanho-g",
       "product_id": "exemplo-fralda-tamanho-g",
       "store_id": "amazon",
       "store": "Amazon",
       "title": "Fralda Turma da Mônica Baby Jumbo G 24 Unidades",
-      "url": "https://www.amazon.com.br/Fralda-Turma-Baby-Unidades-M%C3%B4nica/dp/B099KPR2N3/ref=sr_1_9?dib=eyJ2IjoiMSJ9.XHJnZOXyC1_N7C31Eiq3Ubmz6Tg5mjgpK-eiuC9LG7WlbfncEOkLqaJZBbABV9ozCftDmbzKlM2UAv-WPvFQyrfBf-h7_A_Q1RipKjFgAkDSqDrIRYtF42c9U0KbuXu2uItnrse1vddiTSyEGD5vVN3Nripo4V6geUrhfsTNbZX8QRkiHUbDY2pccxVBulnlmaqLhrpLOGxRf6ZIpTsCE-tlH-7nu9PjM7ugplJztf3tkvg3BkstvTepXNYdSfZnblgr6l43TP7iqQHWc34Kd12P0Eqsvdli1CFLd_g0mL0.VvA5PNM-3sszwbTms7w7UZhEPWf08eevGc94uSJssys&dib_tag=se&keywords=Fralda+tamanho+G&qid=1798564495&sr=8-9",
+      "url": "https://www.amazon.com.br/Fralda-Turma-Baby-Unidades-M%C3%B4nica/dp/B099KPR2N3/ref=sr_1_4?dib=eyJ2IjoiMSJ9.M6h5ImVCAag_iZsXRcHDX-_T0Zk0qp2IYVLADaRPxOaiXtHZ162MAuzDIdqKmmYBvLCYPEnfo3McrisnE4Djumxi_PRY90l-3I-e6CPn4xzkAIGue7StSSF3VvRmOfxH5DOQGiaaU-CjZ5aIHCWShSQhPo6pU6HZwpnsoWuz-6YthfXTjM26XLIQ_pmkPQMmmIPM1-YWidP0axnVn0wvHlzs2cc4VgCXD6o838MiT5FC4zj7wNjuvToh7GQLdc1_IZ3Sc_g4WJrAd-gxtrOlefx73seQ3d_IvTrM2C40wOM.SSoVj27Jr-y25G1kRkwHHaz7ARPIA6GZbDAERZKaEic&dib_tag=se&keywords=Fralda+tamanho+G&qid=1798657773&sr=8-4",
       "price": 21.99,
       "currency": "BRL",
       "unit_price": 0.92,
@@ -4026,23 +4056,23 @@
       },
       "match_score": 0.88,
       "priority_score": 0,
-      "rank": 9,
-      "position": 9,
+      "rank": 4,
+      "position": 4,
       "source": "search-card",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:55.257Z",
+      "fetched_at": "2026-12-30T19:09:33.443Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
     },
     {
-      "offer_id": "amazon:7291891199",
+      "offer_id": "amazon:32091a945e",
       "intent_id": "exemplo-fralda-tamanho-g",
       "product_id": "exemplo-fralda-tamanho-g",
       "store_id": "amazon",
       "store": "Amazon",
       "title": "Fralda Infantil Personal Baby Protect e Sec G Mega 9x34pads Leve 34 pague 32 Unidades",
-      "url": "https://www.amazon.com.br/Infantil-Personal-Protect-9x34pads-Unidades/dp/B0BDSYNJS4/ref=sr_1_14?dib=eyJ2IjoiMSJ9.XHJnZOXyC1_N7C31Eiq3Ubmz6Tg5mjgpK-eiuC9LG7WlbfncEOkLqaJZBbABV9ozCftDmbzKlM2UAv-WPvFQyrfBf-h7_A_Q1RipKjFgAkDSqDrIRYtF42c9U0KbuXu2uItnrse1vddiTSyEGD5vVN3Nripo4V6geUrhfsTNbZX8QRkiHUbDY2pccxVBulnlmaqLhrpLOGxRf6ZIpTsCE-tlH-7nu9PjM7ugplJztf3tkvg3BkstvTepXNYdSfZnblgr6l43TP7iqQHWc34Kd12P0Eqsvdli1CFLd_g0mL0.VvA5PNM-3sszwbTms7w7UZhEPWf08eevGc94uSJssys&dib_tag=se&keywords=Fralda+tamanho+G&qid=1798564495&sr=8-14",
+      "url": "https://www.amazon.com.br/Infantil-Personal-Protect-9x34pads-Unidades/dp/B0BDSYNJS4/ref=sr_1_9?dib=eyJ2IjoiMSJ9.M6h5ImVCAag_iZsXRcHDX-_T0Zk0qp2IYVLADaRPxOaiXtHZ162MAuzDIdqKmmYBvLCYPEnfo3McrisnE4Djumxi_PRY90l-3I-e6CPn4xzkAIGue7StSSF3VvRmOfxH5DOQGiaaU-CjZ5aIHCWShSQhPo6pU6HZwpnsoWuz-6YthfXTjM26XLIQ_pmkPQMmmIPM1-YWidP0axnVn0wvHlzs2cc4VgCXD6o838MiT5FC4zj7wNjuvToh7GQLdc1_IZ3Sc_g4WJrAd-gxtrOlefx73seQ3d_IvTrM2C40wOM.SSoVj27Jr-y25G1kRkwHHaz7ARPIA6GZbDAERZKaEic&dib_tag=se&keywords=Fralda+tamanho+G&qid=1798657773&sr=8-9",
       "price": 29.02,
       "currency": "BRL",
       "unit_price": 0.91,
@@ -4056,23 +4086,23 @@
       },
       "match_score": 0.88,
       "priority_score": 0,
-      "rank": 14,
-      "position": 14,
+      "rank": 9,
+      "position": 9,
       "source": "search-card",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:55.257Z",
+      "fetched_at": "2026-12-30T19:09:33.443Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
     },
     {
-      "offer_id": "amazon:f78994364f",
+      "offer_id": "amazon:ab28d81d20",
       "intent_id": "exemplo-fralda-tamanho-g",
       "product_id": "exemplo-fralda-tamanho-g",
       "store_id": "amazon",
       "store": "Amazon",
       "title": "Fralda Turma da Monica Baby Giga G 68 Unidades",
-      "url": "https://www.amazon.com.br/Fralda-Turma-Monica-Baby-Unidades/dp/B0GT28PSSN/ref=sr_1_25?dib=eyJ2IjoiMSJ9.XHJnZOXyC1_N7C31Eiq3Ubmz6Tg5mjgpK-eiuC9LG7WlbfncEOkLqaJZBbABV9ozCftDmbzKlM2UAv-WPvFQyrfBf-h7_A_Q1RipKjFgAkDSqDrIRYtF42c9U0KbuXu2uItnrse1vddiTSyEGD5vVN3Nripo4V6geUrhfsTNbZX8QRkiHUbDY2pccxVBulnlmaqLhrpLOGxRf6ZIpTsCE-tlH-7nu9PjM7ugplJztf3tkvg3BkstvTepXNYdSfZnblgr6l43TP7iqQHWc34Kd12P0Eqsvdli1CFLd_g0mL0.VvA5PNM-3sszwbTms7w7UZhEPWf08eevGc94uSJssys&dib_tag=se&keywords=Fralda+tamanho+G&qid=1798564495&sr=8-25&ufe=app_do%3Aamzn1.fos.6d798eae-cadf-45de-946a-f477d47705b9",
+      "url": "https://www.amazon.com.br/Fralda-Turma-Monica-Baby-Unidades/dp/B0GT28PSSN/ref=sr_1_13?dib=eyJ2IjoiMSJ9.M6h5ImVCAag_iZsXRcHDX-_T0Zk0qp2IYVLADaRPxOaiXtHZ162MAuzDIdqKmmYBvLCYPEnfo3McrisnE4Djumxi_PRY90l-3I-e6CPn4xzkAIGue7StSSF3VvRmOfxH5DOQGiaaU-CjZ5aIHCWShSQhPo6pU6HZwpnsoWuz-6YthfXTjM26XLIQ_pmkPQMmmIPM1-YWidP0axnVn0wvHlzs2cc4VgCXD6o838MiT5FC4zj7wNjuvToh7GQLdc1_IZ3Sc_g4WJrAd-gxtrOlefx73seQ3d_IvTrM2C40wOM.SSoVj27Jr-y25G1kRkwHHaz7ARPIA6GZbDAERZKaEic&dib_tag=se&keywords=Fralda+tamanho+G&qid=1798657773&sr=8-13&ufe=app_do%3Aamzn1.fos.6d798eae-cadf-45de-946a-f477d47705b9",
       "price": 53.19,
       "currency": "BRL",
       "unit_price": 0.78,
@@ -4086,11 +4116,11 @@
       },
       "match_score": 0.88,
       "priority_score": 0,
-      "rank": 25,
-      "position": 25,
+      "rank": 13,
+      "position": 13,
       "source": "search-card",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:55.257Z",
+      "fetched_at": "2026-12-30T19:09:33.443Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -4118,7 +4148,7 @@
       "position": 5,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:03.561Z",
+      "fetched_at": "2026-12-30T19:09:38.536Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -4150,40 +4180,7 @@
       "position": 7,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:03.561Z",
-      "classification": "rejected",
-      "rejected": true,
-      "rejected_reasons": [
-        "wrong_type",
-        "missing_required_terms",
-        "missing_required_attributes:size",
-        "low_match_score"
-      ]
-    },
-    {
-      "offer_id": "kabum:f5088254c5",
-      "intent_id": "exemplo-fralda-tamanho-g",
-      "product_id": "exemplo-fralda-tamanho-g",
-      "store_id": "kabum",
-      "store": "KaBuM",
-      "title": "Apple Watch SE 3 GPS + Cellular, Caixa Estelar de Alumínio de 44 mm, Pulseira Esportiva Estelar, Tamanho M/G - MEPF4AM/A",
-      "url": "https://www.kabum.com.br/produto/926052/apple-watch-se-3-gps-cellular-caixa-estelar-de-aluminio-de-44-mm-pulseira-esportiva-estelar-tamanho-m-g-mepf4am-a",
-      "price": 4299,
-      "currency": "BRL",
-      "unit_price": null,
-      "unit_basis": "unit",
-      "normalized_quantity": null,
-      "attributes": {
-        "is_accessory": false,
-        "size": "M"
-      },
-      "match_score": 0.13,
-      "priority_score": 0,
-      "rank": 52,
-      "position": 12,
-      "source": "search-next-data",
-      "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:03.561Z",
+      "fetched_at": "2026-12-30T19:09:38.536Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -4212,11 +4209,44 @@
       },
       "match_score": 0.13,
       "priority_score": 0,
+      "rank": 49,
+      "position": 9,
+      "source": "search-next-data",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:09:38.536Z",
+      "classification": "rejected",
+      "rejected": true,
+      "rejected_reasons": [
+        "wrong_type",
+        "missing_required_terms",
+        "missing_required_attributes:size",
+        "low_match_score"
+      ]
+    },
+    {
+      "offer_id": "kabum:f5088254c5",
+      "intent_id": "exemplo-fralda-tamanho-g",
+      "product_id": "exemplo-fralda-tamanho-g",
+      "store_id": "kabum",
+      "store": "KaBuM",
+      "title": "Apple Watch SE 3 GPS + Cellular, Caixa Estelar de Alumínio de 44 mm, Pulseira Esportiva Estelar, Tamanho M/G - MEPF4AM/A",
+      "url": "https://www.kabum.com.br/produto/926052/apple-watch-se-3-gps-cellular-caixa-estelar-de-aluminio-de-44-mm-pulseira-esportiva-estelar-tamanho-m-g-mepf4am-a",
+      "price": 4299,
+      "currency": "BRL",
+      "unit_price": null,
+      "unit_basis": "unit",
+      "normalized_quantity": null,
+      "attributes": {
+        "is_accessory": false,
+        "size": "M"
+      },
+      "match_score": 0.13,
+      "priority_score": 0,
       "rank": 54,
       "position": 14,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:03.561Z",
+      "fetched_at": "2026-12-30T19:09:38.536Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -4248,7 +4278,7 @@
       "position": 15,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:03.561Z",
+      "fetched_at": "2026-12-30T19:09:38.536Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -4257,39 +4287,6 @@
         "missing_required_attributes:size",
         "low_match_score"
       ]
-    },
-    {
-      "offer_id": "kabum:40575ef761",
-      "intent_id": "exemplo-memoria-ram-ddr4-16gb",
-      "product_id": "exemplo-memoria-ram-ddr4-16gb",
-      "store_id": "kabum",
-      "store": "KaBuM",
-      "title": "Memória Ram Para Notebook Kingston Valueram, 16GB, 2666Mhz, DDR4, Cl19 - Kvr26s19s8/16",
-      "url": "https://www.kabum.com.br/produto/398860/memoria-ram-para-notebook-kingston-valueram-16gb-2666mhz-ddr4-cl19-kvr26s19s8-16",
-      "price": 916.98,
-      "currency": "BRL",
-      "unit_price": null,
-      "unit_basis": null,
-      "normalized_quantity": null,
-      "attributes": {
-        "capacity_total_gb": 16,
-        "module_count": 1,
-        "module_gb": 16,
-        "speed_mhz": 2666,
-        "memory_type": "ddr4",
-        "is_accessory": false,
-        "format": "sodimm"
-      },
-      "match_score": 1,
-      "priority_score": 1,
-      "rank": 18,
-      "position": 18,
-      "source": "search-next-data",
-      "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:04.533Z",
-      "classification": "exact",
-      "rejected": false,
-      "rejected_reasons": []
     },
     {
       "offer_id": "kabum:46fc39479b",
@@ -4315,11 +4312,44 @@
       },
       "match_score": 1,
       "priority_score": 1,
-      "rank": 19,
-      "position": 19,
+      "rank": 15,
+      "position": 15,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:04.533Z",
+      "fetched_at": "2026-12-30T19:10:23.988Z",
+      "classification": "exact",
+      "rejected": false,
+      "rejected_reasons": []
+    },
+    {
+      "offer_id": "kabum:40575ef761",
+      "intent_id": "exemplo-memoria-ram-ddr4-16gb",
+      "product_id": "exemplo-memoria-ram-ddr4-16gb",
+      "store_id": "kabum",
+      "store": "KaBuM",
+      "title": "Memória Ram Para Notebook Kingston Valueram, 16GB, 2666Mhz, DDR4, Cl19 - Kvr26s19s8/16",
+      "url": "https://www.kabum.com.br/produto/398860/memoria-ram-para-notebook-kingston-valueram-16gb-2666mhz-ddr4-cl19-kvr26s19s8-16",
+      "price": 916.98,
+      "currency": "BRL",
+      "unit_price": null,
+      "unit_basis": null,
+      "normalized_quantity": null,
+      "attributes": {
+        "capacity_total_gb": 16,
+        "module_count": 1,
+        "module_gb": 16,
+        "speed_mhz": 2666,
+        "memory_type": "ddr4",
+        "is_accessory": false,
+        "format": "sodimm"
+      },
+      "match_score": 1,
+      "priority_score": 1,
+      "rank": 16,
+      "position": 16,
+      "source": "search-next-data",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:10:23.988Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -4348,44 +4378,11 @@
       },
       "match_score": 1,
       "priority_score": 1,
-      "rank": 26,
-      "position": 26,
+      "rank": 24,
+      "position": 24,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:04.533Z",
-      "classification": "exact",
-      "rejected": false,
-      "rejected_reasons": []
-    },
-    {
-      "offer_id": "kabum:1c71a547af",
-      "intent_id": "exemplo-memoria-ram-ddr4-16gb",
-      "product_id": "exemplo-memoria-ram-ddr4-16gb",
-      "store_id": "kabum",
-      "store": "KaBuM",
-      "title": "Memória Ram Desktop Ddr4 16gb 2133mhz Crucial Ct16g4dfs82123",
-      "url": "https://www.kabum.com.br/produto/935463/memoria-ram-desktop-ddr4-16gb-2133mhz-crucial-ct16g4dfs82123",
-      "price": 949.9,
-      "currency": "BRL",
-      "unit_price": null,
-      "unit_basis": null,
-      "normalized_quantity": null,
-      "attributes": {
-        "capacity_total_gb": 16,
-        "module_count": 1,
-        "module_gb": 16,
-        "speed_mhz": 2133,
-        "memory_type": "ddr4",
-        "is_accessory": false,
-        "format": "dimm"
-      },
-      "match_score": 1,
-      "priority_score": 1,
-      "rank": 29,
-      "position": 29,
-      "source": "search-next-data",
-      "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:04.533Z",
+      "fetched_at": "2026-12-30T19:10:23.988Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -4414,23 +4411,56 @@
       },
       "match_score": 1,
       "priority_score": 1,
-      "rank": 32,
-      "position": 32,
+      "rank": 25,
+      "position": 25,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:04.533Z",
+      "fetched_at": "2026-12-30T19:10:23.988Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
     },
     {
-      "offer_id": "amazon:fd53e1279d",
+      "offer_id": "kabum:467acd8f56",
+      "intent_id": "exemplo-memoria-ram-ddr4-16gb",
+      "product_id": "exemplo-memoria-ram-ddr4-16gb",
+      "store_id": "kabum",
+      "store": "KaBuM",
+      "title": "Memória Ram Westgatte, 16GB, 3200Mhz DDR4, Para Notebook",
+      "url": "https://www.kabum.com.br/produto/542121/memoria-ram-westgatte-16gb-3200mhz-ddr4-para-notebook",
+      "price": 899,
+      "currency": "BRL",
+      "unit_price": null,
+      "unit_basis": null,
+      "normalized_quantity": null,
+      "attributes": {
+        "capacity_total_gb": 16,
+        "module_count": 1,
+        "module_gb": 16,
+        "speed_mhz": 3200,
+        "memory_type": "ddr4",
+        "is_accessory": false,
+        "format": "sodimm"
+      },
+      "match_score": 1,
+      "priority_score": 1,
+      "rank": 39,
+      "position": 39,
+      "source": "search-next-data",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:10:23.988Z",
+      "classification": "exact",
+      "rejected": false,
+      "rejected_reasons": []
+    },
+    {
+      "offer_id": "amazon:52086cd775",
       "intent_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
       "product_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
       "store_id": "amazon",
       "store": "Amazon",
       "title": "Babysec Fralda Ultrasec Galinha Pintadinha Azul Xg 56 Unidades",
-      "url": "https://www.amazon.com.br/Fralda-Babysec-Galinha-Pintadinha-Ultrasec/dp/B07Z9T391J/ref=sr_1_1?dib=eyJ2IjoiMSJ9.nQrz3C_UM3icmPZVeKJeB3ZFqSW3xJ61bzQOofIc6ATnUjtPJdy0Wb4D3PVZSFoBT2uC5XvQ8cyjrMEpt7p5U5oGu4Jme0HrdxenyZoDuZQ3nu7bXO8rRqBZFzZI_CAkFubAFnjop_uIMmPZWUDaC9RdbezRfDD_qRHtG_2-sLMdoEu-ZSV5ZKsbScoOPYsNLqvlzSC6K0jtWGHiYYpxKQHRognCc621qAV-HtWBrVmZPvikezO63VFLMmtVvSWS1CgOtmrJ5VTtBmZUrqcAfVgo2L4o7icI36Os0yxWYZc.dDq_5DgFpoehn-lHlqFuam5wl7M-7V6xvJTg8ss-25U&dib_tag=se&keywords=Fralda+Babysec+Galinha+Pintadinha+Ultrasec+GG&qid=1798564498&sr=8-1",
+      "url": "https://www.amazon.com.br/Fralda-Babysec-Galinha-Pintadinha-Ultrasec/dp/B07Z9T391J/ref=sr_1_1?dib=eyJ2IjoiMSJ9.nQrz3C_UM3icmPZVeKJeB2OHr1nxcQLISCCsBuWic76Pm7dzfnwYTdYs3XLLy_o8sb5ZkE72R9SCPUGYyQ1nfg7iu_Zu94N-fcKQonMYJfxkMDuIk6yRe1ombzClarmeY2mUCJ0jrMDtf8GROQ6roQJmWcqyCllWbGn8xsmxuF9LPhU6pjlFWVovIISCa6KxFiCE7t3I67wrri3jPd3vXAPHYve2n9c4LrfXWB_57rwgvo2lZ36sHRpsMHzZXNDhvgnLTUD9R6Sj41lW7LxJMag0z4E07uXKVMoKX4PRwcU.4qszvR5qMYH-1z8FtS12YTWcIAp4Or_x9p6fCbH7Ank&dib_tag=se&keywords=Fralda+Babysec+Galinha+Pintadinha+Ultrasec+GG&qid=1798657776&sr=8-1",
       "price": 64.34,
       "currency": "BRL",
       "unit_price": 1.15,
@@ -4448,7 +4478,7 @@
       "position": 1,
       "source": "search-card",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:58.350Z",
+      "fetched_at": "2026-12-30T19:09:36.032Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -4456,21 +4486,21 @@
       ]
     },
     {
-      "offer_id": "amazon:2feba19e05",
+      "offer_id": "amazon:39a3d650bf",
       "intent_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
       "product_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
       "store_id": "amazon",
       "store": "Amazon",
-      "title": "Babysec Fralda Ultrasec Galinha Pintadinha Xg 30 Unidades",
-      "url": "https://www.amazon.com.br/Fralda-Infantil-Babysec-Extra-Grande/dp/B07C3JY2V3/ref=sr_1_2?dib=eyJ2IjoiMSJ9.nQrz3C_UM3icmPZVeKJeB3ZFqSW3xJ61bzQOofIc6ATnUjtPJdy0Wb4D3PVZSFoBT2uC5XvQ8cyjrMEpt7p5U5oGu4Jme0HrdxenyZoDuZQ3nu7bXO8rRqBZFzZI_CAkFubAFnjop_uIMmPZWUDaC9RdbezRfDD_qRHtG_2-sLMdoEu-ZSV5ZKsbScoOPYsNLqvlzSC6K0jtWGHiYYpxKQHRognCc621qAV-HtWBrVmZPvikezO63VFLMmtVvSWS1CgOtmrJ5VTtBmZUrqcAfVgo2L4o7icI36Os0yxWYZc.dDq_5DgFpoehn-lHlqFuam5wl7M-7V6xvJTg8ss-25U&dib_tag=se&keywords=Fralda+Babysec+Galinha+Pintadinha+Ultrasec+GG&qid=1798564498&sr=8-2",
-      "price": 37.49,
+      "title": "Fralda Babysec Ultrasec Galinha Pintadinha, XG, 20 unidades",
+      "url": "https://www.amazon.com.br/Fralda-Infantil-Babysec-Extra-Grande/dp/B07C3T48W5/ref=sr_1_2?dib=eyJ2IjoiMSJ9.nQrz3C_UM3icmPZVeKJeB2OHr1nxcQLISCCsBuWic76Pm7dzfnwYTdYs3XLLy_o8sb5ZkE72R9SCPUGYyQ1nfg7iu_Zu94N-fcKQonMYJfxkMDuIk6yRe1ombzClarmeY2mUCJ0jrMDtf8GROQ6roQJmWcqyCllWbGn8xsmxuF9LPhU6pjlFWVovIISCa6KxFiCE7t3I67wrri3jPd3vXAPHYve2n9c4LrfXWB_57rwgvo2lZ36sHRpsMHzZXNDhvgnLTUD9R6Sj41lW7LxJMag0z4E07uXKVMoKX4PRwcU.4qszvR5qMYH-1z8FtS12YTWcIAp4Or_x9p6fCbH7Ank&dib_tag=se&keywords=Fralda+Babysec+Galinha+Pintadinha+Ultrasec+GG&qid=1798657776&sr=8-2",
+      "price": 22.77,
       "currency": "BRL",
-      "unit_price": 1.25,
+      "unit_price": 1.14,
       "unit_basis": "unit",
-      "normalized_quantity": 30,
+      "normalized_quantity": 20,
       "attributes": {
         "is_accessory": false,
-        "package_count": 30,
+        "package_count": 20,
         "child": true,
         "size": "XG"
       },
@@ -4480,7 +4510,7 @@
       "position": 2,
       "source": "search-card",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:58.350Z",
+      "fetched_at": "2026-12-30T19:09:36.032Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -4488,13 +4518,13 @@
       ]
     },
     {
-      "offer_id": "amazon:05769c384f",
+      "offer_id": "amazon:586358d284",
       "intent_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
       "product_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
       "store_id": "amazon",
       "store": "Amazon",
       "title": "Fralda Babysec Galinha Pintadinha Ultrasec G 60 Und",
-      "url": "https://www.amazon.com.br/Fralda-Babysec-Galinha-Pintadinha-Ultrasec/dp/B07Z9SRGSK/ref=sr_1_4?dib=eyJ2IjoiMSJ9.nQrz3C_UM3icmPZVeKJeB3ZFqSW3xJ61bzQOofIc6ATnUjtPJdy0Wb4D3PVZSFoBT2uC5XvQ8cyjrMEpt7p5U5oGu4Jme0HrdxenyZoDuZQ3nu7bXO8rRqBZFzZI_CAkFubAFnjop_uIMmPZWUDaC9RdbezRfDD_qRHtG_2-sLMdoEu-ZSV5ZKsbScoOPYsNLqvlzSC6K0jtWGHiYYpxKQHRognCc621qAV-HtWBrVmZPvikezO63VFLMmtVvSWS1CgOtmrJ5VTtBmZUrqcAfVgo2L4o7icI36Os0yxWYZc.dDq_5DgFpoehn-lHlqFuam5wl7M-7V6xvJTg8ss-25U&dib_tag=se&keywords=Fralda+Babysec+Galinha+Pintadinha+Ultrasec+GG&qid=1798564498&sr=8-4",
+      "url": "https://www.amazon.com.br/Fralda-Babysec-Galinha-Pintadinha-Ultrasec/dp/B07Z9SRGSK/ref=sr_1_4?dib=eyJ2IjoiMSJ9.nQrz3C_UM3icmPZVeKJeB2OHr1nxcQLISCCsBuWic76Pm7dzfnwYTdYs3XLLy_o8sb5ZkE72R9SCPUGYyQ1nfg7iu_Zu94N-fcKQonMYJfxkMDuIk6yRe1ombzClarmeY2mUCJ0jrMDtf8GROQ6roQJmWcqyCllWbGn8xsmxuF9LPhU6pjlFWVovIISCa6KxFiCE7t3I67wrri3jPd3vXAPHYve2n9c4LrfXWB_57rwgvo2lZ36sHRpsMHzZXNDhvgnLTUD9R6Sj41lW7LxJMag0z4E07uXKVMoKX4PRwcU.4qszvR5qMYH-1z8FtS12YTWcIAp4Or_x9p6fCbH7Ank&dib_tag=se&keywords=Fralda+Babysec+Galinha+Pintadinha+Ultrasec+GG&qid=1798657776&sr=8-4",
       "price": 66.79,
       "currency": "BRL",
       "unit_price": 1.11,
@@ -4512,7 +4542,7 @@
       "position": 4,
       "source": "search-card",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:14:58.350Z",
+      "fetched_at": "2026-12-30T19:09:36.032Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -4520,16 +4550,16 @@
       ]
     },
     {
-      "offer_id": "amazon:3cbf1354a9",
+      "offer_id": "amazon:fb32aaafd4",
       "intent_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
       "product_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
       "store_id": "amazon",
       "store": "Amazon",
       "title": "Fraldas Babysec Ultrasec Galinha Pintadinha, P, 42 Unidades",
-      "url": "https://www.amazon.com.br/Babysec-Galinha-Pintadinha-Ultrasec-unidades/dp/B07QVTFKL6/ref=sr_1_18?dib=eyJ2IjoiMSJ9.xU_KEEV2QWkVyCUjW3eB58v07TN_NLyJIeRhSmrP2AjQEe5pI2oadu_AnXSQ_TfKzJ1LQU-c1zDPSNyYGdidSEBFOLYcPOZHMtzdGC4Kd_rXn_I66LydrmMGJlBNgz5r7CpdxpwiOPbDSCmTwF1ux9lAXlneHE_OuIqpqyXFKmift13fEX0LXLwcQ83Ydk01X9s4C_kFgWwk7V0S3FIb0zSU_CqZLeZIvMOsZsaP7Ic-hOLutmZ1GGQPUSTXmMoQ_4r-Bnzc8nPkGQoX3UPEEfvk36GyS50RwKMDESo_cvo.BhK6YfkZyabHgFZsrpkocDk7TOiutOl94A85lkq8Ey0&dib_tag=se&keywords=fralda+babysec+GG&qid=1798564505&sr=8-18",
-      "price": 37.49,
+      "url": "https://www.amazon.com.br/Babysec-Galinha-Pintadinha-Ultrasec-unidades/dp/B07QVTFKL6/ref=sr_1_18?dib=eyJ2IjoiMSJ9.cdMguehTUhel_DmIj0jXQdYn9uvOi6rnnBrH8aetfsJXa-hW1daC0jpirkMdLW_a6fmzj35lDRLJppQ2Ho2sA97QdIvshX2-byHNBark8Z4aP0EpOujSSbFUUfMyIk9EZLkHFb7J7AFD-BZb-3QUk0DVjDrK6ibJrQLgvkFMDOoXNha1-eBlnZj2VS6FY3Jv_ss9q8AcLUxcGjZ-IdHPGEclCnIScxIvfRTJBq7sBW4-hOLutmZ1GGQPUSTXmMoQ68uv6yIttsNIdno4so9vOBgjWfGOh86gp3zDr6klJBc.DMX5n5k_78Yc90j6b5KEmnGnwO1cT0gJ-YA9SkPLLOQ&dib_tag=se&keywords=fralda+babysec+GG&qid=1798657782&sr=8-18",
+      "price": 32.75,
       "currency": "BRL",
-      "unit_price": 0.89,
+      "unit_price": 0.78,
       "unit_basis": "unit",
       "normalized_quantity": 42,
       "attributes": {
@@ -4540,11 +4570,11 @@
       },
       "match_score": 0.96,
       "priority_score": 0,
-      "rank": 54,
+      "rank": 55,
       "position": 18,
       "source": "search-card",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:05.694Z",
+      "fetched_at": "2026-12-30T19:09:41.940Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -4552,13 +4582,13 @@
       ]
     },
     {
-      "offer_id": "amazon:72a1f36ecd",
+      "offer_id": "amazon:001a5e2f29",
       "intent_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
       "product_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
       "store_id": "amazon",
       "store": "Amazon",
       "title": "Babysec Fralda Ultrasec Galinha Pintadinha Azul M 38 Unidades",
-      "url": "https://www.amazon.com.br/Fralda-Infantil-Babysec-Azul-M%C3%A9dio/dp/B07C3JSRDX/ref=sr_1_29?dib=eyJ2IjoiMSJ9.xU_KEEV2QWkVyCUjW3eB58v07TN_NLyJIeRhSmrP2AjQEe5pI2oadu_AnXSQ_TfKzJ1LQU-c1zDPSNyYGdidSEBFOLYcPOZHMtzdGC4Kd_rXn_I66LydrmMGJlBNgz5r7CpdxpwiOPbDSCmTwF1ux9lAXlneHE_OuIqpqyXFKmift13fEX0LXLwcQ83Ydk01X9s4C_kFgWwk7V0S3FIb0zSU_CqZLeZIvMOsZsaP7Ic-hOLutmZ1GGQPUSTXmMoQ_4r-Bnzc8nPkGQoX3UPEEfvk36GyS50RwKMDESo_cvo.BhK6YfkZyabHgFZsrpkocDk7TOiutOl94A85lkq8Ey0&dib_tag=se&keywords=fralda+babysec+GG&qid=1798564505&sr=8-29",
+      "url": "https://www.amazon.com.br/Fralda-Infantil-Babysec-Azul-M%C3%A9dio/dp/B07C3JSRDX/ref=sr_1_31?dib=eyJ2IjoiMSJ9.cdMguehTUhel_DmIj0jXQdYn9uvOi6rnnBrH8aetfsJXa-hW1daC0jpirkMdLW_a6fmzj35lDRLJppQ2Ho2sA97QdIvshX2-byHNBark8Z4aP0EpOujSSbFUUfMyIk9EZLkHFb7J7AFD-BZb-3QUk0DVjDrK6ibJrQLgvkFMDOoXNha1-eBlnZj2VS6FY3Jv_ss9q8AcLUxcGjZ-IdHPGEclCnIScxIvfRTJBq7sBW4-hOLutmZ1GGQPUSTXmMoQ68uv6yIttsNIdno4so9vOBgjWfGOh86gp3zDr6klJBc.DMX5n5k_78Yc90j6b5KEmnGnwO1cT0gJ-YA9SkPLLOQ&dib_tag=se&keywords=fralda+babysec+GG&qid=1798657782&sr=8-31",
       "price": 37.49,
       "currency": "BRL",
       "unit_price": 0.99,
@@ -4572,11 +4602,11 @@
       },
       "match_score": 0.96,
       "priority_score": 0,
-      "rank": 63,
-      "position": 29,
+      "rank": 65,
+      "position": 31,
       "source": "search-card",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:05.694Z",
+      "fetched_at": "2026-12-30T19:09:41.940Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -4584,29 +4614,33 @@
       ]
     },
     {
-      "offer_id": "kabum:c22e52f529",
+      "offer_id": "kabum:7df7c5c39f",
       "intent_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
       "product_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
       "store_id": "kabum",
       "store": "KaBuM",
-      "title": "Gabinete Gamer Husky Dome 220, Mini Tower, M-ATX, Lateral e Frontal em Vidro, Sem FANs, Preto - HGN220PTR$199,99No PIX ou 8x de R$ 27,77",
-      "url": "https://www.kabum.com.br/produto/1027452/gabinete-gamer-husky-dome-220-mini-tower-m-atx-lateral-e-frontal-em-vidro-sem-fans-preto-hgn220pt-hgn220pt",
-      "price": 199.99,
+      "title": "Avaliação 4.4 de 5.0Teclado Mecânico Gamer HyperX Alloy MKW100, RGB, Switch Red, Full Size, US, Preto - 4P5E1AA#ABAR$ 333,32R$189,99Desconto: -36%No PIX ou 8x de R$ 26,38Restam 30 Unid.",
+      "url": "https://www.kabum.com.br/produto/371586/teclado-mecanico-gamer-hyperx-alloy-mkw100-rgb-switch-red-full-size-us-preto-4p5e1aa-aba",
+      "price": 189.99,
       "currency": "BRL",
-      "unit_price": null,
+      "unit_price": 6.33,
       "unit_basis": "unit",
-      "normalized_quantity": null,
+      "normalized_quantity": 30,
       "attributes": {
         "color": "preto",
-        "is_accessory": false
+        "platform": "nintendo",
+        "is_accessory": false,
+        "package_count": 30,
+        "switch": "red",
+        "mechanical": true
       },
       "match_score": 0,
       "priority_score": 0,
-      "rank": 97,
-      "position": 1,
+      "rank": 95,
+      "position": 2,
       "source": "search-anchor",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:11.753Z",
+      "fetched_at": "2026-12-30T19:09:46.155Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -4618,29 +4652,69 @@
       ]
     },
     {
-      "offer_id": "kabum:ba07f7a8ca",
+      "offer_id": "kabum:1a57e98379",
       "intent_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
       "product_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
       "store_id": "kabum",
       "store": "KaBuM",
-      "title": "Ventoinha Corsair RS140 II, 140mm, Preto - CO-9051077-WWR$64,99No PIX ou 2x de R$ 36,10",
-      "url": "https://www.kabum.com.br/produto/1062303/ventoinha-corsair-rs140-ii-140mm-preto-co-9051077-ww",
-      "price": 64.99,
+      "title": "Cabo HDMI 2.1 8K Ultra HD ELG, 4K 144hz, 5 Metros, 3D Ready, Preto - HD8K50R$ 136,35R$79,90Desconto: -31%No PIX ou 3x de R$ 31,33Restam 28 Unid.",
+      "url": "https://www.kabum.com.br/produto/881763/cabo-hdmi-2-1-8k-ultra-hd-elg-4k-144hz-5-metros-3d-ready-preto-hd8k50",
+      "price": 79.9,
       "currency": "BRL",
-      "unit_price": null,
+      "unit_price": 2.85,
       "unit_basis": "unit",
-      "normalized_quantity": null,
+      "normalized_quantity": 28,
       "attributes": {
         "color": "preto",
-        "is_accessory": false
+        "is_accessory": true,
+        "package_count": 28
+      },
+      "match_score": 0,
+      "priority_score": 0,
+      "rank": 96,
+      "position": 3,
+      "source": "search-anchor",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:09:46.155Z",
+      "classification": "rejected",
+      "rejected": true,
+      "rejected_reasons": [
+        "wrong_type",
+        "different_model",
+        "missing_required_terms",
+        "missing_required_attributes:size",
+        "low_match_score"
+      ]
+    },
+    {
+      "offer_id": "kabum:40757526a1",
+      "intent_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
+      "product_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
+      "store_id": "kabum",
+      "store": "KaBuM",
+      "title": "Avaliação 4.8 de 5.0SSD Kingston A400, 960GB, 2.5\", SATA III, Leitura: 500 MB/s, Gravação: 450 MB/s, Preto - SA400S37/960GR$ 1.199,99R$999,99Desconto: -16%No PIX ou 10x de R$ 99,99Restam 35 Unid.",
+      "url": "https://www.kabum.com.br/produto/95217/ssd-kingston-a400-960gb-sata-iii-2-5-leitura-500mb-s-gravacao-450mb-s-preto-sa400s37-960g",
+      "price": 999.99,
+      "currency": "BRL",
+      "unit_price": 28.57,
+      "unit_basis": "unit",
+      "normalized_quantity": 35,
+      "attributes": {
+        "capacity_total_gb": 960,
+        "module_count": 1,
+        "module_gb": 960,
+        "chipset": "a400",
+        "color": "preto",
+        "is_accessory": false,
+        "package_count": 35
       },
       "match_score": 0,
       "priority_score": 0,
       "rank": 98,
-      "position": 2,
+      "position": 5,
       "source": "search-anchor",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:11.753Z",
+      "fetched_at": "2026-12-30T19:09:46.155Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -4652,31 +4726,64 @@
       ]
     },
     {
-      "offer_id": "kabum:22bb44ffe5",
+      "offer_id": "kabum:9074c2f304",
       "intent_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
       "product_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
       "store_id": "kabum",
       "store": "KaBuM",
-      "title": "Avaliação 4.9 de 5.0Fonte Gigabyte P650G PG5, 650W, 80 PLUS Gold, PFC Ativo, Preto - 28200-P65G5-1CBRRR$319,99No PIX ou 10x de R$ 35,55",
-      "url": "https://www.kabum.com.br/produto/907600/fonte-gigabyte-p650g-pg5-650w-80-plus-gold-pfc-ativo-preto-28200-p65g5-1cbrr",
-      "price": 319.99,
+      "title": "Avaliação 4.8 de 5.0Adaptador Kingston para SSD 2.5\" para Baia 3.5\" - SNA-BR2/35R$ 15,28R$10,99Desconto: -15%No PIX ou 1x de R$ 11,64Restam 95 Unid.",
+      "url": "https://www.kabum.com.br/produto/85948/adaptador-kingston-para-ssd-2-5-para-baia-3-5-sna-br2-35",
+      "price": 10.99,
       "currency": "BRL",
-      "unit_price": null,
+      "unit_price": 0.12,
       "unit_basis": "unit",
-      "normalized_quantity": null,
+      "normalized_quantity": 95,
+      "attributes": {
+        "is_accessory": true,
+        "package_count": 95
+      },
+      "match_score": 0,
+      "priority_score": 0,
+      "rank": 102,
+      "position": 9,
+      "source": "search-anchor",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:09:46.155Z",
+      "classification": "rejected",
+      "rejected": true,
+      "rejected_reasons": [
+        "wrong_type",
+        "different_model",
+        "missing_required_terms",
+        "missing_required_attributes:size",
+        "low_match_score"
+      ]
+    },
+    {
+      "offer_id": "kabum:5b04e41c87",
+      "intent_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
+      "product_id": "fralda-babysec-galinha-pintadinha-ul-10ff82c2",
+      "store_id": "kabum",
+      "store": "KaBuM",
+      "title": "Avaliação 4.7 de 5.0Water Cooler Rise Mode Gamer Black, RGB, 240mm, AMD/Intel, Preto - RM-WCB-02-RGBR$ 270,58R$201,99Desconto: -12%No PIX ou 9x de R$ 26,40Restam 60 Unid.",
+      "url": "https://www.kabum.com.br/produto/130043/water-cooler-rise-mode-gamer-black-rgb-240mm-amd-intel-preto-rm-wcb-02-rgb",
+      "price": 201.99,
+      "currency": "BRL",
+      "unit_price": 3.37,
+      "unit_basis": "unit",
+      "normalized_quantity": 60,
       "attributes": {
         "color": "preto",
         "is_accessory": false,
-        "weight_g": 650,
-        "weight_kg": 0.65
+        "package_count": 60
       },
       "match_score": 0,
       "priority_score": 0,
-      "rank": 99,
-      "position": 3,
+      "rank": 103,
+      "position": 10,
       "source": "search-anchor",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:11.753Z",
+      "fetched_at": "2026-12-30T19:09:46.155Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -4688,63 +4795,33 @@
       ]
     },
     {
-      "offer_id": "kabum:c22e52f529",
+      "offer_id": "kabum:7df7c5c39f",
       "intent_id": "fralda-pampers-confort-sec-g-5c5a56c0",
       "product_id": "fralda-pampers-confort-sec-g-5c5a56c0",
       "store_id": "kabum",
       "store": "KaBuM",
-      "title": "Gabinete Gamer Husky Dome 220, Mini Tower, M-ATX, Lateral e Frontal em Vidro, Sem FANs, Preto - HGN220PTR$199,99No PIX ou 8x de R$ 27,77",
-      "url": "https://www.kabum.com.br/produto/1027452/gabinete-gamer-husky-dome-220-mini-tower-m-atx-lateral-e-frontal-em-vidro-sem-fans-preto-hgn220pt-hgn220pt",
-      "price": 199.99,
+      "title": "Avaliação 4.4 de 5.0Teclado Mecânico Gamer HyperX Alloy MKW100, RGB, Switch Red, Full Size, US, Preto - 4P5E1AA#ABAR$ 333,32R$189,99Desconto: -36%No PIX ou 8x de R$ 26,38Restam 30 Unid.",
+      "url": "https://www.kabum.com.br/produto/371586/teclado-mecanico-gamer-hyperx-alloy-mkw100-rgb-switch-red-full-size-us-preto-4p5e1aa-aba",
+      "price": 189.99,
       "currency": "BRL",
-      "unit_price": null,
+      "unit_price": 6.33,
       "unit_basis": "unit",
-      "normalized_quantity": null,
+      "normalized_quantity": 30,
       "attributes": {
         "color": "preto",
-        "is_accessory": false
+        "platform": "nintendo",
+        "is_accessory": false,
+        "package_count": 30,
+        "switch": "red",
+        "mechanical": true
       },
       "match_score": 0,
       "priority_score": 0,
-      "rank": 1,
-      "position": 1,
-      "source": "search-anchor",
-      "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:22.045Z",
-      "classification": "rejected",
-      "rejected": true,
-      "rejected_reasons": [
-        "wrong_type",
-        "different_model",
-        "missing_required_terms",
-        "missing_required_attributes:size",
-        "low_match_score"
-      ]
-    },
-    {
-      "offer_id": "kabum:ba07f7a8ca",
-      "intent_id": "fralda-pampers-confort-sec-g-5c5a56c0",
-      "product_id": "fralda-pampers-confort-sec-g-5c5a56c0",
-      "store_id": "kabum",
-      "store": "KaBuM",
-      "title": "Ventoinha Corsair RS140 II, 140mm, Preto - CO-9051077-WWR$64,99No PIX ou 2x de R$ 36,10",
-      "url": "https://www.kabum.com.br/produto/1062303/ventoinha-corsair-rs140-ii-140mm-preto-co-9051077-ww",
-      "price": 64.99,
-      "currency": "BRL",
-      "unit_price": null,
-      "unit_basis": "unit",
-      "normalized_quantity": null,
-      "attributes": {
-        "color": "preto",
-        "is_accessory": false
-      },
-      "match_score": 0,
-      "priority_score": 0,
-      "rank": 2,
+      "rank": 3,
       "position": 2,
       "source": "search-anchor",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:22.045Z",
+      "fetched_at": "2026-12-30T19:09:53.415Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -4756,23 +4833,165 @@
       ]
     },
     {
-      "offer_id": "kabum:22bb44ffe5",
+      "offer_id": "kabum:1a57e98379",
       "intent_id": "fralda-pampers-confort-sec-g-5c5a56c0",
       "product_id": "fralda-pampers-confort-sec-g-5c5a56c0",
       "store_id": "kabum",
       "store": "KaBuM",
-      "title": "Avaliação 4.9 de 5.0Fonte Gigabyte P650G PG5, 650W, 80 PLUS Gold, PFC Ativo, Preto - 28200-P65G5-1CBRRR$319,99No PIX ou 10x de R$ 35,55",
-      "url": "https://www.kabum.com.br/produto/907600/fonte-gigabyte-p650g-pg5-650w-80-plus-gold-pfc-ativo-preto-28200-p65g5-1cbrr",
-      "price": 319.99,
+      "title": "Cabo HDMI 2.1 8K Ultra HD ELG, 4K 144hz, 5 Metros, 3D Ready, Preto - HD8K50R$ 136,35R$79,90Desconto: -31%No PIX ou 3x de R$ 31,33Restam 28 Unid.",
+      "url": "https://www.kabum.com.br/produto/881763/cabo-hdmi-2-1-8k-ultra-hd-elg-4k-144hz-5-metros-3d-ready-preto-hd8k50",
+      "price": 79.9,
       "currency": "BRL",
-      "unit_price": null,
+      "unit_price": 2.85,
       "unit_basis": "unit",
-      "normalized_quantity": null,
+      "normalized_quantity": 28,
+      "attributes": {
+        "color": "preto",
+        "is_accessory": true,
+        "package_count": 28
+      },
+      "match_score": 0,
+      "priority_score": 0,
+      "rank": 4,
+      "position": 3,
+      "source": "search-anchor",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:09:53.415Z",
+      "classification": "rejected",
+      "rejected": true,
+      "rejected_reasons": [
+        "wrong_type",
+        "different_model",
+        "missing_required_terms",
+        "missing_required_attributes:size",
+        "low_match_score"
+      ]
+    },
+    {
+      "offer_id": "kabum:40757526a1",
+      "intent_id": "fralda-pampers-confort-sec-g-5c5a56c0",
+      "product_id": "fralda-pampers-confort-sec-g-5c5a56c0",
+      "store_id": "kabum",
+      "store": "KaBuM",
+      "title": "Avaliação 4.8 de 5.0SSD Kingston A400, 960GB, 2.5\", SATA III, Leitura: 500 MB/s, Gravação: 450 MB/s, Preto - SA400S37/960GR$ 1.199,99R$999,99Desconto: -16%No PIX ou 10x de R$ 99,99Restam 35 Unid.",
+      "url": "https://www.kabum.com.br/produto/95217/ssd-kingston-a400-960gb-sata-iii-2-5-leitura-500mb-s-gravacao-450mb-s-preto-sa400s37-960g",
+      "price": 999.99,
+      "currency": "BRL",
+      "unit_price": 28.57,
+      "unit_basis": "unit",
+      "normalized_quantity": 35,
+      "attributes": {
+        "capacity_total_gb": 960,
+        "module_count": 1,
+        "module_gb": 960,
+        "chipset": "a400",
+        "color": "preto",
+        "is_accessory": false,
+        "package_count": 35
+      },
+      "match_score": 0,
+      "priority_score": 0,
+      "rank": 6,
+      "position": 5,
+      "source": "search-anchor",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:09:53.415Z",
+      "classification": "rejected",
+      "rejected": true,
+      "rejected_reasons": [
+        "wrong_type",
+        "different_model",
+        "missing_required_terms",
+        "missing_required_attributes:size",
+        "low_match_score"
+      ]
+    },
+    {
+      "offer_id": "kabum:9074c2f304",
+      "intent_id": "fralda-pampers-confort-sec-g-5c5a56c0",
+      "product_id": "fralda-pampers-confort-sec-g-5c5a56c0",
+      "store_id": "kabum",
+      "store": "KaBuM",
+      "title": "Avaliação 4.8 de 5.0Adaptador Kingston para SSD 2.5\" para Baia 3.5\" - SNA-BR2/35R$ 15,28R$10,99Desconto: -15%No PIX ou 1x de R$ 11,64Restam 95 Unid.",
+      "url": "https://www.kabum.com.br/produto/85948/adaptador-kingston-para-ssd-2-5-para-baia-3-5-sna-br2-35",
+      "price": 10.99,
+      "currency": "BRL",
+      "unit_price": 0.12,
+      "unit_basis": "unit",
+      "normalized_quantity": 95,
+      "attributes": {
+        "is_accessory": true,
+        "package_count": 95
+      },
+      "match_score": 0,
+      "priority_score": 0,
+      "rank": 10,
+      "position": 9,
+      "source": "search-anchor",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:09:53.415Z",
+      "classification": "rejected",
+      "rejected": true,
+      "rejected_reasons": [
+        "wrong_type",
+        "different_model",
+        "missing_required_terms",
+        "missing_required_attributes:size",
+        "low_match_score"
+      ]
+    },
+    {
+      "offer_id": "kabum:5b04e41c87",
+      "intent_id": "fralda-pampers-confort-sec-g-5c5a56c0",
+      "product_id": "fralda-pampers-confort-sec-g-5c5a56c0",
+      "store_id": "kabum",
+      "store": "KaBuM",
+      "title": "Avaliação 4.7 de 5.0Water Cooler Rise Mode Gamer Black, RGB, 240mm, AMD/Intel, Preto - RM-WCB-02-RGBR$ 270,58R$201,99Desconto: -12%No PIX ou 9x de R$ 26,40Restam 60 Unid.",
+      "url": "https://www.kabum.com.br/produto/130043/water-cooler-rise-mode-gamer-black-rgb-240mm-amd-intel-preto-rm-wcb-02-rgb",
+      "price": 201.99,
+      "currency": "BRL",
+      "unit_price": 3.37,
+      "unit_basis": "unit",
+      "normalized_quantity": 60,
       "attributes": {
         "color": "preto",
         "is_accessory": false,
-        "weight_g": 650,
-        "weight_kg": 0.65
+        "package_count": 60
+      },
+      "match_score": 0,
+      "priority_score": 0,
+      "rank": 11,
+      "position": 10,
+      "source": "search-anchor",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:09:53.415Z",
+      "classification": "rejected",
+      "rejected": true,
+      "rejected_reasons": [
+        "wrong_type",
+        "different_model",
+        "missing_required_terms",
+        "missing_required_attributes:size",
+        "low_match_score"
+      ]
+    },
+    {
+      "offer_id": "kabum:1a57e98379",
+      "intent_id": "fralda-pom-pom-protek-protecao-de-ma-a559a2e1",
+      "product_id": "fralda-pom-pom-protek-protecao-de-ma-a559a2e1",
+      "store_id": "kabum",
+      "store": "KaBuM",
+      "title": "Cabo HDMI 2.1 8K Ultra HD ELG, 4K 144hz, 5 Metros, 3D Ready, Preto - HD8K50R$ 136,35R$79,90Desconto: -31%No PIX ou 3x de R$ 31,33Restam 28 Unid.",
+      "url": "https://www.kabum.com.br/produto/881763/cabo-hdmi-2-1-8k-ultra-hd-elg-4k-144hz-5-metros-3d-ready-preto-hd8k50",
+      "price": 79.9,
+      "currency": "BRL",
+      "unit_price": 2.85,
+      "unit_basis": "unit",
+      "normalized_quantity": 28,
+      "attributes": {
+        "color": "preto",
+        "is_accessory": true,
+        "package_count": 28
       },
       "match_score": 0,
       "priority_score": 0,
@@ -4780,7 +4999,7 @@
       "position": 3,
       "source": "search-anchor",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:22.045Z",
+      "fetched_at": "2026-12-30T19:09:57.076Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -4792,29 +5011,31 @@
       ]
     },
     {
-      "offer_id": "kabum:c22e52f529",
+      "offer_id": "kabum:388ff8501e",
       "intent_id": "fralda-pom-pom-protek-protecao-de-ma-a559a2e1",
       "product_id": "fralda-pom-pom-protek-protecao-de-ma-a559a2e1",
       "store_id": "kabum",
       "store": "KaBuM",
-      "title": "Gabinete Gamer Husky Dome 220, Mini Tower, M-ATX, Lateral e Frontal em Vidro, Sem FANs, Preto - HGN220PTR$199,99No PIX ou 8x de R$ 27,77",
-      "url": "https://www.kabum.com.br/produto/1027452/gabinete-gamer-husky-dome-220-mini-tower-m-atx-lateral-e-frontal-em-vidro-sem-fans-preto-hgn220pt-hgn220pt",
-      "price": 199.99,
+      "title": "Avaliação 4.8 de 5.0Placa-Mãe ASUS TUF Gaming B550M-Plus, AMD AM4, mATX, DDR4, Preto - 90MB14A0-C1BAY0R$ 1.022,21R$799,99Desconto: -13%No PIX ou 10x de R$ 88,88",
+      "url": "https://www.kabum.com.br/produto/115216/placa-mae-asus-tuf-gaming-b550m-plus-amd-am4-matx-ddr4-preto-90mb14a0-c1bay0",
+      "price": 799.99,
       "currency": "BRL",
       "unit_price": null,
       "unit_basis": "unit",
       "normalized_quantity": null,
       "attributes": {
+        "memory_type": "ddr4",
+        "chipset": "b550",
         "color": "preto",
         "is_accessory": false
       },
-      "match_score": 0,
+      "match_score": 0.19,
       "priority_score": 0,
-      "rank": 1,
-      "position": 1,
+      "rank": 6,
+      "position": 6,
       "source": "search-anchor",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:27.030Z",
+      "fetched_at": "2026-12-30T19:09:57.076Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -4826,29 +5047,29 @@
       ]
     },
     {
-      "offer_id": "kabum:ba07f7a8ca",
+      "offer_id": "kabum:9074c2f304",
       "intent_id": "fralda-pom-pom-protek-protecao-de-ma-a559a2e1",
       "product_id": "fralda-pom-pom-protek-protecao-de-ma-a559a2e1",
       "store_id": "kabum",
       "store": "KaBuM",
-      "title": "Ventoinha Corsair RS140 II, 140mm, Preto - CO-9051077-WWR$64,99No PIX ou 2x de R$ 36,10",
-      "url": "https://www.kabum.com.br/produto/1062303/ventoinha-corsair-rs140-ii-140mm-preto-co-9051077-ww",
-      "price": 64.99,
+      "title": "Avaliação 4.8 de 5.0Adaptador Kingston para SSD 2.5\" para Baia 3.5\" - SNA-BR2/35R$ 15,28R$10,99Desconto: -15%No PIX ou 1x de R$ 11,64Restam 95 Unid.",
+      "url": "https://www.kabum.com.br/produto/85948/adaptador-kingston-para-ssd-2-5-para-baia-3-5-sna-br2-35",
+      "price": 10.99,
       "currency": "BRL",
-      "unit_price": null,
+      "unit_price": 0.12,
       "unit_basis": "unit",
-      "normalized_quantity": null,
+      "normalized_quantity": 95,
       "attributes": {
-        "color": "preto",
-        "is_accessory": false
+        "is_accessory": true,
+        "package_count": 95
       },
       "match_score": 0,
       "priority_score": 0,
-      "rank": 2,
-      "position": 2,
+      "rank": 9,
+      "position": 9,
       "source": "search-anchor",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:27.030Z",
+      "fetched_at": "2026-12-30T19:09:57.076Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -4860,98 +5081,102 @@
       ]
     },
     {
-      "offer_id": "kabum:22bb44ffe5",
+      "offer_id": "kabum:5b04e41c87",
       "intent_id": "fralda-pom-pom-protek-protecao-de-ma-a559a2e1",
       "product_id": "fralda-pom-pom-protek-protecao-de-ma-a559a2e1",
       "store_id": "kabum",
       "store": "KaBuM",
-      "title": "Avaliação 4.9 de 5.0Fonte Gigabyte P650G PG5, 650W, 80 PLUS Gold, PFC Ativo, Preto - 28200-P65G5-1CBRRR$319,99No PIX ou 10x de R$ 35,55",
-      "url": "https://www.kabum.com.br/produto/907600/fonte-gigabyte-p650g-pg5-650w-80-plus-gold-pfc-ativo-preto-28200-p65g5-1cbrr",
-      "price": 319.99,
+      "title": "Avaliação 4.7 de 5.0Water Cooler Rise Mode Gamer Black, RGB, 240mm, AMD/Intel, Preto - RM-WCB-02-RGBR$ 270,58R$201,99Desconto: -12%No PIX ou 9x de R$ 26,40Restam 60 Unid.",
+      "url": "https://www.kabum.com.br/produto/130043/water-cooler-rise-mode-gamer-black-rgb-240mm-amd-intel-preto-rm-wcb-02-rgb",
+      "price": 201.99,
       "currency": "BRL",
-      "unit_price": null,
+      "unit_price": 3.37,
       "unit_basis": "unit",
-      "normalized_quantity": null,
+      "normalized_quantity": 60,
       "attributes": {
         "color": "preto",
         "is_accessory": false,
-        "weight_g": 650,
-        "weight_kg": 0.65
+        "package_count": 60
+      },
+      "match_score": 0,
+      "priority_score": 0,
+      "rank": 10,
+      "position": 10,
+      "source": "search-anchor",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:09:57.076Z",
+      "classification": "rejected",
+      "rejected": true,
+      "rejected_reasons": [
+        "wrong_type",
+        "different_model",
+        "missing_required_terms",
+        "missing_required_attributes:size",
+        "low_match_score"
+      ]
+    },
+    {
+      "offer_id": "kabum:0fec1dcee9",
+      "intent_id": "fralda-pom-pom-protek-protecao-de-ma-a559a2e1",
+      "product_id": "fralda-pom-pom-protek-protecao-de-ma-a559a2e1",
+      "store_id": "kabum",
+      "store": "KaBuM",
+      "title": "Avaliação 4.7 de 5.0Cupom ENERGIA10Estabilizador TS Shara Powerest Home, 1500VA, Entrada e Saída 115V, 6 Tomadas - 9008R$ 272,61R$209,99Desconto: -12%No PIX ou 9x de R$ 26,51Restam 3 Unid.",
+      "url": "https://www.kabum.com.br/produto/98413/estabilizador-ts-shara-powerest-home-1500va-entrada-e-saida-115v-6-tomadas-9008",
+      "price": 209.99,
+      "currency": "BRL",
+      "unit_price": 70,
+      "unit_basis": "unit",
+      "normalized_quantity": 3,
+      "attributes": {
+        "is_accessory": false,
+        "package_count": 3
+      },
+      "match_score": 0.04,
+      "priority_score": 0,
+      "rank": 12,
+      "position": 12,
+      "source": "search-anchor",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:09:57.076Z",
+      "classification": "rejected",
+      "rejected": true,
+      "rejected_reasons": [
+        "wrong_type",
+        "different_model",
+        "missing_required_terms",
+        "missing_required_attributes:size",
+        "low_match_score"
+      ]
+    },
+    {
+      "offer_id": "kabum:7df7c5c39f",
+      "intent_id": "fralda-turma-da-monica-baby-gg-cb74838e",
+      "product_id": "fralda-turma-da-monica-baby-gg-cb74838e",
+      "store_id": "kabum",
+      "store": "KaBuM",
+      "title": "Avaliação 4.4 de 5.0Teclado Mecânico Gamer HyperX Alloy MKW100, RGB, Switch Red, Full Size, US, Preto - 4P5E1AA#ABAR$ 333,32R$189,99Desconto: -36%No PIX ou 8x de R$ 26,38Restam 30 Unid.",
+      "url": "https://www.kabum.com.br/produto/371586/teclado-mecanico-gamer-hyperx-alloy-mkw100-rgb-switch-red-full-size-us-preto-4p5e1aa-aba",
+      "price": 189.99,
+      "currency": "BRL",
+      "unit_price": 6.33,
+      "unit_basis": "unit",
+      "normalized_quantity": 30,
+      "attributes": {
+        "color": "preto",
+        "platform": "nintendo",
+        "is_accessory": false,
+        "package_count": 30,
+        "switch": "red",
+        "mechanical": true
       },
       "match_score": 0,
       "priority_score": 0,
       "rank": 3,
-      "position": 3,
-      "source": "search-anchor",
-      "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:27.030Z",
-      "classification": "rejected",
-      "rejected": true,
-      "rejected_reasons": [
-        "wrong_type",
-        "different_model",
-        "missing_required_terms",
-        "missing_required_attributes:size",
-        "low_match_score"
-      ]
-    },
-    {
-      "offer_id": "kabum:c22e52f529",
-      "intent_id": "fralda-turma-da-monica-baby-gg-cb74838e",
-      "product_id": "fralda-turma-da-monica-baby-gg-cb74838e",
-      "store_id": "kabum",
-      "store": "KaBuM",
-      "title": "Gabinete Gamer Husky Dome 220, Mini Tower, M-ATX, Lateral e Frontal em Vidro, Sem FANs, Preto - HGN220PTR$199,99No PIX ou 8x de R$ 27,77",
-      "url": "https://www.kabum.com.br/produto/1027452/gabinete-gamer-husky-dome-220-mini-tower-m-atx-lateral-e-frontal-em-vidro-sem-fans-preto-hgn220pt-hgn220pt",
-      "price": 199.99,
-      "currency": "BRL",
-      "unit_price": null,
-      "unit_basis": "unit",
-      "normalized_quantity": null,
-      "attributes": {
-        "color": "preto",
-        "is_accessory": false
-      },
-      "match_score": 0,
-      "priority_score": 0,
-      "rank": 1,
-      "position": 1,
-      "source": "search-anchor",
-      "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:34.633Z",
-      "classification": "rejected",
-      "rejected": true,
-      "rejected_reasons": [
-        "wrong_type",
-        "missing_required_terms",
-        "missing_required_attributes:size",
-        "low_match_score"
-      ]
-    },
-    {
-      "offer_id": "kabum:ba07f7a8ca",
-      "intent_id": "fralda-turma-da-monica-baby-gg-cb74838e",
-      "product_id": "fralda-turma-da-monica-baby-gg-cb74838e",
-      "store_id": "kabum",
-      "store": "KaBuM",
-      "title": "Ventoinha Corsair RS140 II, 140mm, Preto - CO-9051077-WWR$64,99No PIX ou 2x de R$ 36,10",
-      "url": "https://www.kabum.com.br/produto/1062303/ventoinha-corsair-rs140-ii-140mm-preto-co-9051077-ww",
-      "price": 64.99,
-      "currency": "BRL",
-      "unit_price": null,
-      "unit_basis": "unit",
-      "normalized_quantity": null,
-      "attributes": {
-        "color": "preto",
-        "is_accessory": false
-      },
-      "match_score": 0,
-      "priority_score": 0,
-      "rank": 2,
       "position": 2,
       "source": "search-anchor",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:34.633Z",
+      "fetched_at": "2026-12-30T19:10:04.491Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -4962,31 +5187,135 @@
       ]
     },
     {
-      "offer_id": "kabum:22bb44ffe5",
+      "offer_id": "kabum:1a57e98379",
       "intent_id": "fralda-turma-da-monica-baby-gg-cb74838e",
       "product_id": "fralda-turma-da-monica-baby-gg-cb74838e",
       "store_id": "kabum",
       "store": "KaBuM",
-      "title": "Avaliação 4.9 de 5.0Fonte Gigabyte P650G PG5, 650W, 80 PLUS Gold, PFC Ativo, Preto - 28200-P65G5-1CBRRR$319,99No PIX ou 10x de R$ 35,55",
-      "url": "https://www.kabum.com.br/produto/907600/fonte-gigabyte-p650g-pg5-650w-80-plus-gold-pfc-ativo-preto-28200-p65g5-1cbrr",
-      "price": 319.99,
+      "title": "Cabo HDMI 2.1 8K Ultra HD ELG, 4K 144hz, 5 Metros, 3D Ready, Preto - HD8K50R$ 136,35R$79,90Desconto: -31%No PIX ou 3x de R$ 31,33Restam 28 Unid.",
+      "url": "https://www.kabum.com.br/produto/881763/cabo-hdmi-2-1-8k-ultra-hd-elg-4k-144hz-5-metros-3d-ready-preto-hd8k50",
+      "price": 79.9,
       "currency": "BRL",
-      "unit_price": null,
+      "unit_price": 2.85,
       "unit_basis": "unit",
-      "normalized_quantity": null,
+      "normalized_quantity": 28,
       "attributes": {
         "color": "preto",
-        "is_accessory": false,
-        "weight_g": 650,
-        "weight_kg": 0.65
+        "is_accessory": true,
+        "package_count": 28
       },
       "match_score": 0,
       "priority_score": 0,
-      "rank": 3,
+      "rank": 4,
       "position": 3,
       "source": "search-anchor",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:34.633Z",
+      "fetched_at": "2026-12-30T19:10:04.491Z",
+      "classification": "rejected",
+      "rejected": true,
+      "rejected_reasons": [
+        "wrong_type",
+        "missing_required_terms",
+        "missing_required_attributes:size",
+        "low_match_score"
+      ]
+    },
+    {
+      "offer_id": "kabum:40757526a1",
+      "intent_id": "fralda-turma-da-monica-baby-gg-cb74838e",
+      "product_id": "fralda-turma-da-monica-baby-gg-cb74838e",
+      "store_id": "kabum",
+      "store": "KaBuM",
+      "title": "Avaliação 4.8 de 5.0SSD Kingston A400, 960GB, 2.5\", SATA III, Leitura: 500 MB/s, Gravação: 450 MB/s, Preto - SA400S37/960GR$ 1.199,99R$999,99Desconto: -16%No PIX ou 10x de R$ 99,99Restam 35 Unid.",
+      "url": "https://www.kabum.com.br/produto/95217/ssd-kingston-a400-960gb-sata-iii-2-5-leitura-500mb-s-gravacao-450mb-s-preto-sa400s37-960g",
+      "price": 999.99,
+      "currency": "BRL",
+      "unit_price": 28.57,
+      "unit_basis": "unit",
+      "normalized_quantity": 35,
+      "attributes": {
+        "capacity_total_gb": 960,
+        "module_count": 1,
+        "module_gb": 960,
+        "chipset": "a400",
+        "color": "preto",
+        "is_accessory": false,
+        "package_count": 35
+      },
+      "match_score": 0,
+      "priority_score": 0,
+      "rank": 6,
+      "position": 5,
+      "source": "search-anchor",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:10:04.491Z",
+      "classification": "rejected",
+      "rejected": true,
+      "rejected_reasons": [
+        "wrong_type",
+        "missing_required_terms",
+        "missing_required_attributes:size",
+        "low_match_score"
+      ]
+    },
+    {
+      "offer_id": "kabum:9074c2f304",
+      "intent_id": "fralda-turma-da-monica-baby-gg-cb74838e",
+      "product_id": "fralda-turma-da-monica-baby-gg-cb74838e",
+      "store_id": "kabum",
+      "store": "KaBuM",
+      "title": "Avaliação 4.8 de 5.0Adaptador Kingston para SSD 2.5\" para Baia 3.5\" - SNA-BR2/35R$ 15,28R$10,99Desconto: -15%No PIX ou 1x de R$ 11,64Restam 95 Unid.",
+      "url": "https://www.kabum.com.br/produto/85948/adaptador-kingston-para-ssd-2-5-para-baia-3-5-sna-br2-35",
+      "price": 10.99,
+      "currency": "BRL",
+      "unit_price": 0.12,
+      "unit_basis": "unit",
+      "normalized_quantity": 95,
+      "attributes": {
+        "is_accessory": true,
+        "package_count": 95
+      },
+      "match_score": 0,
+      "priority_score": 0,
+      "rank": 10,
+      "position": 9,
+      "source": "search-anchor",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:10:04.491Z",
+      "classification": "rejected",
+      "rejected": true,
+      "rejected_reasons": [
+        "wrong_type",
+        "missing_required_terms",
+        "missing_required_attributes:size",
+        "low_match_score"
+      ]
+    },
+    {
+      "offer_id": "kabum:5b04e41c87",
+      "intent_id": "fralda-turma-da-monica-baby-gg-cb74838e",
+      "product_id": "fralda-turma-da-monica-baby-gg-cb74838e",
+      "store_id": "kabum",
+      "store": "KaBuM",
+      "title": "Avaliação 4.7 de 5.0Water Cooler Rise Mode Gamer Black, RGB, 240mm, AMD/Intel, Preto - RM-WCB-02-RGBR$ 270,58R$201,99Desconto: -12%No PIX ou 9x de R$ 26,40Restam 60 Unid.",
+      "url": "https://www.kabum.com.br/produto/130043/water-cooler-rise-mode-gamer-black-rgb-240mm-amd-intel-preto-rm-wcb-02-rgb",
+      "price": 201.99,
+      "currency": "BRL",
+      "unit_price": 3.37,
+      "unit_basis": "unit",
+      "normalized_quantity": 60,
+      "attributes": {
+        "color": "preto",
+        "is_accessory": false,
+        "package_count": 60
+      },
+      "match_score": 0,
+      "priority_score": 0,
+      "rank": 11,
+      "position": 10,
+      "source": "search-anchor",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:10:04.491Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5024,7 +5353,7 @@
       "position": 1,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:10.818Z",
+      "fetched_at": "2026-12-30T19:10:28.209Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -5057,7 +5386,7 @@
       "position": 2,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:10.818Z",
+      "fetched_at": "2026-12-30T19:10:28.209Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5093,7 +5422,7 @@
       "position": 3,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:10.818Z",
+      "fetched_at": "2026-12-30T19:10:28.209Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5129,7 +5458,7 @@
       "position": 4,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:10.818Z",
+      "fetched_at": "2026-12-30T19:10:28.209Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5161,7 +5490,7 @@
       "position": 1,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:39.863Z",
+      "fetched_at": "2026-12-30T19:10:06.602Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -5191,7 +5520,7 @@
       "position": 2,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:39.863Z",
+      "fetched_at": "2026-12-30T19:10:06.602Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5226,7 +5555,7 @@
       "position": 1,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:42.782Z",
+      "fetched_at": "2026-12-30T19:10:08.396Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5260,7 +5589,7 @@
       "position": 2,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:42.782Z",
+      "fetched_at": "2026-12-30T19:10:08.396Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5292,7 +5621,7 @@
       "position": 1,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:48.131Z",
+      "fetched_at": "2026-12-30T19:10:12.383Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5326,7 +5655,7 @@
       "position": 2,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:48.131Z",
+      "fetched_at": "2026-12-30T19:10:12.383Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5360,7 +5689,7 @@
       "position": 10,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:48.131Z",
+      "fetched_at": "2026-12-30T19:10:12.383Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5395,7 +5724,7 @@
       "position": 2,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:51.353Z",
+      "fetched_at": "2026-12-30T19:10:14.696Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5428,7 +5757,7 @@
       "position": 3,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:53.925Z",
+      "fetched_at": "2026-12-30T19:10:16.374Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5462,7 +5791,7 @@
       "position": 1,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:56.523Z",
+      "fetched_at": "2026-12-30T19:10:18.178Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5491,11 +5820,11 @@
       },
       "match_score": 0.22,
       "priority_score": 1,
-      "rank": 12,
-      "position": 5,
+      "rank": 13,
+      "position": 6,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:56.523Z",
+      "fetched_at": "2026-12-30T19:10:18.178Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5524,11 +5853,11 @@
       },
       "match_score": 0.22,
       "priority_score": 1,
-      "rank": 24,
-      "position": 17,
+      "rank": 22,
+      "position": 15,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:56.523Z",
+      "fetched_at": "2026-12-30T19:10:18.178Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5538,47 +5867,83 @@
       ]
     },
     {
-      "offer_id": "kabum:c22e52f529",
+      "offer_id": "kabum:2eeab2fba7",
       "intent_id": "lencos-umedecidos-huggies-rosto-e-co-253fd12e",
       "product_id": "lencos-umedecidos-huggies-rosto-e-co-253fd12e",
       "store_id": "kabum",
       "store": "KaBuM",
-      "title": "Gabinete Gamer Husky Dome 220, Mini Tower, M-ATX, Lateral e Frontal em Vidro, Sem FANs, Preto - HGN220PTR$199,99No PIX ou 8x de R$ 27,77",
-      "url": "https://www.kabum.com.br/produto/1027452/gabinete-gamer-husky-dome-220-mini-tower-m-atx-lateral-e-frontal-em-vidro-sem-fans-preto-hgn220pt-hgn220pt",
-      "price": 199.99,
+      "title": "Avaliação 4.7 de 5.0SSD Rise Mode Gamer Line, 240GB, 2.5\", SATA III, Leitura: 530 MB/s, Gravação: 520 MB/s, Preto - RM-SSD-240R$ 274,99R$239,99Desconto: -12%No PIX ou 9x de R$ 26,66Restam 43 Unid.",
+      "url": "https://www.kabum.com.br/produto/105105/ssd-rise-mode-gamer-line-240gb-sata-iii-leitura-530mb-s-gravacao-520mb-s-preto-rm-ssd-240",
+      "price": 239.99,
       "currency": "BRL",
-      "unit_price": null,
+      "unit_price": 5.58,
       "unit_basis": "unit",
-      "normalized_quantity": null,
+      "normalized_quantity": 43,
       "attributes": {
+        "capacity_total_gb": 240,
+        "module_count": 1,
+        "module_gb": 240,
         "color": "preto",
-        "is_accessory": false
+        "is_accessory": false,
+        "package_count": 43
       },
       "match_score": 0,
       "priority_score": 0,
-      "rank": 1,
+      "rank": 5,
       "position": 1,
       "source": "search-anchor",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:59.597Z",
+      "fetched_at": "2026-12-30T19:10:22.115Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
-        "missing_package_count",
         "different_model",
         "missing_required_terms",
         "low_match_score"
       ]
     },
     {
-      "offer_id": "kabum:ba07f7a8ca",
+      "offer_id": "kabum:ce2a8c8c11",
       "intent_id": "lencos-umedecidos-huggies-rosto-e-co-253fd12e",
       "product_id": "lencos-umedecidos-huggies-rosto-e-co-253fd12e",
       "store_id": "kabum",
       "store": "KaBuM",
-      "title": "Ventoinha Corsair RS140 II, 140mm, Preto - CO-9051077-WWR$64,99No PIX ou 2x de R$ 36,10",
-      "url": "https://www.kabum.com.br/produto/1062303/ventoinha-corsair-rs140-ii-140mm-preto-co-9051077-ww",
-      "price": 64.99,
+      "title": "Ar Condicionado Portátil KABUM! smart 700, 12000 BTUs, Quente e Frio, Controle via App, Alexa/Google Assistente, 220V, Branco - KSAC700BR220R$ 3.222,21R$2.449,99Desconto: -15%No PIX ou 10x de R$ 272,22Restam 32 Unid.",
+      "url": "https://www.kabum.com.br/produto/518299/ar-condicionado-portatil-kabum-smart-700-12000-btus-quente-e-frio-controle-via-app-alexa-google-assistente-220v-branco-ksac700br220",
+      "price": 2449.99,
+      "currency": "BRL",
+      "unit_price": 76.56,
+      "unit_basis": "unit",
+      "normalized_quantity": 32,
+      "attributes": {
+        "color": "branco",
+        "is_accessory": false,
+        "package_count": 32
+      },
+      "match_score": 0,
+      "priority_score": 0,
+      "rank": 6,
+      "position": 2,
+      "source": "search-anchor",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:10:22.115Z",
+      "classification": "rejected",
+      "rejected": true,
+      "rejected_reasons": [
+        "different_model",
+        "missing_required_terms",
+        "low_match_score"
+      ]
+    },
+    {
+      "offer_id": "kabum:ad40350e89",
+      "intent_id": "lencos-umedecidos-huggies-rosto-e-co-253fd12e",
+      "product_id": "lencos-umedecidos-huggies-rosto-e-co-253fd12e",
+      "store_id": "kabum",
+      "store": "KaBuM",
+      "title": "Avaliação 4.8 de 5.0Water Cooler MACH1 Logic, RGB, 240mm, AMD e Intel, Preto - GK240R$ 222,21R$159,99Desconto: -19%No PIX ou 7x de R$ 25,39",
+      "url": "https://www.kabum.com.br/produto/921290/water-cooler-mach1-logic-rgb-240mm-amd-e-intel-preto-gk240",
+      "price": 159.99,
       "currency": "BRL",
       "unit_price": null,
       "unit_basis": "unit",
@@ -5589,11 +5954,11 @@
       },
       "match_score": 0,
       "priority_score": 0,
-      "rank": 2,
-      "position": 2,
+      "rank": 9,
+      "position": 6,
       "source": "search-anchor",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:59.597Z",
+      "fetched_at": "2026-12-30T19:10:22.115Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5604,35 +5969,69 @@
       ]
     },
     {
-      "offer_id": "kabum:22bb44ffe5",
+      "offer_id": "kabum:a9a302c903",
       "intent_id": "lencos-umedecidos-huggies-rosto-e-co-253fd12e",
       "product_id": "lencos-umedecidos-huggies-rosto-e-co-253fd12e",
       "store_id": "kabum",
       "store": "KaBuM",
-      "title": "Avaliação 4.9 de 5.0Fonte Gigabyte P650G PG5, 650W, 80 PLUS Gold, PFC Ativo, Preto - 28200-P65G5-1CBRRR$319,99No PIX ou 10x de R$ 35,55",
-      "url": "https://www.kabum.com.br/produto/907600/fonte-gigabyte-p650g-pg5-650w-80-plus-gold-pfc-ativo-preto-28200-p65g5-1cbrr",
-      "price": 319.99,
+      "title": "Avaliação 5.0 de 5.0Cartão de Memória Kingston, Canvas Select Plus microSDXC, 64GB, Gen3, 100MB/s, Classe A1 com adaptador - SDCS3/64GBR$ 177,67R$119,90Desconto: -25%No PIX ou 5x de R$ 26,64Restam 31 Unid.",
+      "url": "https://www.kabum.com.br/produto/895125/cartao-de-memoria-kingston-canvas-select-plus-microsdxc-64gb-gen3-100mb-s-classe-a1-com-adaptador-sdcs3-64gb",
+      "price": 119.9,
       "currency": "BRL",
-      "unit_price": null,
+      "unit_price": 3.87,
       "unit_basis": "unit",
-      "normalized_quantity": null,
+      "normalized_quantity": 31,
       "attributes": {
-        "color": "preto",
-        "is_accessory": false,
-        "weight_g": 650,
-        "weight_kg": 0.65
+        "capacity_total_gb": 64,
+        "module_count": 1,
+        "module_gb": 64,
+        "is_accessory": true,
+        "package_count": 31,
+        "card_type": "microsdxc"
       },
       "match_score": 0,
       "priority_score": 0,
-      "rank": 3,
-      "position": 3,
+      "rank": 10,
+      "position": 8,
       "source": "search-anchor",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:15:59.597Z",
+      "fetched_at": "2026-12-30T19:10:22.115Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
-        "missing_package_count",
+        "different_model",
+        "missing_required_terms",
+        "low_match_score"
+      ]
+    },
+    {
+      "offer_id": "kabum:ae345a8d49",
+      "intent_id": "lencos-umedecidos-huggies-rosto-e-co-253fd12e",
+      "product_id": "lencos-umedecidos-huggies-rosto-e-co-253fd12e",
+      "store_id": "kabum",
+      "store": "KaBuM",
+      "title": "Avaliação 4.8 de 5.0Processador Intel Core i7-14700F, 2.1GHz (5.40 GHz Max Turbo), Cache 33MB, 20 Núcleos, 28 Threads, LGA 1700, Sem Vídeo Integrado - BX8071514700FR$ 3.529,40R$1.999,99Desconto: -33%No PIX ou 10x de R$ 235,29Restam 33 Unid.",
+      "url": "https://www.kabum.com.br/produto/904660/processador-intel-core-i7-14700f-2-1ghz-5-40-ghz-max-turbo-cache-33mb-20-nucleos-28-threads-lga-1700-sem-video-integrado-bx8071514700f",
+      "price": 1999.99,
+      "currency": "BRL",
+      "unit_price": 60.61,
+      "unit_basis": "unit",
+      "normalized_quantity": 33,
+      "attributes": {
+        "cpu_tier": "i7",
+        "is_accessory": false,
+        "package_count": 33
+      },
+      "match_score": 0,
+      "priority_score": 0,
+      "rank": 11,
+      "position": 9,
+      "source": "search-anchor",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:10:22.115Z",
+      "classification": "rejected",
+      "rejected": true,
+      "rejected_reasons": [
         "different_model",
         "missing_required_terms",
         "low_match_score"
@@ -5668,7 +6067,7 @@
       "position": 1,
       "source": "product-page",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:08.149Z",
+      "fetched_at": "2026-12-30T19:10:26.356Z",
       "classification": "exact",
       "original": true,
       "rejected": false,
@@ -5682,7 +6081,7 @@
       "store": "KaBuM",
       "title": "Memória Ddr4 Rise Mode Z, 16gb, 3200mhz, Preto, Rm-d4-16g-3200z",
       "url": "https://www.kabum.com.br/produto/460652/memoria-rise-mode-16gb-ddr4-3200mhz-black",
-      "price": 954.99,
+      "price": 884.99,
       "currency": "BRL",
       "unit_price": null,
       "unit_basis": null,
@@ -5704,7 +6103,7 @@
       "position": 2,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:08.149Z",
+      "fetched_at": "2026-12-30T19:10:26.357Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5742,51 +6141,12 @@
       "position": 4,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:08.149Z",
+      "fetched_at": "2026-12-30T19:10:26.357Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
         "missing_required_terms",
         "missing_required_attributes:capacity_total_gb",
-        "low_match_score"
-      ]
-    },
-    {
-      "offer_id": "kabum:e71d6c7c70",
-      "intent_id": "memoria-ram-rise-mode-z-16gb-ddr4-32-05fbb640",
-      "product_id": "memoria-ram-rise-mode-z-16gb-ddr4-32-05fbb640",
-      "store_id": "kabum",
-      "store": "KaBuM",
-      "title": "Memória Ddr4 Rise Mode Aura, 16gb, ARGB, 3200mhz, Cl19, Branca, Rm-d4aw-16g-3200aRGB",
-      "url": "https://www.kabum.com.br/produto/909073/memoria-rise-mode-aura-16gb-3200mhz-ddr4-argb-rm-d4aw-16g-3200argb",
-      "price": 1059.99,
-      "currency": "BRL",
-      "unit_price": null,
-      "unit_basis": null,
-      "normalized_quantity": null,
-      "attributes": {
-        "capacity_total_gb": 16,
-        "module_count": 1,
-        "module_gb": 16,
-        "speed_mhz": 3200,
-        "memory_type": "ddr4",
-        "color": "branco",
-        "is_accessory": false,
-        "weight_g": 16,
-        "weight_kg": 0.02
-      },
-      "match_score": 0.7,
-      "priority_score": 0,
-      "rank": 5,
-      "position": 5,
-      "source": "search-next-data",
-      "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:08.149Z",
-      "classification": "rejected",
-      "rejected": true,
-      "rejected_reasons": [
-        "different_model",
-        "missing_required_terms",
         "low_match_score"
       ]
     },
@@ -5819,7 +6179,46 @@
       "position": 6,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:08.149Z",
+      "fetched_at": "2026-12-30T19:10:26.357Z",
+      "classification": "rejected",
+      "rejected": true,
+      "rejected_reasons": [
+        "different_model",
+        "missing_required_terms",
+        "low_match_score"
+      ]
+    },
+    {
+      "offer_id": "kabum:c726e0a86b",
+      "intent_id": "memoria-ram-rise-mode-z-16gb-ddr4-32-05fbb640",
+      "product_id": "memoria-ram-rise-mode-z-16gb-ddr4-32-05fbb640",
+      "store_id": "kabum",
+      "store": "KaBuM",
+      "title": "Memória Ddr4 Rise Mode Venon, ARGB, 16gb, 3200mhz, Preto, Rm-d4-16g-3200-RGB",
+      "url": "https://www.kabum.com.br/produto/908999/memoria-rise-mode-venon-16gb-3200mhz-ddr4-rgb-rm-d4-16g-3200-rgb",
+      "price": 989.99,
+      "currency": "BRL",
+      "unit_price": null,
+      "unit_basis": null,
+      "normalized_quantity": null,
+      "attributes": {
+        "capacity_total_gb": 16,
+        "module_count": 1,
+        "module_gb": 16,
+        "speed_mhz": 3200,
+        "memory_type": "ddr4",
+        "color": "preto",
+        "is_accessory": false,
+        "weight_g": 16,
+        "weight_kg": 0.02
+      },
+      "match_score": 0.7,
+      "priority_score": 0,
+      "rank": 7,
+      "position": 7,
+      "source": "search-next-data",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:10:26.357Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5856,7 +6255,7 @@
       "position": 1,
       "source": "product-page",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:13.508Z",
+      "fetched_at": "2026-12-30T19:10:30.051Z",
       "classification": "exact",
       "original": true,
       "rejected": false,
@@ -5889,7 +6288,7 @@
       "position": 1,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:13.509Z",
+      "fetched_at": "2026-12-30T19:10:30.051Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5925,7 +6324,7 @@
       "position": 3,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:13.509Z",
+      "fetched_at": "2026-12-30T19:10:30.051Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5959,7 +6358,7 @@
       "position": 4,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:13.509Z",
+      "fetched_at": "2026-12-30T19:10:30.051Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -5977,7 +6376,7 @@
       "store": "KaBuM",
       "title": "Notebook Acer Aspire Go 15 AG15-71P-747N, Intel Core i7-13620H, 16GB RAM, Intel UHD, SSD 512GB, 15.6\" FHD, Linux, Cinza - NX.JH6AL.004",
       "url": "https://www.kabum.com.br/produto/1066359/notebook-acer-aspire-go-15-ag15-71p-747n-intel-core-i7-13620h-16gb-ram-intel-uhd-ssd-512gb-15-6-fhd-linux-cinza-nx-jh6al-004",
-      "price": 5999,
+      "price": 4499,
       "currency": "BRL",
       "unit_price": null,
       "unit_basis": null,
@@ -5997,7 +6396,7 @@
       "position": 1,
       "source": "product-page",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:16.529Z",
+      "fetched_at": "2026-12-30T19:10:31.971Z",
       "classification": "exact",
       "original": true,
       "rejected": false,
@@ -6031,7 +6430,7 @@
       "position": 2,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:16.529Z",
+      "fetched_at": "2026-12-30T19:10:31.971Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -6064,7 +6463,7 @@
       "position": 5,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:16.529Z",
+      "fetched_at": "2026-12-30T19:10:31.971Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -6100,7 +6499,7 @@
       "position": 7,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:16.529Z",
+      "fetched_at": "2026-12-30T19:10:31.971Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -6132,11 +6531,11 @@
       },
       "match_score": 0.98,
       "priority_score": 0,
-      "rank": 11,
-      "position": 11,
+      "rank": 10,
+      "position": 10,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:16.529Z",
+      "fetched_at": "2026-12-30T19:10:31.971Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -6172,7 +6571,7 @@
       "position": 1,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:19.289Z",
+      "fetched_at": "2026-12-30T19:10:33.875Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -6208,7 +6607,7 @@
       "position": 2,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:19.289Z",
+      "fetched_at": "2026-12-30T19:10:33.875Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -6243,7 +6642,7 @@
       "position": 3,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:19.289Z",
+      "fetched_at": "2026-12-30T19:10:33.875Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -6280,7 +6679,7 @@
       "position": 5,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:19.289Z",
+      "fetched_at": "2026-12-30T19:10:33.875Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -6317,7 +6716,7 @@
       "position": 6,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:19.289Z",
+      "fetched_at": "2026-12-30T19:10:33.875Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -6347,7 +6746,7 @@
       "position": 1,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:21.918Z",
+      "fetched_at": "2026-12-30T19:10:35.820Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -6373,11 +6772,11 @@
       },
       "match_score": 1,
       "priority_score": 0,
-      "rank": 9,
-      "position": 9,
+      "rank": 8,
+      "position": 8,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:21.918Z",
+      "fetched_at": "2026-12-30T19:10:35.820Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -6403,11 +6802,11 @@
       },
       "match_score": 1,
       "priority_score": 0,
-      "rank": 11,
-      "position": 11,
+      "rank": 10,
+      "position": 10,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:21.918Z",
+      "fetched_at": "2026-12-30T19:10:35.820Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -6436,7 +6835,7 @@
       "position": 12,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:21.918Z",
+      "fetched_at": "2026-12-30T19:10:35.820Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -6449,7 +6848,7 @@
       "store": "KaBuM",
       "title": "Placa Mãe Asus Tuf Gaming B760m-plus Ii Matx LGA 1700 Ddr5 - 90mb1hd0-m0eay0",
       "url": "https://www.kabum.com.br/produto/595278/placa-mae-asus-tuf-gaming-b760m-plus-ii-ddr5-lga-1700-micro-atx",
-      "price": 1504.99,
+      "price": 1494.99,
       "currency": "BRL",
       "unit_price": null,
       "unit_basis": null,
@@ -6465,7 +6864,7 @@
       "position": 13,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:21.918Z",
+      "fetched_at": "2026-12-30T19:10:35.820Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -6495,7 +6894,7 @@
       "position": 1,
       "source": "product-page",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:25.305Z",
+      "fetched_at": "2026-12-30T19:10:38.429Z",
       "classification": "exact",
       "original": true,
       "rejected": false,
@@ -6526,7 +6925,7 @@
       "position": 7,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:25.305Z",
+      "fetched_at": "2026-12-30T19:10:38.429Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -6557,7 +6956,7 @@
       "position": 8,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:25.305Z",
+      "fetched_at": "2026-12-30T19:10:38.429Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -6588,7 +6987,7 @@
       "position": 9,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:25.305Z",
+      "fetched_at": "2026-12-30T19:10:38.429Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -6605,7 +7004,7 @@
       "store": "KaBuM",
       "title": "Placa Mãe Asus Tuf Gaming B760m-plus Ii Matx LGA 1700 Ddr5 - 90mb1hd0-m0eay0",
       "url": "https://www.kabum.com.br/produto/595278/placa-mae-asus-tuf-gaming-b760m-plus-ii-ddr5-lga-1700-micro-atx",
-      "price": 1504.99,
+      "price": 1494.99,
       "currency": "BRL",
       "unit_price": null,
       "unit_basis": null,
@@ -6617,11 +7016,11 @@
       },
       "match_score": 0.85,
       "priority_score": 0,
-      "rank": 12,
-      "position": 12,
+      "rank": 11,
+      "position": 11,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:25.305Z",
+      "fetched_at": "2026-12-30T19:10:38.429Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -6656,7 +7055,7 @@
       "position": 6,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:28.101Z",
+      "fetched_at": "2026-12-30T19:10:40.278Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -6680,11 +7079,11 @@
       },
       "match_score": 1,
       "priority_score": 0,
-      "rank": 9,
-      "position": 9,
+      "rank": 10,
+      "position": 10,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:28.101Z",
+      "fetched_at": "2026-12-30T19:10:40.278Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -6712,17 +7111,48 @@
       },
       "match_score": 0.81,
       "priority_score": 0,
-      "rank": 14,
-      "position": 14,
+      "rank": 16,
+      "position": 16,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:28.101Z",
+      "fetched_at": "2026-12-30T19:10:40.278Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
         "missing_required_terms",
         "missing_required_attributes:card_type"
       ]
+    },
+    {
+      "offer_id": "kabum:16db120bf6",
+      "intent_id": "sandisk-cartao-de-memoria-ultra-micr-7d44e36d",
+      "product_id": "sandisk-cartao-de-memoria-ultra-micr-7d44e36d",
+      "store_id": "kabum",
+      "store": "KaBuM",
+      "title": "Cartão Memória Micro Sdxc Sandisk, 64GB, Ultra 100mbs",
+      "url": "https://www.kabum.com.br/produto/513309/cartao-memoria-micro-sdxc-sandisk-64gb-ultra-100mbs",
+      "price": 204.24,
+      "currency": "BRL",
+      "unit_price": 3.19,
+      "unit_basis": "gb",
+      "normalized_quantity": 64,
+      "attributes": {
+        "capacity_total_gb": 64,
+        "module_count": 1,
+        "module_gb": 64,
+        "is_accessory": false,
+        "card_type": "microsdxc"
+      },
+      "match_score": 1,
+      "priority_score": 0,
+      "rank": 34,
+      "position": 34,
+      "source": "search-next-data",
+      "engine_used": "chromium_search",
+      "fetched_at": "2026-12-30T19:10:40.278Z",
+      "classification": "exact",
+      "rejected": false,
+      "rejected_reasons": []
     },
     {
       "offer_id": "kabum:002f0437c2",
@@ -6748,47 +7178,16 @@
       },
       "match_score": 0.81,
       "priority_score": 0,
-      "rank": 32,
-      "position": 32,
+      "rank": 35,
+      "position": 35,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:28.101Z",
+      "fetched_at": "2026-12-30T19:10:40.278Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
         "missing_required_terms"
       ]
-    },
-    {
-      "offer_id": "kabum:16db120bf6",
-      "intent_id": "sandisk-cartao-de-memoria-ultra-micr-7d44e36d",
-      "product_id": "sandisk-cartao-de-memoria-ultra-micr-7d44e36d",
-      "store_id": "kabum",
-      "store": "KaBuM",
-      "title": "Cartão Memória Micro Sdxc Sandisk, 64GB, Ultra 100mbs",
-      "url": "https://www.kabum.com.br/produto/513309/cartao-memoria-micro-sdxc-sandisk-64gb-ultra-100mbs",
-      "price": 204.24,
-      "currency": "BRL",
-      "unit_price": 3.19,
-      "unit_basis": "gb",
-      "normalized_quantity": 64,
-      "attributes": {
-        "capacity_total_gb": 64,
-        "module_count": 1,
-        "module_gb": 64,
-        "is_accessory": false,
-        "card_type": "microsdxc"
-      },
-      "match_score": 1,
-      "priority_score": 0,
-      "rank": 33,
-      "position": 33,
-      "source": "search-next-data",
-      "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:28.101Z",
-      "classification": "exact",
-      "rejected": false,
-      "rejected_reasons": []
     },
     {
       "offer_id": "kabum:81b1006194",
@@ -6819,7 +7218,7 @@
       "position": 8,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:31.009Z",
+      "fetched_at": "2026-12-30T19:10:42.180Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -6850,7 +7249,7 @@
       "position": 9,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:33.729Z",
+      "fetched_at": "2026-12-30T19:10:44.102Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -6883,7 +7282,7 @@
       "position": 3,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:36.356Z",
+      "fetched_at": "2026-12-30T19:10:46.130Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -6917,7 +7316,7 @@
       "position": 4,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:36.356Z",
+      "fetched_at": "2026-12-30T19:10:46.130Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -6948,11 +7347,11 @@
       },
       "match_score": 0.85,
       "priority_score": 0,
-      "rank": 54,
-      "position": 39,
+      "rank": 53,
+      "position": 38,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:36.356Z",
+      "fetched_at": "2026-12-30T19:10:46.130Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -6986,7 +7385,7 @@
       "position": 1,
       "source": "product-page",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:39.405Z",
+      "fetched_at": "2026-12-30T19:10:48.245Z",
       "classification": "exact",
       "original": true,
       "rejected": false,
@@ -7018,7 +7417,7 @@
       "position": 3,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:39.405Z",
+      "fetched_at": "2026-12-30T19:10:48.245Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -7055,7 +7454,7 @@
       "position": 7,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:39.405Z",
+      "fetched_at": "2026-12-30T19:10:48.245Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -7092,7 +7491,7 @@
       "position": 8,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:39.405Z",
+      "fetched_at": "2026-12-30T19:10:48.245Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -7126,7 +7525,7 @@
       "position": 15,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:39.405Z",
+      "fetched_at": "2026-12-30T19:10:48.245Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -7163,7 +7562,7 @@
       "position": 1,
       "source": "product-page",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:42.141Z",
+      "fetched_at": "2026-12-30T19:10:50.331Z",
       "classification": "exact",
       "original": true,
       "rejected": false,
@@ -7195,7 +7594,7 @@
       "position": 1,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:42.141Z",
+      "fetched_at": "2026-12-30T19:10:50.331Z",
       "classification": "exact",
       "rejected": false,
       "rejected_reasons": []
@@ -7225,7 +7624,7 @@
       "position": 7,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:42.141Z",
+      "fetched_at": "2026-12-30T19:10:50.331Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -7258,7 +7657,7 @@
       "position": 10,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:42.141Z",
+      "fetched_at": "2026-12-30T19:10:50.331Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -7294,7 +7693,7 @@
       "position": 12,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:42.141Z",
+      "fetched_at": "2026-12-30T19:10:50.331Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -7326,11 +7725,11 @@
       },
       "match_score": 0.54,
       "priority_score": 1,
-      "rank": 12,
-      "position": 12,
+      "rank": 10,
+      "position": 10,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:45.001Z",
+      "fetched_at": "2026-12-30T19:10:52.280Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -7367,7 +7766,7 @@
       "position": 16,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:45.001Z",
+      "fetched_at": "2026-12-30T19:10:52.280Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -7398,11 +7797,11 @@
       },
       "match_score": 0.51,
       "priority_score": 1,
-      "rank": 42,
-      "position": 20,
+      "rank": 40,
+      "position": 19,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:47.740Z",
+      "fetched_at": "2026-12-30T19:10:54.214Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -7433,11 +7832,11 @@
       },
       "match_score": 0.51,
       "priority_score": 1,
-      "rank": 57,
-      "position": 35,
+      "rank": 59,
+      "position": 38,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:47.740Z",
+      "fetched_at": "2026-12-30T19:10:54.214Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -7469,11 +7868,11 @@
       },
       "match_score": 0.51,
       "priority_score": 1,
-      "rank": 64,
+      "rank": 63,
       "position": 3,
       "source": "search-next-data",
       "engine_used": "chromium_search",
-      "fetched_at": "2026-12-29T17:16:50.909Z",
+      "fetched_at": "2026-12-30T19:10:56.359Z",
       "classification": "rejected",
       "rejected": true,
       "rejected_reasons": [
@@ -7484,5 +7883,5 @@
       ]
     }
   ],
-  "run_file": "2026-12-29T17-14-52-744Z.json"
+  "run_file": "2026-12-30T19-09-28-448Z.json"
 }
