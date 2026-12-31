@@ -1,3 +1,7 @@
+import { pharmacyNames } from '../../docs/product.js';
+
+export const candidateStoreIds = Object.freeze(['mercadolivre', 'magalu', ...Object.keys(pharmacyNames)]);
+
 function freezeEntry(entry) {
   return Object.freeze({
     ...entry,
@@ -71,6 +75,14 @@ export const supportMatrix = Object.freeze([
     ci_regression: true,
     smoke_real: false,
   }),
+  ...Object.entries(pharmacyNames).map(([adapter, store]) => freezeEntry({
+    store,
+    domains: [adapter + '.com.br'],
+    adapter,
+    support_level: 'backlog_unvalidated',
+    ci_regression: true,
+    smoke_real: false,
+  })),
   fallbackStore,
 ]);
 
@@ -81,7 +93,7 @@ export function listSmokeEnabledStores() {
 export function listSearchEnabledStores() {
   const verified = (process.env.VALIDATED_STORES || '').split(',');
   return supportMatrix.filter(entry => entry.support_level === 'dedicated_validated'
-    || (['mercadolivre', 'magalu'].includes(entry.adapter) && verified.includes(entry.adapter)));
+    || (candidateStoreIds.includes(entry.adapter) && verified.includes(entry.adapter)));
 }
 
 export function listSearchEnabledStoreIds() {

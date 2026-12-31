@@ -146,6 +146,9 @@ function assessDirectResult(product, item, offers) {
     .map(([key]) => key);
   if (mismatchedAttributes.length > 0) reasons.push(`required_attributes:${mismatchedAttributes.join(',')}`);
 
+  if (product.unit_rule?.basis === 'unit' && (!(item.unit_price > 0) || !(item.normalized_quantity > 0))) {
+    reasons.push('missing_unit_price');
+  }
   const matchScore = item?.match_score;
   if (matchScore === null || matchScore === undefined || !Number.isFinite(Number(matchScore)) || Number(matchScore) < 0.8) {
     reasons.push('low_or_missing_match_score');

@@ -16,10 +16,11 @@ function structured($) {
 export function parseDetail(html, link) {
   const $ = load(html);
   const product = structured($);
+  if (link.store === 'kabum' && product.sku && String(product.sku) !== link.id) return null;
   const offer = [product.offers || {}].flat().find(o =>
     (!o.priceCurrency || o.priceCurrency === 'BRL') && (!o.availability || /InStock$/i.test(o.availability)));
   if (product.offers && !offer) return null;
-  const title = String(product.name || $('#productTitle, h1').first().text() || $('meta[property="og:title"]').attr('content') || '').trim();
+  const title = String(product.name || $('#productTitle').first().text() || $('h1').first().text() || $('meta[property="og:title"]').attr('content') || '').trim();
   if (!title || /captcha|robot check|acesso negado/i.test(title)) return null;
   const specification = $('#productDetails_techSpec_section_1, #productOverview, #feature-bullets, [data-testid="product-specification"], .ui-vpp-striped-specs')
     .map((_, el) => $(el).text()).get().join(' ').replace(/\s+/g, ' ').slice(0, 1800);

@@ -15,6 +15,9 @@ Esta matriz define quais lojas estao oficialmente suportadas para busca, qual o 
 | KaBuM | `kabum.com.br` | `dedicated_validated` | Sim | Sim | Sim | Fixtures verdes + ao menos 1 sucesso real direto e correto antes da publicacao |
 | Mercado Livre | `mercadolivre.com.br` | `backlog_unvalidated` | Sim | Condicional | Sim | Fixtures verdes + 3 smokes agendados consecutivos, diretos e corretos |
 | Magalu | `magazineluiza.com.br`, `magalu.com` | `backlog_unvalidated` | Sim | Condicional | Sim | Fixtures verdes + 3 smokes agendados consecutivos, diretos e corretos |
+| Drogaria São Paulo | `drogariasaopaulo.com.br` | `backlog_unvalidated` | Sim | Fraldas e lenços, condicional | Sim | Dois casos aprovados em cada uma das 3 últimas validações agendadas |
+| Drogarias Pacheco | `drogariaspacheco.com.br` | `backlog_unvalidated` | Sim | Fraldas e lenços, condicional | Sim | Dois casos aprovados em cada uma das 3 últimas validações agendadas |
+| Drogaria Venancio | `drogariavenancio.com.br` | `backlog_unvalidated` | Sim | Fraldas e lenços, condicional | Sim | Dois casos aprovados em cada uma das 3 últimas validações agendadas |
 | Shopee | `shopee.com.br` | `backlog_unvalidated` | Sim | Não | Não | Apenas diagnóstico manual |
 | Pichau | `pichau.com.br` | `backlog_unvalidated` | Sim | Não | Não | Apenas diagnóstico manual |
 | Petz | `petz.com.br` | `backlog_unvalidated` | Sim | Não | Não | Apenas diagnóstico manual |
@@ -42,6 +45,8 @@ Uma loja em `backlog_unvalidated` nao participa das buscas regulares. Para promo
 - Pichau: ASUS TUF B760 DDR5
 - Petz: Pampers Confort Sec G
 
-O workflow agendado usa Chromium para Amazon, KaBuM, Mercado Livre e Magalu. As outras lojas ficam disponíveis para diagnóstico manual com `store_ids`.
+Cada farmácia tem dois casos fixos, Pampers Confort Sec G e Huggies Rosto e Corpo. O teste exige preço e quantidade de unidades confirmados nos dois casos. As farmácias consultam o catálogo VTEX pelo contexto de requisições do Playwright.
 
-`scripts/validated_stores.mjs` lê os relatórios das três últimas execuções agendadas na branch principal. O resultado é independente por loja. Apenas Mercado Livre e Magalu podem ser habilitados dinamicamente além das lojas padrão. Falta de artefato, caso diferente, falha de identidade ou cobertura incompleta suspendem a ativação. O catálogo mantém as preferências de loja anteriores.
+O agendamento inclui Amazon, KaBuM, Mercado Livre, Magalu e as três farmácias. As demais lojas ficam disponíveis para diagnóstico manual com `store_ids`.
+
+`scripts/validated_stores.mjs` lê os relatórios das três últimas execuções agendadas na branch principal. O resultado é independente por loja. Mercado Livre, Magalu e as três farmácias podem ser habilitados dinamicamente além das lojas padrão. Falta de artefato, caso diferente, falha de identidade ou cobertura incompleta suspendem a ativação. O catálogo mantém as preferências de loja anteriores.

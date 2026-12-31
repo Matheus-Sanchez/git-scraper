@@ -51,8 +51,8 @@ jobs:
           PROXY_URL: ${{ secrets.PROXY_URL }}
           SEARCH_ENGINE: chromium
           SEARCH_TOP_N_PER_STORE: ${{ vars.SEARCH_TOP_N_PER_STORE }}
-          SMOKE_MAX_PRODUCTS_PER_STORE: 1
-          SMOKE_STORE_IDS: ${{ github.event_name == 'schedule' && 'amazon,kabum,mercadolivre,magalu' || inputs.store_ids }}
+          SMOKE_MAX_PRODUCTS_PER_STORE: 2
+          SMOKE_STORE_IDS: ${{ github.event_name == 'schedule' && 'amazon,kabum,mercadolivre,magalu,drogariasaopaulo,drogariaspacheco,drogariavenancio' || inputs.store_ids }}
         run: npm run smoke:real
 
       - name: Upload smoke artifacts

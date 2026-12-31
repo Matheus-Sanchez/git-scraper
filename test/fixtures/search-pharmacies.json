@@ -1,0 +1,77 @@
+[
+  {
+    "productName": "Fralda Pampers Confort Sec G 38 Unidades",
+    "link": "https://www.drogariasaopaulo.com.br/fralda-descartavel-pampers-confort-sec-g-38-unidades/p",
+    "linkText": "fralda-descartavel-pampers-confort-sec-g-38-unidades",
+    "items": [
+      {
+        "name": "Fralda Pampers Confort Sec G 38 Unidades",
+        "itemId": "578185",
+        "measurementUnit": "un",
+        "unitMultiplier": 1,
+        "sellers": [
+          {
+            "sellerId": "1",
+            "sellerDefault": true,
+            "commertialOffer": {
+              "IsAvailable": true,
+              "Price": 84.9,
+              "ListPrice": 84.99,
+              "AvailableQuantity": 10
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "productName": "Fralda Pampers Confort Sec G 38 Unidades",
+    "link": "https://www.drogariaspacheco.com.br/fralda-descartavel-pampers-confort-sec-g-38-unidades/p",
+    "linkText": "fralda-descartavel-pampers-confort-sec-g-38-unidades",
+    "items": [
+      {
+        "name": "Fralda Pampers Confort Sec G 38 Unidades",
+        "itemId": "578185",
+        "measurementUnit": "un",
+        "unitMultiplier": 1,
+        "sellers": [
+          {
+            "sellerId": "1",
+            "sellerDefault": true,
+            "commertialOffer": {
+              "IsAvailable": true,
+              "Price": 80.09,
+              "ListPrice": 84.99,
+              "AvailableQuantity": 10
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "productName": "Fralda Pampers Confort Sec G 38 unidades",
+    "link": "https://www.drogariavenancio.com.br/fralda-pampers-confort-sec-g-38-unidades/p",
+    "linkText": "fralda-pampers-confort-sec-g-38-unidades",
+    "items": [
+      {
+        "name": "Fralda Pampers Confort Sec G 38 unidades",
+        "itemId": "54684",
+        "measurementUnit": "un",
+        "unitMultiplier": 1,
+        "sellers": [
+          {
+            "sellerId": "1",
+            "sellerDefault": true,
+            "commertialOffer": {
+              "IsAvailable": true,
+              "Price": 80.09,
+              "ListPrice": 82.99,
+              "AvailableQuantity": 10
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

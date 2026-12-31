@@ -43,7 +43,10 @@
       "magalu",
       "shopee",
       "pichau",
-      "petz"
+      "petz",
+      "drogariasaopaulo",
+      "drogariaspacheco",
+      "drogariavenancio"
     ],
     "required_terms": [
       "fralda"
@@ -72,7 +75,10 @@
       "magalu",
       "shopee",
       "pichau",
-      "petz"
+      "petz",
+      "drogariasaopaulo",
+      "drogariaspacheco",
+      "drogariavenancio"
     ],
     "required_terms": [
       "fralda",
@@ -104,7 +110,10 @@
     "stores": [
       "amazon",
       "mercadolivre",
-      "magalu"
+      "magalu",
+      "drogariasaopaulo",
+      "drogariaspacheco",
+      "drogariavenancio"
     ],
     "required_terms": [
       "fralda",
@@ -143,7 +152,10 @@
     "stores": [
       "amazon",
       "mercadolivre",
-      "magalu"
+      "magalu",
+      "drogariasaopaulo",
+      "drogariaspacheco",
+      "drogariavenancio"
     ],
     "required_terms": [
       "fralda"
@@ -182,7 +194,10 @@
       "magalu",
       "shopee",
       "pichau",
-      "petz"
+      "petz",
+      "drogariasaopaulo",
+      "drogariaspacheco",
+      "drogariavenancio"
     ],
     "required_terms": [
       "fralda",
@@ -213,7 +228,10 @@
     "stores": [
       "amazon",
       "mercadolivre",
-      "magalu"
+      "magalu",
+      "drogariasaopaulo",
+      "drogariaspacheco",
+      "drogariavenancio"
     ],
     "required_terms": [
       "fralda",
@@ -255,7 +273,10 @@
       "magalu",
       "shopee",
       "pichau",
-      "petz"
+      "petz",
+      "drogariasaopaulo",
+      "drogariaspacheco",
+      "drogariavenancio"
     ],
     "required_terms": [
       "fralda",
@@ -287,7 +308,10 @@
       "magalu",
       "shopee",
       "pichau",
-      "petz"
+      "petz",
+      "drogariasaopaulo",
+      "drogariaspacheco",
+      "drogariavenancio"
     ],
     "required_terms": [
       "fralda",
@@ -426,7 +450,10 @@
     "stores": [
       "amazon",
       "mercadolivre",
-      "magalu"
+      "magalu",
+      "drogariasaopaulo",
+      "drogariaspacheco",
+      "drogariavenancio"
     ],
     "required_terms": [
       "lencos",
@@ -457,7 +484,10 @@
     "stores": [
       "amazon",
       "mercadolivre",
-      "magalu"
+      "magalu",
+      "drogariasaopaulo",
+      "drogariaspacheco",
+      "drogariavenancio"
     ],
     "required_terms": [
       "lencos",
@@ -488,7 +518,10 @@
       "magalu",
       "shopee",
       "pichau",
-      "petz"
+      "petz",
+      "drogariasaopaulo",
+      "drogariaspacheco",
+      "drogariavenancio"
     ],
     "required_terms": [
       "lencos",
@@ -516,7 +549,10 @@
     "stores": [
       "amazon",
       "mercadolivre",
-      "magalu"
+      "magalu",
+      "drogariasaopaulo",
+      "drogariaspacheco",
+      "drogariavenancio"
     ],
     "required_terms": [
       "lencos",
